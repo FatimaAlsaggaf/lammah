@@ -70,7 +70,12 @@ try {
       await customInput.fill('أرغب في تطوير تجربة كبار السن في الخدمات الرقمية');
       await page.getByRole('button', { name: 'متابعة وتحديد المجالات' }).click();
       await page.getByRole('button', { name: 'حفظ الأهداف وتفعيل توصيات لمّاح' }).click();
-      await page.getByText('أرغب في تطوير تجربة كبار السن في الخدمات الرقمية').waitFor();
+      await page.getByText('أرغب في تطوير تجربة كبار السن في الخدمات الرقمية').first().waitFor();
+      const savedGoal = await page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('lammah_cx_demo_db_v1') || '{}');
+        return saved.memberGoals?.find(goal => goal.memberId === 'mem-1' && goal.category === 'custom')?.title;
+      });
+      assert.equal(savedGoal, 'أرغب في تطوير تجربة كبار السن في الخدمات الرقمية', 'custom goal must be saved in demo data');
     }
 
     if (width < 1024) {
