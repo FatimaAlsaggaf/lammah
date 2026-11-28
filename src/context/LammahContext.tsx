@@ -134,7 +134,15 @@ const INITIAL_ASSISTANT_MESSAGE: AgentChatMessage = {
 
 export function LammahProvider({ children }: { children: React.ReactNode }) {
   const [db, setDb] = useState<LammahDatabase>(() => lammahRepository.load());
-  const [role, setRoleState] = useState<UserRole>('member');
+  const [role, setRoleState] = useState<UserRole>(() => {
+    if (typeof window === 'undefined') return 'member';
+    if (new URLSearchParams(window.location.search).get('journey') === '1') return 'member';
+    try {
+      return window.sessionStorage.getItem('lammah_demo_selected_role') === 'admin' ? 'admin' : 'member';
+    } catch {
+      return 'member';
+    }
+  });
   const [hasManualThemePreference, setHasManualThemePreference] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     const saved =
@@ -233,6 +241,8 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
 
   const setRole = useCallback((nextRole: UserRole) => {
     setRoleState(nextRole);
+    try { window.sessionStorage.setItem('lammah_demo_selected_role', nextRole); }
+    catch { /* Remembering the demo role is optional. */ }
   }, []);
 
   const setActiveMemberId = useCallback(
