@@ -22,8 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { type AdminRoute, type MemberRoute, useLammah } from '../context/LammahContext';
-import { calculateMemberPoints } from '../services/analytics';
-import { AnimatedCounter, LAMMAH_EASE, LAMMAH_SPRING } from './motion/LammahMotion';
+import { LAMMAH_EASE, LAMMAH_SPRING } from './motion/LammahMotion';
 import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
 import { SunMoonThemeToggle } from './SunMoonThemeToggle';
@@ -78,7 +77,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
     };
   }, [memberPickerOpen]);
 
-  const memberPoints = calculateMemberPoints(db.pointsTransactions, activeMember.id);
   const newProposalsCount = db.initiativeProposals.filter(
     (p) => p.status === 'new' || p.status === 'under_review'
   ).length;
@@ -172,12 +170,12 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
         {role === 'member' && (
           <div ref={memberPickerRef} className="relative">
             <span id="member-picker-label" className="mb-1.5 block text-[12px] font-medium text-[#524B44] dark:text-[#D8CFC6]">
-              الحساب التجريبي النشط
+              حسابك
             </span>
             <button
               type="button"
-              aria-labelledby="member-picker-label member-picker-value"
-              aria-haspopup="listbox"
+              aria-label="قائمة حساب العضو"
+              aria-haspopup="menu"
               aria-expanded={memberPickerOpen}
               aria-controls="demo-member-list"
               onClick={() => setMemberPickerOpen((value) => !value)}
@@ -193,19 +191,20 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
             {memberPickerOpen && (
               <div
                 id="demo-member-list"
-                role="listbox"
-                aria-label="اختيار حساب عضو تجريبي"
+                role="menu"
+                aria-label="قائمة حساب العضو"
                 className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-2xl border border-[#1A1A1A]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[#272727]"
               >
-                <p className="px-2.5 py-2 text-[11px] text-[#787067] dark:text-[#C7BEB7]">جرّب رحلة عضو مختلف</p>
+                <button type="button" role="menuitem" onClick={() => { setMemberRoute('profile'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] font-semibold text-[#243A88] hover:bg-[#EEF2FF] dark:text-[#B7C8FF] dark:hover:bg-white/10"><User className="h-4 w-4" />الملف والأهداف</button>
+                <p className="border-t border-[#1A1A1A]/10 px-2.5 pb-1 pt-3 text-[11px] text-[#787067] dark:border-white/10 dark:text-[#C7BEB7]">تبديل العضو التجريبي</p>
                 {db.members.map((m) => {
                   const selected = activeMember.id === m.id;
                   return (
                     <button
                       key={m.id}
                       type="button"
-                      role="option"
-                      aria-selected={selected}
+                      role="menuitemradio"
+                      aria-checked={selected}
                       onClick={() => { setActiveMemberId(m.id); setMemberPickerOpen(false); setMobileMenuOpen(false); }}
                       className={`flex min-h-12 w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2038E2] ${selected ? 'bg-[#EAF0FF] text-[#2038E2] dark:bg-[#283660] dark:text-[#C8D6FF]' : 'text-[#1A1A1A] hover:bg-[#FFF3E8] dark:text-[#FFFAF5] dark:hover:bg-[#39302B]'}`}
                     >
@@ -218,6 +217,24 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     </button>
                   );
                 })}
+                {onReturnToLanding && (
+                  <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="mt-2 flex min-h-11 w-full items-center gap-2 rounded-xl border-t border-[#1A1A1A]/10 px-3 text-right text-[13px] font-semibold text-[#B23C42] hover:bg-[#FFF0F1] dark:border-white/10 dark:text-[#FFB4B6] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+        {role === 'admin' && (
+          <div ref={memberPickerRef} className="relative">
+            <button type="button" aria-label="قائمة حساب الإدارة" aria-haspopup="menu" aria-expanded={memberPickerOpen} aria-controls="admin-account-menu" onClick={() => setMemberPickerOpen((v) => !v)} className="flex w-full items-center gap-2.5 rounded-2xl border border-[#1A1A1A]/10 bg-white px-3 py-3 text-right shadow-sm hover:border-[#2038E2]/40 focus-visible:ring-2 focus-visible:ring-[#2038E2] dark:border-white/15 dark:bg-[#262626]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2038E2] text-white"><ShieldCheck className="h-4 w-4" /></span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-bold">فريق إدارة الجمعية</span><span className="text-[11px] text-[#787067] dark:text-[#B8AAA0]">حساب إداري تجريبي</span></span>
+              <ChevronDown className={'h-4 w-4 text-[#63718B] transition-transform ' + (memberPickerOpen ? 'rotate-180' : '')} />
+            </button>
+            {memberPickerOpen && (
+              <div id="admin-account-menu" role="menu" aria-label="خيارات حساب الإدارة" className="absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-2xl border border-[#1A1A1A]/10 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[#272727]">
+                <button type="button" role="menuitem" onClick={() => { setAdminRoute('settings'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] hover:bg-[#EEF2FF] dark:hover:bg-white/10"><Settings className="h-4 w-4" />إعدادات الإدارة</button>
+                {onReturnToLanding && <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] font-semibold text-[#B23C42] hover:bg-[#FFF0F1] dark:text-[#FFB4B6] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>}
               </div>
             )}
           </div>
@@ -313,56 +330,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
             })}
       </nav>
 
-      {/* Account summary is desktop-only; the mobile drawer has the account picker. */}
-      <div className="hidden lg:block p-4 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 bg-[#FFE6D0]/35 dark:bg-[#1E1E1E]">
-        {role === 'member' ? (
-          <div className="flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <MemberAvatar memberId={activeMember.id} size="sm" />
-              <div className="min-w-0">
-                <p className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
-                  {activeMember.fullName}
-                </p>
-                <p className="text-[12px] text-[#524B44] dark:text-[#D8CFC6] truncate">
-                  {activeMember.jobTitle}
-                </p>
-              </div>
-            </div>
-            <div className="text-left shrink-0">
-              <p className="text-[13px] font-bold text-[#2038E2] dark:text-[#007BFF] font-mono">
-                <AnimatedCounter value={memberPoints} />
-              </p>
-              <p className="text-[11px] text-[#787067] dark:text-[#9E958C]">نقطة</p>
-            </div>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#1A1A1A] dark:bg-[#FF5A00] text-[#FFFAF5] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
-                فريق إدارة الجمعية
-              </p>
-              <p className="text-[12px] text-[#524B44] dark:text-[#D8CFC6] truncate">
-                لوحة القرار التنفيذية
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-      {onReturnToLanding && (
-        <div className="border-t border-[#1A1A1A]/8 px-4 py-2.5 dark:border-white/10">
-          <button
-            type="button"
-            onClick={() => { setMobileMenuOpen(false); onReturnToLanding(); }}
-            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-[#566178] transition-colors hover:bg-[#E9EEFF] hover:text-[#2038E2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2038E2] dark:text-[#CAD2E5] dark:hover:bg-[#2C3759]"
-          >
-            <LogOut className="h-[18px] w-[18px]" />
-            <span>تسجيل الخروج</span>
-          </button>
-        </div>
-      )}
+
     </div>
   );
 

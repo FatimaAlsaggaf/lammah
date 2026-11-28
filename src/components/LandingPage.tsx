@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft, CalendarCheck2, CheckCircle2, Compass,
-  Lightbulb, ShieldCheck, Sparkles, Target,
+  Lightbulb, ShieldCheck, Target,
 } from 'lucide-react';
 import type { ThemeMode } from '../context/LammahContext';
 import { BrandLogo } from './BrandLogo';
@@ -28,6 +28,12 @@ export function LandingPage({
   theme, onToggleTheme, memberId, memberName, onEnterMember, onEnterAdmin,
 }: LandingPageProps) {
   const reducedMotion = useReducedMotion();
+  // On the very first visit, let the existing splash leave before the ink starts.
+  const inkDelay = React.useMemo(() => {
+    if (typeof window === 'undefined') return 0.4;
+    try { return window.sessionStorage.getItem('lammah_intro_seen_v1') !== '1' ? 2.25 : 0.4; }
+    catch { return 0.4; }
+  }, []);
 
   return (
     <div dir="rtl" className="lammah-landing-gradient relative isolate min-h-[100dvh] overflow-x-clip text-[#1A1A1A] dark:text-[#FFFAF5]">
@@ -47,16 +53,32 @@ export function LandingPage({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2038E2]/15 bg-white/80 px-4 py-2 text-xs font-bold text-[#2038E2] shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/10 dark:text-[#C8D7FF]">
-              <Sparkles className="h-4 w-4" /> تجربة عضو مبنية على ما يهمّه
-            </span>
-            <h1 id="landing-title" className="mt-7 max-w-[660px] text-[clamp(2.35rem,5.5vw,4.4rem)] font-bold leading-[1.2] tracking-[-0.02em] text-balance">
-              كل عضو له طموح.
-              <span className="mt-1 block text-[#2038E2] dark:text-[#91AEFF]">ولمّاح يعرف من وين يبدأ.</span>
+            <p className="text-sm font-semibold text-[#4153A5] dark:text-[#B8CAFF]">لمّاح · عضوية تصنع أثرًا</p>
+            <h1 id="landing-title" className="mt-7 max-w-[690px] text-[clamp(2.5rem,5.1vw,4.65rem)] font-bold leading-[1.55] tracking-[-0.025em] text-balance">
+              <span className="block">
+                العضوية،{' '}
+                <span className="relative inline-block whitespace-nowrap px-2 text-[#2038E2] dark:text-[#B4C8FF]">
+                  ليست
+                  <svg aria-hidden="true" viewBox="0 0 190 105" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute -inset-x-2 -inset-y-2 h-[calc(100%+16px)] w-[calc(100%+16px)] overflow-visible">
+                    <motion.path d="M19 62 C3 32 52 8 111 13 C166 19 187 40 170 70 C148 102 82 101 36 85 C11 76 13 49 30 29" stroke="#3155F5" strokeWidth="2.5" strokeLinecap="round" initial={reducedMotion ? false : { pathLength: 0, opacity: 0.25 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1, delay: inkDelay, ease: 'easeInOut' }} />
+                    <motion.path d="M28 29 C65 2 154 11 178 44 C185 72 128 99 67 92" stroke="#3155F5" strokeWidth="1.4" strokeLinecap="round" initial={reducedMotion ? false : { pathLength: 0, opacity: 0.2 }} animate={{ pathLength: 1, opacity: 0.85 }} transition={{ duration: 0.85, delay: inkDelay + 0.3, ease: 'easeInOut' }} />
+                  </svg>
+                </span>{' '}
+                بطاقة.
+              </span>
+              <span className="mt-1 block">
+                بل{' '}
+                <span className="relative inline-block whitespace-nowrap">
+                  رحلة قيمة.
+                  <svg aria-hidden="true" viewBox="0 0 240 22" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute -bottom-2 right-0 h-4 w-full overflow-visible">
+                    <motion.path d="M8 12 C72 7 156 12 234 4" stroke="#3155F5" strokeWidth="2.5" strokeLinecap="round" initial={reducedMotion ? false : { pathLength: 0, opacity: 0.3 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 0.8, delay: inkDelay + 0.95, ease: 'easeInOut' }} />
+                    <motion.path d="M21 20 C105 15 177 18 233 13" stroke="#3155F5" strokeWidth="1.5" strokeLinecap="round" initial={reducedMotion ? false : { pathLength: 0, opacity: 0.2 }} animate={{ pathLength: 1, opacity: 0.9 }} transition={{ duration: 0.75, delay: inkDelay + 1.2, ease: 'easeInOut' }} />
+                  </svg>
+                </span>
+              </span>
             </h1>
             <p className="mt-6 max-w-[540px] text-[16px] leading-[1.95] text-[#596273] dark:text-[#D1D5DF] sm:text-lg">
-              تجربة ذكية تربط أهداف أعضاء الجمعية بالفعاليات والفرص المناسبة،
-              وتساعد الإدارة على اكتشاف الاحتياجات وتحويلها إلى مبادرات قابلة للمراجعة.
+              يربط لمّاح طموحات الأعضاء بالفرص الأنسب لهم، ويساعد الجمعية على فهم احتياجاتهم وتحويلها إلى قيمة حقيقية.
             </p>
           </motion.div>
 
