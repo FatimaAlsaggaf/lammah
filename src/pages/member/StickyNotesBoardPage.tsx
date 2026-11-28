@@ -244,11 +244,6 @@ export function StickyNotesBoardPage() {
                     onDelete={() => deleteStickyNote(note.id)}
                   />
                 ))}
-                        </span>
-                      </div>
-                    </motion.article>
-                  );
-                })}
               </AnimatePresence>
             </div>
           )}
