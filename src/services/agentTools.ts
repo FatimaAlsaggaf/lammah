@@ -11,7 +11,7 @@ import {
   getOpportunityRegistrationCount,
   normalizeArabic,
   recommendOpportunitiesForMember,
-} from './analytics';
+} from './analytics.js';
 
 export interface ToolExecutionContext {
   db: LammahDatabase;

@@ -1,5 +1,5 @@
 import type { LammahDatabase } from '../src/types/domain';
-import { runAdminFeedbackSummary, runAdminUnmetNeedsDiscovery, runLammahAgentChat } from './agent';
+import { runAdminFeedbackSummary, runAdminUnmetNeedsDiscovery, runLammahAgentChat } from './agent.js';
 
 const MAX_BODY_BYTES = 1_500_000;
 const responseHeaders = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' };

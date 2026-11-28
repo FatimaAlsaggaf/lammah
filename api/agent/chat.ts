@@ -1,2 +1,2 @@
-import { chat } from '../../server/apiHandlers';
+import { chat } from '../../server/apiHandlers.js';
 export default chat;

@@ -11,7 +11,7 @@ import type {
   LammahDatabase,
   UserRole,
 } from '../src/types/domain';
-import { executeLammahTool } from '../src/services/agentTools';
+import { executeLammahTool } from '../src/services/agentTools.js';
 
 const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite';
 
