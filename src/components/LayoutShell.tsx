@@ -174,7 +174,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
             </span>
             <button
               type="button"
-              aria-labelledby="member-picker-label member-picker-value"
+              aria-label="قائمة حساب العضو"
               aria-haspopup="menu"
               aria-expanded={memberPickerOpen}
               aria-controls="demo-member-list"
@@ -195,7 +195,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                 aria-label="قائمة حساب العضو"
                 className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-2xl border border-[#1A1A1A]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[#272727]"
               >
-                <p className="px-2.5 py-2 text-[11px] text-[#787067] dark:text-[#C7BEB7]">جرّب رحلة عضو مختلف</p>
                 <button type="button" role="menuitem" onClick={() => { setMemberRoute('profile'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] font-semibold text-[#243A88] hover:bg-[#EEF2FF] dark:text-[#B7C8FF] dark:hover:bg-white/10"><User className="h-4 w-4" />الملف والأهداف</button>
                 <p className="border-t border-[#1A1A1A]/10 px-2.5 pb-1 pt-3 text-[11px] text-[#787067] dark:border-white/10 dark:text-[#C7BEB7]">تبديل العضو التجريبي</p>
                 {db.members.map((m) => {
