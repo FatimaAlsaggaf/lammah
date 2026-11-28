@@ -521,7 +521,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                       : 'absolute inset-0 rounded-[19px] border border-[#FF5A00]/15 bg-[#FFF0E4]/95 shadow-sm dark:border-[#FFAE70]/20 dark:bg-[#573A32]/75'}
                   />
                 )}
-                <Icon className="relative h-5 w-5 shrink-0" strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
+                <Icon className="relative h-5 w-5 shrink-0" />
                 <span className="relative block max-w-full truncate px-0.5 text-center text-[10px] font-semibold leading-tight min-[375px]:text-[11px]">
                   {item.shortLabel ?? item.label}
                 </span>
