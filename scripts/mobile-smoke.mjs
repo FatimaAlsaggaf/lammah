@@ -64,9 +64,7 @@ try {
       const customInput = page.getByRole('textbox', { name: /وش هدفك الآخر/ });
       await customInput.waitFor({ state: 'visible' });
       await page.getByRole('button', { name: 'متابعة وتحديد المجالات' }).click();
-      await page.getByRole('alert', { name: /اكتب هدفك الآخر/ }).waitFor().catch(async () => {
-        await page.getByText('اكتب هدفك الآخر في الحقل الظاهر أسفل الخيارات للمتابعة.').waitFor();
-      });
+      await page.getByText('اكتب هدفك الآخر في الحقل الظاهر أسفل الخيارات للمتابعة.').waitFor();
       await customInput.fill('أرغب في تطوير تجربة كبار السن في الخدمات الرقمية');
       await page.getByRole('button', { name: 'متابعة وتحديد المجالات' }).click();
       await page.getByRole('button', { name: 'حفظ الأهداف وتفعيل توصيات لمّاح' }).click();
