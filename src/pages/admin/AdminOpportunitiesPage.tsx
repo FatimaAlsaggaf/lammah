@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CalendarDays, MapPin, Plus, Users, X } from 'lucide-react';
+import { CalendarDays, MapPin, Plus, Users } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { getOpportunityRegistrationCount } from '../../services/analytics';
 import type { AttendanceMode, OpportunityCategory } from '../../types/domain';
@@ -160,14 +160,7 @@ export function AdminOpportunitiesPage() {
                 <h3 id="add-opp-modal-title" className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                   نشر فعالية أو فرصة تجريبية جديدة
                 </h3>
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  aria-label="إغلاق نافذة إضافة فعالية"
-                  className="p-1.5 rounded-lg text-[#787067] dark:text-[#9E958C] hover:bg-[#FFE6D0]/50 dark:hover:bg-[#2B2B2B]"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                
               </div>
 
               <form onSubmit={handleCreate} className="p-6 space-y-4">
