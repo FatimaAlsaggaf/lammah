@@ -1,0 +1,140 @@
+import type { LammahDatabase } from '../src/types/domain';
+import { runAdminFeedbackSummary, runAdminUnmetNeedsDiscovery, runLammahAgentChat } from './agent';
+
+const MAX_BODY_BYTES = 1_500_000;
+const responseHeaders = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' };
+
+export function geminiConfigured(): boolean {
+  const key = process.env.GEMINI_API_KEY?.trim();
+  return Boolean(key && key !== 'MY_GEMINI_API_KEY');
+}
+
+function json(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data), { status, headers: responseHeaders });
+}
+
+function error(message: string, status: number): Response {
+  return json({ error: message }, status);
+}
+
+function validDb(db: unknown): db is LammahDatabase {
+  if (!db || typeof db !== 'object') return false;
+  const value = db as Record<string, unknown>;
+  return ['members', 'opportunities', 'memberGoals', 'registrations', 'attendanceRecords',
+    'pointsTransactions', 'initiativeProposals', 'stickyNotes', 'renewalFeedbacks',
+    'agentActionLogs', 'pointsRules'].every((key) => Array.isArray(value[key]))
+    && typeof value.settings === 'object' && value.settings !== null;
+}
+
+async function readBody(request: Request): Promise<Record<string, unknown> | null> {
+  const headerSize = Number(request.headers.get('content-length'));
+  if (Number.isFinite(headerSize) && headerSize > MAX_BODY_BYTES) return null;
+  const bodyText = await request.text();
+  if (new TextEncoder().encode(bodyText).length > MAX_BODY_BYTES) return null;
+  try {
+    const parsed: unknown = JSON.parse(bodyText);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : null;
+  } catch { return null; }
+}
+
+function methodCheck(request: Request): Response | null {
+  if (request.method !== 'POST') return error('هذه الخدمة تقبل طلبات POST فقط.', 405);
+  return null;
+}
+
+function configurationCheck(): Response | null {
+  if (!geminiConfigured()) return error(
+    'وكيل لمّاح غير مهيأ على الخادم بعد. يجب ضبط GEMINI_API_KEY في متغيرات بيئة Vercel وإعادة نشر الموقع.',
+    503
+  );
+  return null;
+}
+
+function serviceFailure(err: unknown, label: string): Response {
+  // Record full diagnostics only in server-side logs, not in member responses.
+  const detail = err instanceof Error ? err.message : String(err);
+  console.error('[Lammah ' + label + ']', detail);
+  if (/API_KEY_INVALID|API key not valid|permission.denied|PERMISSION_DENIED|UNAUTHENTICATED|401|403/i.test(detail)) {
+    return error('تعذر اعتماد مفتاح Gemini. راجع صلاحية المفتاح وإعدادات الوصول في Vercel.', 502);
+  }
+  if (/429|RESOURCE_EXHAUSTED|quota|rate.limit/i.test(detail)) {
+    return error('وصل وكيل لمّاح إلى حد الطلبات المسموح به مؤقتًا. يرجى المحاولة بعد قليل.', 429);
+  }
+  if (/404|NOT_FOUND|model.*not found/i.test(detail)) {
+    return error('نموذج Gemini المحدد غير متاح لهذا المفتاح. تحقق من GEMINI_MODEL أو صلاحيات النموذج.', 502);
+  }
+  if (/timed.out|timeout|DEADLINE_EXCEEDED|504/i.test(detail)) {
+    return error('استغرق الوكيل وقتًا أطول من المتوقع. أعد المحاولة برسالة أقصر.', 504);
+  }
+  return error('حدث خطأ في خدمة Gemini أثناء تنفيذ الطلب. يرجى المحاولة مجددًا.', 502);
+}
+
+export async function health(request: Request): Promise<Response> {
+  if (request.method !== 'GET') return error('هذه الخدمة تقبل طلبات GET فقط.', 405);
+  return json({
+    status: geminiConfigured() ? 'ready' : 'needs_configuration',
+    service: 'lammah-cx-platform',
+    geminiConfigured: geminiConfigured(),
+    apiRoutesAvailable: true,
+  });
+}
+
+export async function chat(request: Request): Promise<Response> {
+  const blocked = methodCheck(request);
+  if (blocked) return blocked;
+  const payload = await readBody(request);
+  if (!payload) return error('الطلب غير صالح أو أكبر من الحد المسموح.', 400);
+  const { db, activeMemberId, actorRole, history, message } = payload;
+  if (!validDb(db)) return error('بيانات النموذج المرسلة غير مكتملة أو غير صالحة.', 400);
+  if (typeof message !== 'string' || !message.trim() || message.length > 2000) {
+    return error('يرجى كتابة رسالة صالحة لا تتجاوز 2000 حرف.', 400);
+  }
+  const missing = configurationCheck();
+  if (missing) return missing;
+  const safeHistory = Array.isArray(history)
+    ? history.filter((item): item is { role: 'user' | 'assistant'; content: string } => {
+        if (!item || typeof item !== 'object') return false;
+        const entry = item as Record<string, unknown>;
+        return (entry.role === 'user' || entry.role === 'assistant')
+          && typeof entry.content === 'string' && entry.content.length <= 4000;
+      }).slice(-10)
+    : [];
+  const memberId = typeof activeMemberId === 'string' && db.members.some((m) => m.id === activeMemberId)
+    ? activeMemberId : db.activeMemberId;
+  try {
+    const result = await runLammahAgentChat({
+      db,
+      activeMemberId: memberId,
+      actorRole: actorRole === 'admin' ? 'admin' : 'member',
+      history: safeHistory,
+      message: message.trim(),
+    });
+    return json(result);
+  } catch (err) { return serviceFailure(err, 'Chat'); }
+}
+
+export async function summarizeFeedback(request: Request): Promise<Response> {
+  const blocked = methodCheck(request);
+  if (blocked) return blocked;
+  const payload = await readBody(request);
+  if (!payload || !validDb(payload.db)) return error('بيانات النموذج غير صالحة.', 400);
+  const db = payload.db;
+  if (db.stickyNotes.length === 0 && db.renewalFeedbacks.length === 0) {
+    return error('لا توجد ملاحظات أو تقييمات كافية للتلخيص بعد.', 400);
+  }
+  const missing = configurationCheck();
+  if (missing) return missing;
+  try { return json(await runAdminFeedbackSummary(db)); }
+  catch (err) { return serviceFailure(err, 'Feedback Summary'); }
+}
+
+export async function discoverNeeds(request: Request): Promise<Response> {
+  const blocked = methodCheck(request);
+  if (blocked) return blocked;
+  const payload = await readBody(request);
+  if (!payload || !validDb(payload.db)) return error('بيانات النموذج غير صالحة.', 400);
+  const missing = configurationCheck();
+  if (missing) return missing;
+  try { return json(await runAdminUnmetNeedsDiscovery(payload.db)); }
+  catch (err) { return serviceFailure(err, 'Needs Discovery'); }
+}
