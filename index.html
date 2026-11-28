@@ -25,7 +25,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('baqeet_theme_mode') || localStorage.getItem('lammah_theme_mode');
+          var saved = localStorage.getItem('lammah_theme_mode');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
           if (theme === 'dark') {

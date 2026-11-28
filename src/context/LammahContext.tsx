@@ -145,17 +145,13 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
   });
   const [hasManualThemePreference, setHasManualThemePreference] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    const saved =
-      window.localStorage.getItem('baqeet_theme_mode') ??
-      window.localStorage.getItem('lammah_theme_mode');
+    const saved = window.localStorage.getItem('lammah_theme_mode');
     return saved === 'dark' || saved === 'light';
   });
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'light';
-    const saved =
-      window.localStorage.getItem('baqeet_theme_mode') ??
-      window.localStorage.getItem('lammah_theme_mode');
+    const saved = window.localStorage.getItem('lammah_theme_mode');
     if (saved === 'dark' || saved === 'light') {
       return saved;
     }
@@ -175,7 +171,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.toggle('dark', theme === 'dark');
     }
     if (typeof window !== 'undefined' && hasManualThemePreference) {
-      window.localStorage.setItem('baqeet_theme_mode', theme);
       window.localStorage.setItem('lammah_theme_mode', theme);
     }
   }, [theme, hasManualThemePreference]);
