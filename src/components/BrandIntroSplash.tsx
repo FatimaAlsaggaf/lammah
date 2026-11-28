@@ -59,7 +59,7 @@ export function BrandIntroSplash() {
               initial={reduced ? false : { opacity: 0, scale: 0.72, y: 26 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="flex h-28 w-28 items-center justify-center rounded-[34px] border border-white/25 bg-white/15 shadow-[0_20px_80px_rgba(16,24,90,.5)] backdrop-blur-2xl sm:h-32 sm:w-32"
+              className="flex h-28 w-28 items-center justify-center drop-shadow-[0_22px_40px_rgba(35,91,219,.38)] sm:h-32 sm:w-32"
             >
               <div className="scale-[1.32]">
                 <BrandLogo compact size="lg" onDark />
