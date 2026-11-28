@@ -208,7 +208,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
   const [onboardingOpen, setOnboardingOpen] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('autostart') === '1') return false;
+      if (params.get('journey') === '1') return true;\n      if (params.get('autostart') === '1') return false;
     }
     const loaded = lammahRepository.load();
     const current = loaded.members.find((m) => m.id === loaded.activeMemberId) ?? loaded.members[0];
