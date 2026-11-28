@@ -42,6 +42,11 @@ try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.getByRole('heading', { name: /كل عضو له طموح/ }).waitFor();
     await checkWidth(page, 'landing ' + width);
+    assert((await page.locator('.lammah-landing-gradient').evaluate(el => getComputedStyle(el).backgroundImage)).includes('radial-gradient'),
+      'soft pastel brand gradient must render at ' + width);
+    await page.getByRole('button', { name: 'تفعيل الوضع الداكن' }).click();
+    assert(await page.locator('html').evaluate(el => el.classList.contains('dark')), 'dark mode toggle should work');
+    await page.getByRole('button', { name: 'تفعيل الوضع الفاتح' }).click();
     const entry = page.getByRole('button', { name: 'الدخول كتجربة عضو' });
     await entry.click();
     const dialog = page.getByRole('dialog');
@@ -57,16 +62,28 @@ try {
       await nav.getByRole('button', { name: 'ملاحظات' }).click();
       await nav.getByRole('button', { name: 'الرئيسية' }).click();
       await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
-      await page.getByRole('button', { name: 'الملف والأهداف' }).waitFor();
-      await page.getByRole('button', { name: 'العودة لصفحة البداية' }).click();
+      const extras = page.getByRole('navigation', { name: 'خيارات إضافية' });
+      assert.equal(await extras.getByRole('button').count(), 2,
+        'drawer should show only profile and renewal instead of duplicating mobile dock');
+      await extras.getByRole('button', { name: 'الملف والأهداف' }).waitFor();
+      assert.equal(await extras.getByRole('button', { name: 'الرئيسية' }).count(), 0,
+        'main tabs must not be repeated in the drawer');
+      await page.getByRole('button', { name: 'تسجيل الخروج' }).click();
       await page.getByRole('heading', { name: /كل عضو له طموح/ }).waitFor();
       await checkWidth(page, 'return to landing ' + width);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.getByRole('heading', { name: /كل عضو له طموح/ }).waitFor();
       await page.getByRole('button', { name: 'استكشاف لوحة إدارة الجمعية' }).click();
       const adminNav = page.getByRole('navigation', { name: 'التنقل السريع للجوال' });
       assert.equal(await adminNav.getByRole('button').count(), 5, 'expected five admin glass tabs');
+      await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
+      const adminExtras = page.getByRole('navigation', { name: 'خيارات إضافية' });
+      assert.equal(await adminExtras.getByRole('button').count(), 1, 'admin drawer should only show settings');
+      await adminExtras.getByRole('button', { name: 'الإعدادات' }).waitFor();
+      await page.getByRole('button', { name: 'إغلاق القائمة الجانبية' }).click();
       await checkWidth(page, 'admin dashboard ' + width);
     } else {
-      await page.getByRole('button', { name: 'العودة لصفحة البداية' }).click();
+      await page.getByRole('button', { name: 'تسجيل الخروج' }).click();
       await page.getByRole('button', { name: 'استكشاف لوحة إدارة الجمعية' }).click();
       await checkWidth(page, 'desktop admin dashboard ' + width);
     }
