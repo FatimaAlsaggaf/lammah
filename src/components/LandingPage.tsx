@@ -46,7 +46,7 @@ export function LandingPage({
             <button
               type="button"
               onClick={onEnterMember}
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[#2038E2] px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_6px_20px_-8px_rgba(32,56,226,.6)] transition-colors hover:bg-[#172CC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2038E2] sm:px-5 sm:text-sm"
+              className="hidden min-h-11 items-center gap-2 rounded-2xl bg-[#2038E2] px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_6px_20px_-8px_rgba(32,56,226,.6)] transition-colors hover:bg-[#172CC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2038E2] sm:inline-flex sm:px-5 sm:text-sm"
             >
               <span>دخول التجربة</span>
               <ArrowUpLeft className="h-4 w-4" />
