@@ -1,7 +1,7 @@
-@import "tailwindcss";
 /* Saudi typeface: a site-safe hosted fallback. A locally authorised SaudiWeb-Regular.woff2
    in src/assets/fonts/ takes priority through registerSaudiFontAssets(). */
 @import url("https://cdn.jsdelivr.net/gh/mokhtarbsaid/saudi-font@main/all.min.css");
+@import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
