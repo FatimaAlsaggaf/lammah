@@ -105,14 +105,14 @@ export function MemberDashboardPage() {
           {/* Right Narrative + Inline Quick-Ask Bar */}
           <div className="lg:col-span-7 space-y-5">
             <div>
-              <p className="text-xs font-semibold text-[#FFE6D0] tracking-wide">
+              <p className="text-[13px] font-semibold text-[#FFE6D0] tracking-wide">
                 {activeMember.membershipTier} · {activeMember.city} · عضو منذ{' '}
                 <span className="tabular-nums">{activeMember.joinedAt}</span>
               </p>
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#FFFAF5] leading-[1.28] tracking-tight mt-2 text-balance">
                 أهلًا {firstName}، رحلتك في تجربة العميل تبدأ من أهدافك
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#D8CFC6] mt-2.5 leading-relaxed max-w-xl">
+              <p className="text-[15px] sm:text-base text-[#D8CFC6] mt-2.5 leading-relaxed max-w-xl">
                 يقرأ لمّاح أهدافك النشطة ليرشّح لك الفعاليات الأنسب، ويجهّز التسجيل بعد موافقتك،
                 ويرفع احتياجاتك غير الملباة مباشرة لإدارة الجمعية.
               </p>
@@ -127,19 +127,19 @@ export function MemberDashboardPage() {
                   onChange={(e) => setQuickAsk(e.target.value)}
                   aria-label="اسأل وكيل لمّاح مباشرة"
                   placeholder="اسأل لمّاح: رشّح لي ورشة تناسب أهدافي أو اقترح مبادرة جديدة..."
-                  className="flex-1 bg-transparent px-3.5 py-2 text-sm text-[#FFFAF5] placeholder:text-[#D8CFC6]/75 focus:outline-none min-w-0"
+                  className="flex-1 bg-transparent px-3.5 py-2 text-[15px] text-[#FFFAF5] placeholder:text-[#D8CFC6]/75 focus:outline-none min-w-0"
                 />
                 <motion.button
                   type="submit"
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-xs sm:text-sm font-semibold hover:bg-[#354DF0] transition-colors shadow-md shadow-[#1A1A1A]/30 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-[13px] sm:text-base font-semibold hover:bg-[#354DF0] transition-colors shadow-md shadow-[#1A1A1A]/30 whitespace-nowrap shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>اسأل لمّاح</span>
                 </motion.button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#D8CFC6]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#D8CFC6]">
                 <button
                   type="button"
                   onClick={() =>
@@ -188,13 +188,13 @@ export function MemberDashboardPage() {
                 <div className="flex items-center gap-3.5 min-w-0">
                   <LammahOrb state="idle" size="lg" />
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-[#FFE6D0]">
+                    <p className="text-[12px] font-medium text-[#FFE6D0]">
                       المستوى التقديري (تجريبي)
                     </p>
                     <p className="text-lg font-bold text-[#FFFAF5] truncate mt-0.5">
                       {badgeTier.title}
                     </p>
-                    <p className="text-xs text-[#D8CFC6] mt-0.5 tabular-nums">
+                    <p className="text-[13px] text-[#D8CFC6] mt-0.5 tabular-nums">
                       {badgeTier.nextTierPoints
                         ? `متبقي ${badgeTier.pointsRemaining} نقطة للمستوى التالي`
                         : 'أعلى مستوى تقديري في النموذج'}
@@ -226,19 +226,19 @@ export function MemberDashboardPage() {
                   <p className="text-xl sm:text-2xl font-bold text-[#FFFAF5]">
                     <AnimatedCounter value={memberGoals.length} />
                   </p>
-                  <p className="text-[11px] text-[#D8CFC6] mt-0.5">أهداف نشطة</p>
+                  <p className="text-[12px] text-[#D8CFC6] mt-0.5">أهداف نشطة</p>
                 </div>
                 <div className="px-2">
                   <p className="text-xl sm:text-2xl font-bold text-[#007BFF]">
                     <AnimatedCounter value={activeRegistrations.length} />
                   </p>
-                  <p className="text-[11px] text-[#D8CFC6] mt-0.5">تسجيلات فعّالة</p>
+                  <p className="text-[12px] text-[#D8CFC6] mt-0.5">تسجيلات فعّالة</p>
                 </div>
                 <div className="px-2">
                   <p className="text-xl sm:text-2xl font-bold text-[#FF5A00]">
                     <AnimatedCounter value={verifiedAttendanceCount} />
                   </p>
-                  <p className="text-[11px] text-[#D8CFC6] mt-0.5">حضور معتمد</p>
+                  <p className="text-[12px] text-[#D8CFC6] mt-0.5">حضور معتمد</p>
                 </div>
               </div>
             </div>
@@ -259,10 +259,10 @@ export function MemberDashboardPage() {
               <ClipboardCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <h3 className="text-[15px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 موعد تجديد عضويتك يقترب ({daysLeft > 0 ? `بعد ${daysLeft} يومًا` : 'قريبًا'})
               </h3>
-              <p className="text-xs sm:text-sm text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
+              <p className="text-[13px] sm:text-base text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
                 راجع ملخص إنجازاتك هذا العام وشاركنا تقييمك السريع في 5 خطوات قصيرة لتخصيص برامج العام القادم.
               </p>
             </div>
@@ -272,7 +272,7 @@ export function MemberDashboardPage() {
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setMemberRoute('renewal')}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5A00] text-[#FFFAF5] text-xs sm:text-sm font-semibold hover:bg-[#E04F00] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5A00] text-[#FFFAF5] text-[13px] sm:text-base font-semibold hover:bg-[#E04F00] transition-colors whitespace-nowrap shrink-0"
           >
             <span>ابدأ تقييم التجديد</span>
             <ArrowLeft className="w-4 h-4" />
@@ -284,7 +284,7 @@ export function MemberDashboardPage() {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF]">
+            <p className="text-[13px] font-semibold text-[#2038E2] dark:text-[#007BFF]">
               ترشيحات مخصّصة بالذكاء الاصطناعي
             </p>
             <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
@@ -294,7 +294,7 @@ export function MemberDashboardPage() {
           <button
             type="button"
             onClick={() => setMemberRoute('opportunities')}
-            className="text-xs sm:text-sm font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="text-[13px] sm:text-base font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 inline-flex items-center gap-1.5 whitespace-nowrap"
           >
             <span>استكشاف كل الفرص</span>
             <ArrowLeft className="w-4 h-4" />
@@ -318,14 +318,14 @@ export function MemberDashboardPage() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/90 via-[#1A1A1A]/25 to-transparent flex flex-col justify-between p-5">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#FFE6D0] font-semibold">
+                    <div className="flex items-center justify-between gap-2 text-[13px] text-[#FFE6D0] font-semibold">
                       <span>الترشيح الأبرز لأهدافك</span>
                       <span className="tabular-nums text-[#FFFAF5]">
                         {leadRecommendation.opportunity.date}
                       </span>
                     </div>
                     <div>
-                      <p className="text-xs text-[#FFE6D0]">
+                      <p className="text-[13px] text-[#FFE6D0]">
                         {leadRecommendation.opportunity.category} ·{' '}
                         {leadRecommendation.opportunity.attendanceMode}
                       </p>
@@ -337,16 +337,16 @@ export function MemberDashboardPage() {
                 </div>
 
                 <div className="p-5 sm:p-6 space-y-4">
-                  <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] leading-relaxed">
+                  <p className="text-[15px] text-[#524B44] dark:text-[#D8CFC6] leading-relaxed">
                     {leadRecommendation.opportunity.shortDescription}
                   </p>
                   <div className="pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 flex items-start gap-2.5">
                     <Sparkles className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                      <p className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
                         لماذا يرشّحها لك لمّاح؟
                       </p>
-                      <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
+                      <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
                         {leadRecommendation.reasons.join('، ')}.
                       </p>
                     </div>
@@ -355,7 +355,7 @@ export function MemberDashboardPage() {
               </div>
 
               <div className="px-5 sm:px-6 py-4 bg-[#FFE6D0]/40 dark:bg-[#1E1E1E] border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 flex items-center justify-between gap-3">
-                <span className="text-xs font-medium text-[#524B44] dark:text-[#D8CFC6]">
+                <span className="text-[13px] font-medium text-[#524B44] dark:text-[#D8CFC6]">
                   {leadRecommendation.isAttendanceVerified
                     ? 'تم اعتماد الحضور'
                     : leadRecommendation.isRegistered
@@ -366,7 +366,7 @@ export function MemberDashboardPage() {
                   type="button"
                   whileTap={{ scale: 0.98 }}
                   onClick={() => openOpportunityById(leadRecommendation.opportunity.id)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-xs font-semibold hover:bg-[#192EC2] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-[13px] font-semibold hover:bg-[#192EC2] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>التفاصيل والتسجيل</span>
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -382,11 +382,11 @@ export function MemberDashboardPage() {
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-[#FFE6D0]/80 dark:bg-[#2B2B2B] text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center font-mono text-sm font-bold shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-[#FFE6D0]/80 dark:bg-[#2B2B2B] text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center font-mono text-[15px] font-bold shrink-0">
                             0{index + 2}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] truncate">
+                            <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] truncate">
                               <span className="font-semibold text-[#2038E2] dark:text-[#007BFF]">
                                 {rec.opportunity.category}
                               </span>{' '}
@@ -398,7 +398,7 @@ export function MemberDashboardPage() {
                             </h4>
                           </div>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#787067] dark:text-[#D8CFC6] whitespace-nowrap shrink-0">
+                        <span className="text-[12px] font-semibold text-[#787067] dark:text-[#D8CFC6] whitespace-nowrap shrink-0">
                           {rec.isAttendanceVerified
                             ? 'حضور معتمد'
                             : rec.isRegistered
@@ -407,13 +407,13 @@ export function MemberDashboardPage() {
                         </span>
                       </div>
 
-                      <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] line-clamp-2 leading-relaxed">
+                      <p className="text-[15px] text-[#524B44] dark:text-[#D8CFC6] line-clamp-2 leading-relaxed">
                         {rec.opportunity.shortDescription}
                       </p>
                     </div>
 
                     <div className="mt-4 pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] leading-relaxed line-clamp-1">
+                      <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] leading-relaxed line-clamp-1">
                         <span className="font-semibold text-[#FF5A00]">
                           سبب الترشيح:
                         </span>{' '}
@@ -422,7 +422,7 @@ export function MemberDashboardPage() {
                       <button
                         type="button"
                         onClick={() => openOpportunityById(rec.opportunity.id)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 whitespace-nowrap shrink-0 self-end sm:self-auto"
+                        className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 whitespace-nowrap shrink-0 self-end sm:self-auto"
                       >
                         <span>عرض التفاصيل</span>
                         <ArrowLeft className="w-3.5 h-3.5" />
@@ -449,7 +449,7 @@ export function MemberDashboardPage() {
                 <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                   خارطة أهدافك الحالية
                 </h3>
-                <p className="text-xs text-[#787067] dark:text-[#D8CFC6]">
+                <p className="text-[13px] text-[#787067] dark:text-[#D8CFC6]">
                   يتحدّث تقدّمك تلقائيًا مع مشاركاتك المعتمدة في الجمعية
                 </p>
               </div>
@@ -457,7 +457,7 @@ export function MemberDashboardPage() {
             <button
               type="button"
               onClick={() => setOnboardingOpen(true)}
-              className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 whitespace-nowrap"
+              className="text-[13px] font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 whitespace-nowrap"
             >
               تعديل الأهداف
             </button>
@@ -465,11 +465,11 @@ export function MemberDashboardPage() {
 
           {memberGoals.length === 0 ? (
             <div className="py-10 text-center">
-              <p className="text-sm text-[#524B44] dark:text-[#D8CFC6]">لم تحدد أهدافك بعد.</p>
+              <p className="text-[15px] text-[#524B44] dark:text-[#D8CFC6]">لم تحدد أهدافك بعد.</p>
               <button
                 type="button"
                 onClick={() => setOnboardingOpen(true)}
-                className="mt-3 px-4 py-2 text-sm font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2]"
+                className="mt-3 px-4 py-2 text-[15px] font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2]"
               >
                 حدّد أهدافك الآن
               </button>
@@ -482,20 +482,20 @@ export function MemberDashboardPage() {
                   className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="font-mono text-xs font-bold text-[#787067] dark:text-[#9E958C] mt-1 tabular-nums">
+                    <span className="font-mono text-[13px] font-bold text-[#787067] dark:text-[#9E958C] mt-1 tabular-nums">
                       0{idx + 1}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                      <p className="text-[15px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                         {goal.title}
                       </p>
                       {goal.customDescription && (
-                        <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-1 leading-relaxed">
+                        <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-1 leading-relaxed">
                           {goal.customDescription}
                         </p>
                       )}
                       {goal.topics.length > 0 && (
-                        <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1.5">
+                        <p className="text-[13px] text-[#787067] dark:text-[#9E958C] mt-1.5">
                           {goal.topics.join(' · ')}
                         </p>
                       )}
@@ -510,7 +510,7 @@ export function MemberDashboardPage() {
                     fromColor="#2038E2"
                     toColor="#007BFF"
                     label={`${goal.progressPercent}%`}
-                    labelClassName="text-[11px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]"
+                    labelClassName="text-[12px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]"
                   />
                 </li>
               ))}
@@ -529,7 +529,7 @@ export function MemberDashboardPage() {
                 <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                   محطات رحلتك التفاعلية
                 </h3>
-                <p className="text-xs text-[#787067] dark:text-[#D8CFC6]">
+                <p className="text-[13px] text-[#787067] dark:text-[#D8CFC6]">
                   انتقال سريع لتجارب العضو داخل لمّاح
                 </p>
               </div>
@@ -546,10 +546,10 @@ export function MemberDashboardPage() {
                     <StickyNote className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                    <p className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
                       لوحة الملاحظات الخاصة
                     </p>
-                    <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
+                    <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
                       {memberNotesCount > 0
                         ? `لديك ${memberNotesCount} ملاحظات مرسلة لإدارة الجمعية`
                         : 'شاركنا ما أعجبك أو مقترحك عبر Sticky Notes'}
@@ -569,10 +569,10 @@ export function MemberDashboardPage() {
                     <Award className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                    <p className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
                       سجل النقاط والشارات
                     </p>
-                    <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
+                    <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
                       رصيدك الحالي <span className="tabular-nums">{memberPoints}</span> نقطة ·{' '}
                       {badgeTier.title}
                     </p>
@@ -595,10 +595,10 @@ export function MemberDashboardPage() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                    <p className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
                       تقييم التجديد السنوي
                     </p>
-                    <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
+                    <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
                       {hasSubmittedRenewal
                         ? 'تم حفظ تقييمك — اضغط لمراجعة ملخص رحلتك'
                         : 'استعرض إنجازات العام وقيّم تجربتك في دقيقتين'}
@@ -610,7 +610,7 @@ export function MemberDashboardPage() {
             </div>
           </div>
 
-          <p className="text-[11px] text-[#787067] dark:text-[#9E958C] pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 leading-relaxed">
+          <p className="text-[12px] text-[#787067] dark:text-[#9E958C] pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 leading-relaxed">
             سياسة النقاط: التسجيل في الفعالية لا يمنح نقاطًا تلقائيًا؛ تُضاف النقاط فور اعتماد حضورك
             الفعلي من إدارة الجمعية.
           </p>
