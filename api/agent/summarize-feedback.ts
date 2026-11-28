@@ -1,2 +1,4 @@
 import { summarizeFeedback } from '../../server/apiHandlers.js';
-export default summarizeFeedback;
+import { vercelHandler } from '../../server/vercelAdapter.js';
+
+export default vercelHandler('/api/agent/summarize-feedback', summarizeFeedback);

@@ -1,2 +1,4 @@
 import { health } from '../server/apiHandlers.js';
-export default health;
+import { vercelHandler } from '../server/vercelAdapter.js';
+
+export default vercelHandler('/api/health', health);

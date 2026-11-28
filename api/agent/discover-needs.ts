@@ -1,2 +1,4 @@
 import { discoverNeeds } from '../../server/apiHandlers.js';
-export default discoverNeeds;
+import { vercelHandler } from '../../server/vercelAdapter.js';
+
+export default vercelHandler('/api/agent/discover-needs', discoverNeeds);

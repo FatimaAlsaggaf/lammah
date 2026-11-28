@@ -1,2 +1,4 @@
 import { chat } from '../../server/apiHandlers.js';
-export default chat;
+import { vercelHandler } from '../../server/vercelAdapter.js';
+
+export default vercelHandler('/api/agent/chat', chat);
