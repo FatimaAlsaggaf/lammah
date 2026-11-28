@@ -27,3 +27,9 @@ jobs:
         run: npm run lint
       - name: Production frontend build
         run: npm run build
+      - name: Install browser smoke-test tools
+        run: |
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Verify mobile and desktop entry flows
+        run: node scripts/mobile-smoke.mjs

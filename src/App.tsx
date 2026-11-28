@@ -3,12 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { LammahProvider, useLammah } from './context/LammahContext';
+import type { UserRole } from './types/domain';
 import { LayoutShell } from './components/LayoutShell';
 import { OnboardingModal } from './components/OnboardingModal';
 import { BrandIntroSplash } from './components/BrandIntroSplash';
+import { LandingPage } from './components/LandingPage';
 import { PageTransition } from './components/motion/LammahMotion';
 
 // Member Portal Pages
@@ -75,15 +77,72 @@ function LammahRouter() {
   return <PageTransition pageKey={pageKey}>{renderView()}</PageTransition>;
 }
 
+const PORTAL_SESSION_KEY = 'lammah_demo_portal_entered_v1';
+
+function readPortalEntry(): boolean {
+  if (typeof window === 'undefined') return false;
+  const query = new URLSearchParams(window.location.search);
+  // Preserve direct demo/filming links used before the new landing screen.
+  if (query.get('autostart') === '1' || query.get('journey') === '1') return true;
+  try {
+    return window.sessionStorage.getItem(PORTAL_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function LammahExperience() {
+  const {
+    theme, toggleTheme, role, activeMember, setRole, setMemberRoute,
+    setAdminRoute, setOnboardingOpen,
+  } = useLammah();
+  const [entered, setEntered] = useState(readPortalEntry);
+
+  const enter = (nextRole: UserRole) => {
+    setRole(nextRole);
+    setMemberRoute('dashboard');
+    setAdminRoute('overview');
+    // Let judges experience the full 3-step journey on each new member demo entry.
+    setOnboardingOpen(nextRole === 'member');
+    try { window.sessionStorage.setItem(PORTAL_SESSION_KEY, '1'); }
+    catch { /* Session storage is only a convenience. */ }
+    setEntered(true);
+  };
+
+  const returnToLanding = () => {
+    setOnboardingOpen(false);
+    setEntered(false);
+    try { window.sessionStorage.removeItem(PORTAL_SESSION_KEY); }
+    catch { /* Still return to landing when storage is unavailable. */ }
+  };
+
+  return (
+    <>
+      {entered ? (
+        <LayoutShell onReturnToLanding={returnToLanding}>
+          <LammahRouter />
+        </LayoutShell>
+      ) : (
+        <LandingPage
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          memberId={activeMember.id}
+          memberName={activeMember.fullName}
+          onEnterMember={() => enter('member')}
+          onEnterAdmin={() => enter('admin')}
+        />
+      )}
+      {entered && role === 'member' && <OnboardingModal />}
+      <BrandIntroSplash />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LammahProvider>
-        <LayoutShell>
-          <LammahRouter />
-        </LayoutShell>
-        <OnboardingModal />
-        <BrandIntroSplash />
+        <LammahExperience />
       </LammahProvider>
     </MotionConfig>
   );
