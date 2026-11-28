@@ -57,7 +57,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
   {
     id: 'register-consent',
     title: 'جهّز طلب تسجيل بموافقة صريحة',
-    subtitle: 'يحجز لك مقعدًا في ديوانية قادة تجربة العميل فقط بعد تأكيدك المباشر',
+    subtitle: 'يجهّز طلب تسجيل تجريبي في الديوانية، ولا ينفّذه إلا بعد موافقتك',
     prompt: 'أريد التسجيل في ديوانية قادة تجربة العميل، جهّز لي طلب التسجيل بعد موافقتي.',
     icon: ShieldCheck,
     accentClass: 'bg-[#007BFF]/12 dark:bg-[#007BFF]/20 text-[#007BFF]',
@@ -174,6 +174,9 @@ export function AgentChatPage() {
 
         setChatMessages((prev) => [...prev, assistantMessage]);
       } catch (err) {
+        // Keep the question ready for a real retry; don't leave an unanswered duplicate in history.
+        setInput(text);
+        setChatMessages((prev) => prev.filter((message) => message.id !== userMessage.id));
         setErrorMsg(
           err instanceof Error
             ? err.message
@@ -198,7 +201,7 @@ export function AgentChatPage() {
     const res = registerOpportunity(opportunityId, 'agent_confirmed');
     setChatMessages((prev) =>
       prev.map((m) =>
-        m.id === messageId ? { ...m, pendingActionStatus: 'confirmed' } : m
+        m.id === messageId ? { ...m, pendingActionStatus: res.created ? 'confirmed' : 'cancelled' } : m
       )
     );
     const followUp: AgentChatMessage = {
@@ -266,7 +269,7 @@ export function AgentChatPage() {
               </h2>
               <p className="text-sm sm:text-base text-[#524B44] dark:text-[#D8CFC6] max-w-xl mx-auto leading-relaxed">
                 أحلّل أهدافك، أرشّح لك الفعاليات المتوافقة معها، أجهّز تسجيلك بعد موافقتك الصريحة،
-                وأرفع الفجوات غير المغطاة كمقترحات لإدارة الجمعية.
+                وأرفع الاحتياجات المشتركة غير المغطاة كمقترحات تراجعها إدارة الجمعية.
               </p>
             </div>
           </div>
@@ -368,7 +371,7 @@ export function AgentChatPage() {
               <p className="text-[11px] text-[#524B44] dark:text-[#D8CFC6] truncate">
                 {loading
                   ? 'يحلّل أهدافك ويبحث في قاعدة الفرص عبر الأدوات الفعلية...'
-                  : 'جلسة تفاعلية متصلة بقاعدة بيانات الفرص والأهداف'}
+                  : 'جلسة تفاعلية تستخدم بيانات النموذج الفعلية وأدوات البحث والتحليل'}
               </p>
             </div>
           </div>
