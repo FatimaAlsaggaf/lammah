@@ -99,7 +99,7 @@ export function saveMemberOnboardingAndGoals(
       category === 'custom' && customGoalText.trim()
         ? customGoalText.trim()
         : categoryLabels[category],
-    customDescription: customGoalText.trim() || undefined,
+    customDescription: category === 'custom' || !selectedCategories.includes('custom') ? (customGoalText.trim() || undefined) : undefined,
     topics: selectedTopics.length > 0 ? selectedTopics : ['تصميم رحلة العميل'],
     status: 'active',
     progressPercent: 15,
