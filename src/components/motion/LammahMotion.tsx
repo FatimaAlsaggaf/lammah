@@ -159,8 +159,8 @@ export function AnimatedCounter({
 export function AnimatedProgressBar({
   percent,
   heightClass = 'h-2',
-  trackClass = 'bg-slate-200/80 dark:bg-slate-800',
-  fillClass = 'bg-gradient-to-l from-blue-600 via-indigo-500 to-violet-600',
+  trackClass = 'bg-[#FFE6D0]/70 dark:bg-[#2F2C29]',
+  fillClass = 'bg-gradient-to-l from-[#2038E2] to-[#007BFF]',
 }: {
   percent: number;
   heightClass?: string;
@@ -190,13 +190,13 @@ export function RadialRingProgress({
   percent,
   size = 64,
   strokeWidth = 6,
-  trackColor = 'rgba(148,163,184,0.2)',
+  trackColor = 'rgba(26, 26, 26, 0.12)',
   gradientId = 'lammahRing',
-  fromColor = '#38BDF8',
-  toColor = '#8B5CF6',
+  fromColor = '#2038E2',
+  toColor = '#007BFF',
   label,
   sublabel,
-  labelClassName = 'text-sm font-bold text-slate-900 dark:text-white',
+  labelClassName = 'text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]',
 }: {
   percent: number;
   size?: number;
@@ -267,7 +267,7 @@ export function RadialRingProgress({
             </span>
           )}
           {sublabel && (
-            <span className="text-[10px] text-slate-400 mt-0.5 leading-none">{sublabel}</span>
+            <span className="text-[10px] text-[#787067] dark:text-[#D8CFC6] mt-0.5 leading-none">{sublabel}</span>
           )}
         </div>
       )}
@@ -304,7 +304,7 @@ export function ArchitecturalGridPattern({
           <path
             d="M 32 0 L 0 0 0 32"
             fill="none"
-            stroke={light ? 'rgba(15, 27, 53, 0.06)' : 'rgba(255, 255, 255, 0.07)'}
+            stroke={light ? 'rgba(26, 26, 26, 0.05)' : 'rgba(255, 230, 208, 0.07)'}
             strokeWidth="1"
           />
         </pattern>
@@ -359,7 +359,7 @@ export function LammahOrb({
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className={`absolute -inset-1.5 ${radiusClass} bg-gradient-to-tr from-sky-400/50 via-indigo-500/45 to-violet-500/55 blur-md`}
+        className={`absolute -inset-1.5 ${radiusClass} bg-gradient-to-tr from-[#2038E2]/45 via-[#007BFF]/40 to-[#FF5A00]/35 blur-md`}
       />
 
       {/* Precision orbital ring (visible on lg/xl) */}
@@ -387,13 +387,13 @@ export function LammahOrb({
             stroke="url(#lammahOrbitGrad)"
             strokeWidth="1.2"
             strokeDasharray="18 10 6 10"
-            strokeOpacity="0.65"
+            strokeOpacity="0.7"
           />
           <defs>
             <linearGradient id="lammahOrbitGrad" x1="0" y1="0" x2="88" y2="88">
-              <stop offset="0%" stopColor="#38BDF8" />
-              <stop offset="50%" stopColor="#818CF8" />
-              <stop offset="100%" stopColor="#C084FC" />
+              <stop offset="0%" stopColor="#007BFF" />
+              <stop offset="55%" stopColor="#2038E2" />
+              <stop offset="100%" stopColor="#FF5A00" />
             </linearGradient>
           </defs>
         </motion.svg>
@@ -413,14 +413,14 @@ export function LammahOrb({
             ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
             : { duration: 0.3 }
         }
-        className={`relative ${dims} ${radiusClass} bg-gradient-to-br from-sky-400/80 via-indigo-500/80 to-violet-500/80 p-[1.5px] shadow-lg shadow-indigo-950/35`}
+        className={`relative ${dims} ${radiusClass} bg-gradient-to-br from-[#007BFF]/80 via-[#2038E2]/90 to-[#FF5A00]/75 p-[1.5px] shadow-lg shadow-[#1A1A1A]/35`}
       >
         <div
-          className={`w-full h-full ${innerRadius} bg-gradient-to-b from-[#112247] to-[#081022] flex items-center justify-center relative overflow-hidden`}
+          className={`w-full h-full ${innerRadius} bg-gradient-to-b from-[#232634] to-[#1A1A1A] flex items-center justify-center relative overflow-hidden`}
         >
           <div
             aria-hidden="true"
-            className="absolute -top-3 inset-x-0 h-6 bg-sky-400/20 blur-md rounded-full"
+            className="absolute -top-3 inset-x-0 h-6 bg-[#007BFF]/25 blur-md rounded-full"
           />
           <motion.svg
             viewBox="0 0 28 28"
@@ -446,8 +446,8 @@ export function LammahOrb({
             />
             <path
               d="M14 7.8L16.8 12.1L14 19.4L11.2 12.1L14 7.8Z"
-              fill="#FFFFFF"
-              fillOpacity="0.95"
+              fill="#FFFAF5"
+              fillOpacity="0.96"
             />
             <defs>
               <linearGradient
@@ -458,9 +458,9 @@ export function LammahOrb({
                 y2="25.5"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stopColor="#7DD3FC" />
-                <stop offset="0.5" stopColor="#818CF8" />
-                <stop offset="1" stopColor="#C084FC" />
+                <stop stopColor="#007BFF" />
+                <stop offset="0.55" stopColor="#2038E2" />
+                <stop offset="1" stopColor="#FF5A00" />
               </linearGradient>
             </defs>
           </motion.svg>
@@ -478,7 +478,7 @@ export function ThinkingSkeleton({ label }: { label: string }) {
     <div className="lammah-card rounded-2xl p-4 space-y-3 max-w-md w-full">
       <div className="flex items-center gap-3">
         <LammahOrb state="thinking" size="sm" />
-        <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+        <span className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF]">
           {label}
         </span>
       </div>

@@ -138,13 +138,13 @@ export function RenewalEvaluationPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF]">
             استبيان تفاعلي قصير قبل التجديد
           </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
             تقييم تجربة العضوية
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p className="text-xs sm:text-sm text-[#524B44] dark:text-[#D8CFC6] mt-1">
             تاريخ التجديد التجريبي:{' '}
             <span className="font-mono tabular-nums">{activeMember.renewalDate}</span> (
             {daysLeft > 0 ? `متبقي ${daysLeft} يومًا` : 'مستحق قريبًا'}) · نافذة التذكير:{' '}
@@ -171,10 +171,10 @@ export function RenewalEvaluationPage() {
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center font-mono text-xs font-bold transition-all ${
                       isCurrent
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+                        ? 'bg-[#2038E2] text-[#FFFAF5] shadow-sm shadow-[#2038E2]/30'
                         : isCompleted
-                          ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                          ? 'bg-[#FFE6D0] dark:bg-[#FFE6D0]/15 text-[#2038E2] dark:text-[#FFE6D0]'
+                          : 'bg-[#FFF3E8] dark:bg-[#2B2B2B] text-[#787067] dark:text-[#9E958C]'
                     }`}
                   >
                     {isCompleted ? <Check className="w-4 h-4" /> : `0${num}`}
@@ -182,8 +182,8 @@ export function RenewalEvaluationPage() {
                   <span
                     className={`text-[11px] font-medium truncate max-w-full ${
                       isCurrent
-                        ? 'text-indigo-700 dark:text-indigo-300 font-semibold'
-                        : 'text-slate-500 dark:text-slate-400'
+                        ? 'text-[#2038E2] dark:text-[#66B2FF] font-semibold'
+                        : 'text-[#787067] dark:text-[#9E958C]'
                     }`}
                   >
                     {label}
@@ -196,7 +196,7 @@ export function RenewalEvaluationPage() {
       )}
 
       <AnimatePresence mode="wait" custom={direction}>
-        {/* Step 0: Midnight Executive Journey Recap */}
+        {/* Step 0: Executive Journey Recap */}
         {step === 0 && (
           <motion.section
             key="renewal-step-0"
@@ -208,18 +208,18 @@ export function RenewalEvaluationPage() {
             transition={{ duration: 0.26, ease: LAMMAH_EASE }}
             className="lammah-card rounded-[26px] overflow-hidden"
           >
-            <div className="lammah-hero-surface text-white p-6 sm:p-8 relative overflow-hidden">
+            <div className="lammah-hero-surface text-[#FFFAF5] p-6 sm:p-8 relative overflow-hidden">
               <ArchitecturalGridPattern />
               <div className="relative flex items-start gap-4">
                 <LammahOrb state="idle" size="md" />
                 <div>
-                  <p className="text-xs font-semibold text-sky-300">
+                  <p className="text-xs font-semibold text-[#FFE6D0]">
                     ملخص رحلتك الفعلي من بياناتك المسجلة
                   </p>
                   <h3 className="text-xl sm:text-2xl font-bold mt-1">
                     إنجازاتك خلال فترة عضويتك، {activeMember.fullName}
                   </h3>
-                  <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#D8CFC6] mt-2 leading-relaxed">
                     قبل أن تشاركنا رأيك، إليك ملخصًا حقيقيًا لمشاركاتك وأهدافك المسجلة لدينا حتى
                     اليوم:
                   </p>
@@ -228,28 +228,28 @@ export function RenewalEvaluationPage() {
             </div>
 
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/60 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200/80 dark:divide-slate-800 text-center">
+              <div className="rounded-2xl border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 bg-[#FFF3E8]/55 dark:bg-[#2B2B2B] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12 text-center">
                 <div className="p-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">الأهداف</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
+                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">الأهداف</p>
+                  <p className="text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-1">
                     <AnimatedCounter value={memberGoals.length} />
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">التسجيلات</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
+                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">التسجيلات</p>
+                  <p className="text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-1">
                     <AnimatedCounter value={memberRegistrations.length} />
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">حضور معتمد</p>
-                  <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">
+                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">حضور معتمد</p>
+                  <p className="text-2xl font-bold text-[#007BFF] dark:text-[#66B2FF] mt-1">
                     <AnimatedCounter value={verifiedAttendances.length} />
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">النقاط</p>
-                  <p className="text-2xl font-bold text-indigo-700 dark:text-indigo-400 mt-1">
+                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">النقاط</p>
+                  <p className="text-2xl font-bold text-[#2038E2] dark:text-[#FFE6D0] mt-1">
                     <AnimatedCounter value={memberPoints} />
                   </p>
                 </div>
@@ -257,13 +257,13 @@ export function RenewalEvaluationPage() {
 
               {memberGoals.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                  <p className="text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-2">
                     أهدافك التي عملت عليها:
                   </p>
-                  <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
+                  <ul className="space-y-1.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]">
                     {memberGoals.map((g) => (
                       <li key={g.id} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF] shrink-0" />
                         <span>{g.title}</span>
                       </li>
                     ))}
@@ -271,15 +271,15 @@ export function RenewalEvaluationPage() {
                 </div>
               )}
 
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+              <div className="pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs text-[#787067] dark:text-[#9E958C]">
                   يستغرق التقييم أقل من دقيقتين ويساعد الجمعية على تحسين تجربتك.
                 </p>
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.98 }}
                   onClick={() => goToStep(1)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm shadow-[#2038E2]/25 whitespace-nowrap shrink-0 transition-colors"
                 >
                   <span>بدء التقييم التفاعلي</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -302,10 +302,10 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
                 السؤال 01 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 ما مدى رضاك العام عن تجربتك مع الجمعية خلال هذه الفترة؟
               </h3>
             </div>
@@ -323,15 +323,15 @@ export function RenewalEvaluationPage() {
                     aria-pressed={selected}
                     className={`flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-2xl border transition-all ${
                       selected
-                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 ring-2 ring-indigo-600/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#2038E2] dark:text-[#FFFAF5] ring-2 ring-[#2038E2]/20 dark:ring-[#007BFF]/25'
+                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
                     }`}
                   >
                     <Star
                       className={`w-6 h-6 transition-transform ${
                         rating <= satisfactionRating
-                          ? 'fill-amber-400 text-amber-500 scale-110'
-                          : 'text-slate-300 dark:text-slate-600'
+                          ? 'fill-[#FF5A00] text-[#FF5A00] scale-110'
+                          : 'text-[#1A1A1A]/20 dark:text-[#FFE6D0]/25'
                       }`}
                     />
                     <span className="text-base font-bold font-mono tabular-nums">{rating}</span>
@@ -339,15 +339,15 @@ export function RenewalEvaluationPage() {
                 );
               })}
             </div>
-            <p className="text-center text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+            <p className="text-center text-sm font-semibold text-[#2038E2] dark:text-[#66B2FF]">
               {SATISFACTION_LABELS[satisfactionRating]}
             </p>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
               <button
                 type="button"
                 onClick={() => goToStep(0)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>ملخص رحلتي</span>
@@ -356,7 +356,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(2)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -378,10 +378,10 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
                 السؤال 02 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 كيف تقيّم مدى استفادتك الفعلية من العضوية والفعاليات؟
               </h3>
             </div>
@@ -398,22 +398,22 @@ export function RenewalEvaluationPage() {
                     aria-pressed={selected}
                     className={`p-4 rounded-2xl border text-right font-semibold text-sm flex items-center justify-between gap-2 transition-all ${
                       selected
-                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-200 ring-1 ring-indigo-600/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#1A1A1A] dark:text-[#FFFAF5] ring-1 ring-[#2038E2]/20'
+                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
                     }`}
                   >
                     <span>{option}</span>
-                    {selected && <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
+                    {selected && <Check className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />}
                   </motion.button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
               <button
                 type="button"
                 onClick={() => goToStep(1)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -422,7 +422,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(3)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -444,10 +444,10 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
                 السؤال 03 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 ما مدى اقترابك من تحقيق الأهداف التي انضممت لأجلها؟
               </h3>
             </div>
@@ -471,22 +471,22 @@ export function RenewalEvaluationPage() {
                     aria-pressed={selected}
                     className={`p-4 rounded-2xl border text-right font-semibold text-sm flex items-center justify-between gap-2 transition-all ${
                       selected
-                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-200 ring-1 ring-indigo-600/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#1A1A1A] dark:text-[#FFFAF5] ring-1 ring-[#2038E2]/20'
+                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
                     }`}
                   >
                     <span>{option}</span>
-                    {selected && <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
+                    {selected && <Check className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />}
                   </motion.button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
               <button
                 type="button"
                 onClick={() => goToStep(2)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -495,7 +495,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(4)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -517,13 +517,13 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
                 السؤال 04 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 ما الخدمات أو الفرص التي تتمنى توفرها في الفترة القادمة؟
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1">
                 يمكنك اختيار أكثر من خيار
               </p>
             </div>
@@ -540,22 +540,22 @@ export function RenewalEvaluationPage() {
                     aria-pressed={active}
                     className={`p-4 rounded-2xl border text-right text-sm font-medium flex items-center justify-between gap-2 transition-all ${
                       active
-                        ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/50 text-violet-950 dark:text-violet-200 ring-1 ring-violet-600/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#1A1A1A] dark:text-[#FFFAF5] ring-1 ring-[#2038E2]/20'
+                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
                     }`}
                   >
                     <span>{srv}</span>
-                    {active && <Check className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />}
+                    {active && <Check className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF] shrink-0" />}
                   </motion.button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
               <button
                 type="button"
                 onClick={() => goToStep(3)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -564,7 +564,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(5)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -586,13 +586,13 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
                 السؤال 05 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 ما نيتك الحالية بخصوص تجديد العضوية للعام القادم؟
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1">
                 هذا السؤال يقيس نية التجديد لأغراض تطوير التجربة ولا يُعد تنفيذًا فعليًا لعملية دفع أو
                 تجديد.
               </p>
@@ -610,18 +610,18 @@ export function RenewalEvaluationPage() {
                     aria-pressed={selected}
                     className={`w-full p-4 rounded-2xl border text-right flex items-start justify-between gap-3 transition-all ${
                       selected
-                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 ring-1 ring-indigo-600/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 ring-1 ring-[#2038E2]/20'
+                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-bold text-slate-900 dark:text-white">{opt.title}</p>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                      <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">{opt.title}</p>
+                      <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5">
                         {opt.subtitle}
                       </p>
                     </div>
                     {selected && (
-                      <CheckCircle2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#2038E2] dark:text-[#007BFF] shrink-0 mt-0.5" />
                     )}
                   </motion.button>
                 );
@@ -631,7 +631,7 @@ export function RenewalEvaluationPage() {
             <div>
               <label
                 htmlFor="renewal-open-comment"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1.5"
               >
                 هل تود إضافة رسالة أو مقترح أخير لإدارة الجمعية؟ (اختياري)
               </label>
@@ -641,15 +641,15 @@ export function RenewalEvaluationPage() {
                 value={openComment}
                 onChange={(e) => setOpenComment(e.target.value)}
                 placeholder="أي ملاحظة تساعدنا على تقديم تجربة أفضل في عامك القادم..."
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
               <button
                 type="button"
                 onClick={() => goToStep(4)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -658,7 +658,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={handleFinish}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 shadow-sm shadow-indigo-700/20"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm shadow-[#2038E2]/25 transition-colors"
               >
                 <ClipboardCheck className="w-4 h-4" />
                 <span>إرسال تقييم العضوية</span>
@@ -679,23 +679,23 @@ export function RenewalEvaluationPage() {
             transition={{ duration: 0.28, ease: LAMMAH_EASE }}
             className="lammah-card rounded-[26px] overflow-hidden"
           >
-            <div className="lammah-hero-surface text-white p-6 sm:p-8 relative overflow-hidden">
+            <div className="lammah-hero-surface text-[#FFFAF5] p-6 sm:p-8 relative overflow-hidden">
               <ArchitecturalGridPattern />
               <div className="relative flex items-start gap-4">
                 <motion.div
                   initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.35, ease: LAMMAH_EASE }}
-                  className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0"
+                  className="w-12 h-12 rounded-2xl bg-[#007BFF]/20 border border-[#007BFF]/40 text-[#66B2FF] flex items-center justify-center shrink-0"
                 >
                   <CheckCircle2 className="w-6 h-6" />
                 </motion.div>
                 <div>
-                  <p className="text-xs font-semibold text-emerald-300">تم حفظ التقييم بنجاح</p>
+                  <p className="text-xs font-semibold text-[#FFE6D0]">تم حفظ التقييم بنجاح</p>
                   <h3 className="text-xl font-bold mt-1">
                     شكرًا لك يا {activeMember.fullName}
                   </h3>
-                  <p className="text-sm text-slate-300 mt-1">
+                  <p className="text-sm text-[#D8CFC6] mt-1">
                     أصبحت نتيجتك متاحة الآن ضمن ملخص نتائج تقييم العضوية في لوحة إدارة الجمعية.
                   </p>
                 </div>
@@ -704,37 +704,37 @@ export function RenewalEvaluationPage() {
 
             <div className="p-6 sm:p-8 space-y-5">
               {awardedPoints > 0 && (
-                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-sm flex items-center gap-2.5">
-                  <Award className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                <div className="p-4 rounded-xl bg-[#FFE6D0]/55 dark:bg-[#FFE6D0]/12 border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/20 text-[#1A1A1A] dark:text-[#FFFAF5] text-sm flex items-center gap-2.5">
+                  <Award className="w-5 h-5 text-[#FF5A00] shrink-0" />
                   <span>تمت إضافة {awardedPoints} نقاط مشاركة إلى رصيدك لإكمال التقييم.</span>
                 </div>
               )}
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200/70 dark:divide-slate-800 text-sm">
+              <div className="p-4 rounded-2xl bg-[#FFF3E8]/55 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 divide-y divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12 text-sm">
                 <div className="py-2.5 first:pt-0 flex items-center justify-between gap-3">
-                  <span className="text-slate-500 dark:text-slate-400">مستوى الرضا المسجل:</span>
-                  <span className="font-bold tabular-nums text-slate-900 dark:text-white">
+                  <span className="text-[#787067] dark:text-[#9E958C]">مستوى الرضا المسجل:</span>
+                  <span className="font-bold tabular-nums text-[#1A1A1A] dark:text-[#FFFAF5]">
                     {satisfactionRating} / 5
                   </span>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-3">
-                  <span className="text-slate-500 dark:text-slate-400">نية التجديد المسجلة:</span>
-                  <span className="font-semibold text-indigo-700 dark:text-indigo-400">
+                  <span className="text-[#787067] dark:text-[#9E958C]">نية التجديد المسجلة:</span>
+                  <span className="font-semibold text-[#2038E2] dark:text-[#66B2FF]">
                     {INTENT_OPTIONS.find((o) => o.value === renewalIntent)?.title}
                   </span>
                 </div>
                 <div className="py-2.5 last:pb-0 flex items-center justify-between gap-3">
-                  <span className="text-slate-500 dark:text-slate-400">
+                  <span className="text-[#787067] dark:text-[#9E958C]">
                     حالة التجديد الفعلي للعضوية:
                   </span>
-                  <span className="font-semibold text-amber-800 dark:text-amber-300">
+                  <span className="font-semibold text-[#C24100] dark:text-[#FF8A4C]">
                     غير منفّذ بعد (بانتظار إجراء التجديد الرسمي)
                   </span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/70 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-indigo-700 dark:text-indigo-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[#2038E2]/6 dark:bg-[#007BFF]/10 border border-[#2038E2]/20 dark:border-[#007BFF]/25 text-xs text-[#524B44] dark:text-[#D8CFC6] flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-[#2038E2] dark:text-[#66B2FF] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   توضيح مهم: تسجيل نيتك في التجديد هنا يساعد الجمعية على قياس الرضا والتخطيط المسبق،
                   ولا يعني إتمام عملية التجديد أو السداد الفعلي عبر بوابة دفع.
@@ -745,7 +745,7 @@ export function RenewalEvaluationPage() {
                 <button
                   type="button"
                   onClick={() => goToStep(0)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="px-4 py-2 rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-sm font-medium hover:bg-[#FFE6D0]/45 dark:hover:bg-[#323232]"
                 >
                   إعادة استعراض أو تحديث التقييم
                 </button>

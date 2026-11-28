@@ -3,26 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>لمّاح | Lammah — منصة إدارة رحلة أعضاء الجمعيات</title>
+    <title>Baqeet Hub · لمّاح | منصة إدارة رحلة أعضاء الجمعيات</title>
     <meta
       name="description"
-      content="منصة ذكية لإدارة رحلة أعضاء الجمعيات وتمكين جمعية تجربة العميل السعودية عبر وكيل ذكاء اصطناعي يحوّل أهداف الأعضاء إلى فرص ومبادرات استباقية."
+      content="منصة Baqeet Hub (لمّاح) الذكية لإدارة رحلة أعضاء الجمعيات وتمكين جمعية تجربة العميل السعودية عبر وكيل ذكاء اصطناعي يحوّل أهداف الأعضاء إلى فرص ومبادرات استباقية."
     />
-    <meta property="og:title" content="لمّاح | Lammah — منصة إدارة رحلة أعضاء الجمعيات" />
+    <meta property="og:title" content="Baqeet Hub · لمّاح | منصة إدارة رحلة أعضاء الجمعيات" />
     <meta
       property="og:description"
-      content="منصة ذكية لإدارة رحلة أعضاء الجمعيات وتمكين جمعية تجربة العميل السعودية عبر وكيل ذكاء اصطناعي يحوّل أهداف الأعضاء إلى فرص ومبادرات استباقية."
+      content="منصة Baqeet Hub (لمّاح) الذكية لإدارة رحلة أعضاء الجمعيات وتمكين جمعية تجربة العميل السعودية عبر وكيل ذكاء اصطناعي يحوّل أهداف الأعضاء إلى فرص ومبادرات استباقية."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/src/assets/images/baqeet_hub_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('baqeet_theme_mode') || localStorage.getItem('lammah_theme_mode');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#f7f9fc] dark:bg-[#070d1b] text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-100 selection:text-indigo-950 dark:selection:bg-indigo-900/60 dark:selection:text-indigo-100">
+  <body class="bg-[#FFFAF5] dark:bg-[#1A1A1A] text-[#1A1A1A] dark:text-[#FFFAF5] antialiased selection:bg-[#FFE6D0] selection:text-[#1A1A1A] dark:selection:bg-[#2038E2]/50 dark:selection:text-[#FFFAF5]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

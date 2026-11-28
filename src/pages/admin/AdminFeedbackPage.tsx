@@ -20,10 +20,10 @@ import {
 } from '../../components/motion/LammahMotion';
 
 const INTENT_LABELS: Record<RenewalIntent, { label: string; tone: string }> = {
-  definitely_renew: { label: 'سيجدد بالتأكيد', tone: 'text-emerald-700 dark:text-emerald-400' },
-  likely_renew: { label: 'يميل للتجديد', tone: 'text-blue-700 dark:text-blue-400' },
-  unsure: { label: 'لم يقرر بعد', tone: 'text-amber-700 dark:text-amber-400' },
-  not_renewing: { label: 'لا ينوي التجديد', tone: 'text-rose-700 dark:text-rose-400' },
+  definitely_renew: { label: 'سيجدد بالتأكيد', tone: 'text-[#2038E2] dark:text-[#66B2FF]' },
+  likely_renew: { label: 'يميل للتجديد', tone: 'text-[#007BFF] dark:text-[#66B2FF]' },
+  unsure: { label: 'لم يقرر بعد', tone: 'text-[#C24100] dark:text-[#FF8A4C]' },
+  not_renewing: { label: 'لا ينوي التجديد', tone: 'text-[#FF5A00]' },
 };
 
 const NOTE_STYLES: Record<
@@ -32,20 +32,20 @@ const NOTE_STYLES: Record<
 > = {
   liked: {
     label: 'أعجبني',
-    bg: 'bg-emerald-50/95 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/70',
-    text: 'text-emerald-800 dark:text-emerald-300',
+    bg: 'bg-[#F0F7FF] dark:bg-[#1D2835] border-[#007BFF]/25 dark:border-[#007BFF]/35',
+    text: 'text-[#144CA8] dark:text-[#66B2FF]',
     icon: Heart,
   },
   suggest: {
     label: 'أقترح',
-    bg: 'bg-sky-50/95 dark:bg-sky-950/35 border-sky-200 dark:border-sky-800/70',
-    text: 'text-sky-900 dark:text-sky-300',
+    bg: 'bg-[#FFF4EA] dark:bg-[#2B241E] border-[#E8C9AD] dark:border-[#FFE6D0]/22',
+    text: 'text-[#2038E2] dark:text-[#FFE6D0]',
     icon: Lightbulb,
   },
   issue: {
     label: 'واجهتني مشكلة',
-    bg: 'bg-amber-50/95 dark:bg-amber-950/35 border-amber-200 dark:border-amber-800/70',
-    text: 'text-amber-900 dark:text-amber-300',
+    bg: 'bg-[#FFF1EA] dark:bg-[#2D201A] border-[#FF5A00]/28 dark:border-[#FF5A00]/38',
+    text: 'text-[#C24100] dark:text-[#FF8A4C]',
     icon: AlertTriangle,
   },
 };
@@ -84,10 +84,10 @@ export function AdminFeedbackPage() {
       {/* Header + Gemini Summary Trigger */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
             مراجعة ملاحظات الأعضاء وتقييمات التجديد
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] mt-1">
             تصل جميع بطاقات Sticky Notes الخاصة إلى لوحة الإدارة هنا، مع إمكانية تلخيصها واكتشاف
             جوانب التحسين المتكررة عبر Gemini.
           </p>
@@ -99,7 +99,7 @@ export function AdminFeedbackPage() {
           whileTap={{ scale: 0.98 }}
           onClick={handleSummarize}
           disabled={summarizing || (db.stickyNotes.length === 0 && db.renewalFeedbacks.length === 0)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-violet-700 to-indigo-600 text-white text-sm font-semibold hover:from-violet-800 hover:to-indigo-700 disabled:opacity-60 shadow-sm shadow-violet-700/20 transition-all whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold disabled:opacity-60 shadow-sm shadow-[#2038E2]/25 transition-all whitespace-nowrap shrink-0"
         >
           {summarizing ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -117,9 +117,9 @@ export function AdminFeedbackPage() {
       {summaryError && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex items-start gap-2.5"
+          className="p-4 rounded-xl bg-[#FFF1EA] dark:bg-[#FF5A00]/15 border border-[#FF5A00]/30 text-[#C24100] dark:text-[#FF8A4C] text-sm flex items-start gap-2.5"
         >
-          <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-[#FF5A00] shrink-0 mt-0.5" />
           <span>{summaryError}</span>
         </div>
       )}
@@ -130,16 +130,16 @@ export function AdminFeedbackPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: LAMMAH_EASE }}
-          className="lammah-card border-violet-200 dark:border-violet-800/80 rounded-2xl p-6 space-y-5"
+          className="lammah-card border-[#2038E2]/25 dark:border-[#007BFF]/35 rounded-2xl p-6 space-y-5"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-violet-700 dark:text-violet-400" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <Sparkles className="w-5 h-5 text-[#FF5A00]" />
+              <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 ملخص لمّاح الذكي لملاحظات الأعضاء (Gemini)
               </h3>
             </div>
-            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-xs text-[#787067] dark:text-[#9E958C] tabular-nums">
               بناءً على {summary.totalNotesAnalyzed} ملاحظة ·{' '}
               {new Date(summary.generatedAt).toLocaleTimeString('ar-SA', {
                 hour: '2-digit',
@@ -148,16 +148,16 @@ export function AdminFeedbackPage() {
             </span>
           </div>
 
-          <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <p className="text-sm text-[#1A1A1A] dark:text-[#FFFAF5] leading-relaxed">
             {summary.executiveSummary}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 space-y-2">
-              <p className="text-xs font-bold text-emerald-900 dark:text-emerald-300">
+            <div className="p-4 rounded-xl bg-[#F0F7FF] dark:bg-[#1D2835] border border-[#007BFF]/25 dark:border-[#007BFF]/35 space-y-2">
+              <p className="text-xs font-bold text-[#144CA8] dark:text-[#66B2FF]">
                 نقاط قوة أعجبت الأعضاء
               </p>
-              <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pr-4">
+              <ul className="space-y-1 text-xs text-[#524B44] dark:text-[#D8CFC6] list-disc pr-4">
                 {summary.likedHighlights.length > 0 ? (
                   summary.likedHighlights.map((item, i) => <li key={i}>{item}</li>)
                 ) : (
@@ -166,11 +166,11 @@ export function AdminFeedbackPage() {
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl bg-sky-50/80 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/70 space-y-2">
-              <p className="text-xs font-bold text-sky-900 dark:text-sky-300">
+            <div className="p-4 rounded-xl bg-[#FFF4EA] dark:bg-[#2B241E] border border-[#E8C9AD] dark:border-[#FFE6D0]/22 space-y-2">
+              <p className="text-xs font-bold text-[#2038E2] dark:text-[#FFE6D0]">
                 فرص ومقترحات التحسين
               </p>
-              <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pr-4">
+              <ul className="space-y-1 text-xs text-[#524B44] dark:text-[#D8CFC6] list-disc pr-4">
                 {summary.improvementSuggestions.length > 0 ? (
                   summary.improvementSuggestions.map((item, i) => <li key={i}>{item}</li>)
                 ) : (
@@ -179,11 +179,11 @@ export function AdminFeedbackPage() {
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl bg-amber-50/85 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 space-y-2">
-              <p className="text-xs font-bold text-amber-900 dark:text-amber-300">
+            <div className="p-4 rounded-xl bg-[#FFF1EA] dark:bg-[#2D201A] border border-[#FF5A00]/28 dark:border-[#FF5A00]/38 space-y-2">
+              <p className="text-xs font-bold text-[#C24100] dark:text-[#FF8A4C]">
                 مشكلات تحتاج معالجة
               </p>
-              <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pr-4">
+              <ul className="space-y-1 text-xs text-[#524B44] dark:text-[#D8CFC6] list-disc pr-4">
                 {summary.issuesToAddress.length > 0 ? (
                   summary.issuesToAddress.map((item, i) => <li key={i}>{item}</li>)
                 ) : (
@@ -198,13 +198,13 @@ export function AdminFeedbackPage() {
       {/* Sticky Notes Review Board */}
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
             ملاحظات الأعضاء الخاصة ({db.stickyNotes.length})
           </h3>
           <div
             role="group"
             aria-label="تصفية ملاحظات الأعضاء"
-            className="flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl w-fit"
+            className="flex items-center gap-1 p-1 bg-[#FFE6D0]/50 dark:bg-[#232323] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 rounded-xl w-fit"
           >
             {(
               [
@@ -222,15 +222,15 @@ export function AdminFeedbackPage() {
                   onClick={() => setNoteFilter(tab.id)}
                   className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                     active
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'text-[#1A1A1A] dark:text-[#FFFAF5]'
+                      : 'text-[#524B44] dark:text-[#9E958C] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="admin-feedback-filter"
                       transition={LAMMAH_SPRING}
-                      className="absolute inset-0 rounded-lg bg-white dark:bg-slate-800 shadow-sm"
+                      className="absolute inset-0 rounded-lg bg-white dark:bg-[#2B2B2B] shadow-sm border border-[#1A1A1A]/8 dark:border-[#FFE6D0]/12"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -258,12 +258,12 @@ export function AdminFeedbackPage() {
                     </span>
                     <span className="truncate">{note.topic}</span>
                   </div>
-                  <p className="text-sm text-slate-800 dark:text-slate-100 mt-3 leading-relaxed">
+                  <p className="text-sm text-[#1A1A1A] dark:text-[#FFFAF5] mt-3 leading-relaxed">
                     {note.content}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-black/6 dark:border-white/10 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                <div className="pt-3 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/12 flex items-center justify-between text-xs text-[#524B44] dark:text-[#D8CFC6]">
                   <span className="font-medium">{note.memberName}</span>
                   <span className="tabular-nums">
                     {new Date(note.createdAt).toLocaleDateString('ar-SA', {
@@ -280,31 +280,31 @@ export function AdminFeedbackPage() {
 
       {/* Renewal Feedback Table */}
       <section className="lammah-card rounded-2xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ClipboardCheck className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+            <ClipboardCheck className="w-5 h-5 text-[#2038E2] dark:text-[#007BFF]" />
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 نتائج تقييمات العضوية ونوايا التجديد
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#787067] dark:text-[#9E958C]">
                 تُعرض هنا نوايا التجديد المسجلة من الأعضاء بوضوح منفصل عن إتمام التجديد الفعلي.
               </p>
             </div>
           </div>
-          <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-mono tabular-nums text-[#787067] dark:text-[#9E958C]">
             {db.renewalFeedbacks.length} استجابة
           </span>
         </div>
 
         {db.renewalFeedbacks.length === 0 ? (
-          <p className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="p-8 text-center text-sm text-[#787067] dark:text-[#9E958C]">
             لم تُسجل تقييمات تجديد حتى الآن.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-right text-sm">
-              <thead className="bg-slate-50/90 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <thead className="bg-[#FFFDF9] dark:bg-[#1E1E1E] border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 text-xs text-[#787067] dark:text-[#9E958C]">
                 <tr>
                   <th className="py-3.5 px-4 font-semibold">العضو</th>
                   <th className="py-3.5 px-4 font-semibold">الرضا</th>
@@ -313,40 +313,40 @@ export function AdminFeedbackPage() {
                   <th className="py-3.5 px-4 font-semibold">التجديد الفعلي</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
                 {db.renewalFeedbacks.map((fb) => {
                   const intentMeta = INTENT_LABELS[fb.renewalIntent];
                   return (
                     <tr
                       key={fb.id}
-                      className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                      className="hover:bg-[#FFE6D0]/25 dark:hover:bg-[#2B2B2B]/70 transition-colors"
                     >
                       <td className="py-3.5 px-4">
-                        <p className="font-semibold text-slate-900 dark:text-white">
+                        <p className="font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
                           {fb.memberName}
                         </p>
                         {fb.openComment && (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-xs line-clamp-2">
+                          <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-0.5 max-w-xs line-clamp-2">
                             &quot;{fb.openComment}&quot;
                           </p>
                         )}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 font-mono tabular-nums font-bold text-slate-900 dark:text-white">
-                          <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                        <span className="inline-flex items-center gap-1 font-mono tabular-nums font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                          <Star className="w-4 h-4 fill-[#FF5A00] text-[#FF5A00]" />
                           {fb.satisfactionRating} / 5
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-300">
+                      <td className="py-3.5 px-4 text-xs text-[#524B44] dark:text-[#D8CFC6]">
                         <p>الاستفادة: {fb.valuePerceived}</p>
-                        <p className="text-slate-500 dark:text-slate-400 mt-0.5">
+                        <p className="text-[#787067] dark:text-[#9E958C] mt-0.5">
                           {fb.goalProgressRating}
                         </p>
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap text-xs font-bold">
                         <span className={intentMeta.tone}>{intentMeta.label}</span>
                       </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">
+                      <td className="py-3.5 px-4 whitespace-nowrap text-xs text-[#787067] dark:text-[#9E958C]">
                         غير منفّذ (نية فقط)
                       </td>
                     </tr>

@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, Sparkles, X } from 'lucide-react';
 import { GOAL_CATEGORY_OPTIONS, TOPIC_SUGGESTIONS } from '../data/seed';
 import { useLammah } from '../context/LammahContext';
 import type { GoalCategory } from '../types/domain';
-import { AnimatedProgressBar, LAMMAH_EASE, LammahOrb } from './motion/LammahMotion';
+import { AnimatedProgressBar, LAMMAH_EASE } from './motion/LammahMotion';
+import { BrandLogo } from './BrandLogo';
 
 export function OnboardingModal() {
   const { db, activeMember, onboardingOpen, setOnboardingOpen, saveGoals } = useLammah();
@@ -69,27 +70,27 @@ export function OnboardingModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1A1A1A]/70 backdrop-blur-xs overflow-y-auto"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.26, ease: LAMMAH_EASE }}
-            className="bg-white dark:bg-[#0e172a] border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl my-8 overflow-hidden shadow-2xl"
+            className="bg-[#FFFAF5] dark:bg-[#232323] border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 rounded-3xl w-full max-w-2xl my-8 overflow-hidden shadow-2xl"
           >
             {/* Header */}
-            <div className="bg-gradient-to-l from-[#0F1B35] via-[#132347] to-[#1E1B4B] text-white px-6 py-5 flex items-start justify-between gap-4">
-              <div className="flex items-start gap-3.5">
-                <LammahOrb state="idle" size="md" />
+            <div className="lammah-hero-surface text-[#FFFAF5] px-6 py-5 flex items-start justify-between gap-4">
+              <div className="space-y-3">
+                <BrandLogo onDark size="sm" />
                 <div>
-                  <p className="text-xs text-blue-300 font-medium">
+                  <p className="text-xs text-[#FFE6D0] font-medium">
                     أهلًا بك يا {activeMember.fullName} · الخطوة {step} من 2
                   </p>
-                  <h2 id="onboarding-title" className="text-xl font-bold text-balance mt-0.5">
+                  <h2 id="onboarding-title" className="text-xl font-bold text-balance mt-0.5 text-[#FFFAF5]">
                     وش هدفك من الانضمام للجمعية؟
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                  <p className="text-xs sm:text-sm text-[#D8CFC6] mt-1">
                     اختيارك يوجّه وكيل لمّاح لترشيح الفرص الأنسب واقتراح مبادرات جديدة تلبي اهتماماتك.
                   </p>
                 </div>
@@ -98,14 +99,19 @@ export function OnboardingModal() {
                 type="button"
                 onClick={() => setOnboardingOpen(false)}
                 aria-label="إغلاق نافذة تحديد الأهداف"
-                className="p-2 rounded-xl text-slate-300 hover:bg-white/10 hover:text-white shrink-0"
+                className="p-2 rounded-xl text-[#D8CFC6] hover:bg-white/10 hover:text-[#FFFAF5] shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="px-6 pt-4">
-              <AnimatedProgressBar percent={step === 1 ? 50 : 100} heightClass="h-1.5" />
+              <AnimatedProgressBar
+                percent={step === 1 ? 50 : 100}
+                heightClass="h-1.5"
+                trackClass="bg-[#FFE6D0] dark:bg-[#32302E]"
+                fillClass="bg-[#2038E2] dark:bg-[#007BFF]"
+              />
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
@@ -119,7 +125,7 @@ export function OnboardingModal() {
                     transition={{ duration: 0.22, ease: LAMMAH_EASE }}
                     className="space-y-4"
                   >
-                    <label className="block text-sm font-bold text-slate-900 dark:text-white">
+                    <label className="block text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                       1. اختر أهدافك الأساسية (يمكنك اختيار أكثر من هدف)
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -134,22 +140,22 @@ export function OnboardingModal() {
                             aria-pressed={selected}
                             className={`flex items-start gap-3 p-3.5 rounded-2xl border text-right transition-colors ${
                               selected
-                                ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 dark:border-blue-500 text-slate-900 dark:text-white'
-                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                                ? 'border-[#2038E2] bg-[#FFE6D0]/65 dark:bg-[#2038E2]/20 dark:border-[#007BFF] text-[#1A1A1A] dark:text-[#FFFAF5]'
+                                : 'border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFFFFF] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] hover:border-[#2038E2]/40 dark:hover:border-[#007BFF]/45'
                             }`}
                           >
                             <span
                               className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
                                 selected
-                                  ? 'bg-blue-600 border-blue-600 text-white'
-                                  : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                                  ? 'bg-[#2038E2] border-[#2038E2] text-[#FFFAF5] dark:bg-[#007BFF] dark:border-[#007BFF]'
+                                  : 'border-[#1A1A1A]/25 dark:border-[#FFE6D0]/30 bg-[#FFFAF5] dark:bg-[#1A1A1A]'
                               }`}
                             >
                               {selected && <Check className="w-3.5 h-3.5" />}
                             </span>
                             <span className="min-w-0">
                               <span className="block text-sm font-semibold">{option.label}</span>
-                              <span className="block text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                              <span className="block text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
                                 {option.description}
                               </span>
                             </span>
@@ -168,7 +174,7 @@ export function OnboardingModal() {
                     className="space-y-5"
                   >
                     <div>
-                      <label className="block text-sm font-bold text-slate-900 dark:text-white mb-2.5">
+                      <label className="block text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mb-2.5">
                         2. المجالات التي تهمك في تجربة العميل
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -183,8 +189,8 @@ export function OnboardingModal() {
                               aria-pressed={active}
                               className={`px-3.5 py-2 text-xs font-semibold rounded-xl border transition-colors ${
                                 active
-                                  ? 'bg-violet-700 border-violet-700 text-white shadow-sm'
-                                  : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+                                  ? 'bg-[#2038E2] border-[#2038E2] dark:bg-[#FF5A00] dark:border-[#FF5A00] text-[#FFFAF5] shadow-sm'
+                                  : 'bg-[#FFFFFF] dark:bg-[#2B2B2B] border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 text-[#1A1A1A] dark:text-[#FFFAF5] hover:bg-[#FFE6D0]/55 dark:hover:bg-[#323232]'
                               }`}
                             >
                               {topic}
@@ -197,7 +203,7 @@ export function OnboardingModal() {
                     <div>
                       <label
                         htmlFor="custom-goal-input"
-                        className="block text-sm font-bold text-slate-900 dark:text-white mb-1.5"
+                        className="block text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mb-1.5"
                       >
                         3. أضف وصفًا حرًا لهدفك (اختياري)
                       </label>
@@ -210,7 +216,7 @@ export function OnboardingModal() {
                           setCustomGoalText(e.target.value);
                         }}
                         placeholder="مثال: أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل وبناء مشروع عملي مع ممارسين..."
-                        className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full rounded-2xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-[#FFFFFF] dark:bg-[#1A1A1A] px-4 py-3 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
                       />
                     </div>
                   </motion.div>
@@ -220,19 +226,19 @@ export function OnboardingModal() {
               {validationError && (
                 <p
                   role="alert"
-                  className="text-sm text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-2.5"
+                  className="text-sm text-[#FF5A00] bg-[#FFE6D0]/60 dark:bg-[#FF5A00]/15 border border-[#FF5A00]/35 rounded-xl px-4 py-2.5"
                 >
                   {validationError}
                 </p>
               )}
 
               {/* Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
                 {step === 1 ? (
                   <button
                     type="button"
                     onClick={() => setOnboardingOpen(false)}
-                    className="px-4 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    className="px-4 py-2 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
                   >
                     تخطي الآن
                   </button>
@@ -240,7 +246,7 @@ export function OnboardingModal() {
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
                   >
                     <ArrowRight className="w-4 h-4" />
                     <span>السابق</span>
@@ -252,7 +258,7 @@ export function OnboardingModal() {
                     whileTap={{ scale: 0.98 }}
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] transition-colors"
                   >
                     <span>متابعة وتحديد المجالات</span>
                     <ArrowLeft className="w-4 h-4" />
@@ -261,9 +267,9 @@ export function OnboardingModal() {
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-l from-blue-600 to-violet-600 text-white hover:brightness-110 transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] transition-all shadow-sm"
                   >
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-4 h-4 text-[#FFE6D0]" />
                     <span>حفظ الأهداف وتفعيل توصيات لمّاح</span>
                   </motion.button>
                 )}

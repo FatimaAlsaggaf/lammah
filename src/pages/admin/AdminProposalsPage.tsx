@@ -29,10 +29,10 @@ import {
 } from '../../components/motion/LammahMotion';
 
 const STATUS_LABELS: Record<ProposalStatus, { text: string; tone: string }> = {
-  new: { text: 'جديد', tone: 'text-indigo-700 dark:text-indigo-400' },
-  under_review: { text: 'قيد المراجعة', tone: 'text-amber-700 dark:text-amber-400' },
-  approved: { text: 'معتمد ومنشور', tone: 'text-emerald-700 dark:text-emerald-400' },
-  rejected: { text: 'مرفوض', tone: 'text-rose-700 dark:text-rose-400' },
+  new: { text: 'جديد', tone: 'text-[#2038E2] dark:text-[#66B2FF]' },
+  under_review: { text: 'قيد المراجعة', tone: 'text-[#C24100] dark:text-[#FF8A4C]' },
+  approved: { text: 'معتمد ومنشور', tone: 'text-[#007BFF] dark:text-[#66B2FF]' },
+  rejected: { text: 'مرفوض', tone: 'text-[#787067] dark:text-[#9E958C]' },
 };
 
 export function AdminProposalsPage() {
@@ -122,20 +122,20 @@ export function AdminProposalsPage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.34, ease: LAMMAH_EASE }}
-        className="lammah-hero-surface rounded-[26px] relative overflow-hidden text-white p-6 sm:p-7 shadow-lg shadow-slate-950/15"
+        className="lammah-hero-surface rounded-[26px] relative overflow-hidden text-[#FFFAF5] p-6 sm:p-7 shadow-lg shadow-[#1A1A1A]/15"
       >
         <ArchitecturalGridPattern />
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
             <LammahOrb state={discovering ? 'thinking' : 'idle'} size="md" />
             <div>
-              <p className="text-xs font-semibold text-sky-300">
+              <p className="text-xs font-semibold text-[#FFE6D0]">
                 اكتشاف الفجوات بالذكاء الاصطناعي · حوكمة الاعتماد قبل النشر
               </p>
               <h2 className="text-xl sm:text-2xl font-bold mt-1">
                 مقترحات المبادرات والورش الجديدة
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#D8CFC6] mt-1.5 leading-relaxed">
                 يحوّل لمّاح الاهتمامات المتكررة غير المغطاة إلى ملفات قرار واضحة. لا يُنشر أي مقترح
                 للأعضاء إلا بعد مراجعة الإدارة وتحديد موعده ومقره.
               </p>
@@ -148,7 +148,7 @@ export function AdminProposalsPage() {
             whileTap={{ scale: 0.98 }}
             onClick={handleRunAiDiscovery}
             disabled={discovering}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-sky-400 via-blue-500 to-indigo-500 text-white text-sm font-semibold hover:brightness-110 disabled:opacity-60 shadow-md shadow-blue-950/30 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold disabled:opacity-60 shadow-md shadow-[#1A1A1A]/30 transition-all whitespace-nowrap shrink-0"
           >
             {discovering ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -169,9 +169,9 @@ export function AdminProposalsPage() {
       {discoveryError && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex items-start gap-2.5"
+          className="p-4 rounded-xl bg-[#FFF1EA] dark:bg-[#FF5A00]/15 border border-[#FF5A00]/30 text-[#C24100] dark:text-[#FF8A4C] text-sm flex items-start gap-2.5"
         >
-          <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-[#FF5A00] shrink-0 mt-0.5" />
           <span>{discoveryError}</span>
         </div>
       )}
@@ -180,9 +180,9 @@ export function AdminProposalsPage() {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lammah-card rounded-2xl p-5 border-violet-200 dark:border-violet-800/70 bg-violet-50/70 dark:bg-violet-950/30 text-slate-800 dark:text-slate-200 text-sm space-y-1.5"
+          className="lammah-card rounded-2xl p-5 border-[#2038E2]/25 dark:border-[#007BFF]/35 bg-[#FFE6D0]/45 dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-sm space-y-1.5"
         >
-          <p className="text-xs font-bold text-violet-800 dark:text-violet-300">
+          <p className="text-xs font-bold text-[#2038E2] dark:text-[#66B2FF]">
             نتيجة تحليل وكيل لمّاح:
           </p>
           <p className="leading-relaxed whitespace-pre-line">{discoveryNote}</p>
@@ -193,10 +193,10 @@ export function AdminProposalsPage() {
       {unmetNeeds.length > 0 && (
         <section className="lammah-card rounded-2xl p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
               فجوات الاهتمام غير الملباة حاليًا ({unmetNeeds.length})
             </h3>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-[#787067] dark:text-[#9E958C]">
               0 فعاليات منشورة تغطي هذه المجالات
             </span>
           </div>
@@ -204,17 +204,17 @@ export function AdminProposalsPage() {
             {unmetNeeds.map((gap) => (
               <div
                 key={gap.topic}
-                className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 flex items-center justify-between gap-3"
+                className="p-3.5 rounded-xl bg-[#FFF1EA] dark:bg-[#2D201A] border border-[#FF5A00]/25 dark:border-[#FF5A00]/35 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                  <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                     {gap.topic}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 tabular-nums">
+                  <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5 tabular-nums">
                     {gap.memberCount} أعضاء مهتمون في بيانات العرض
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 whitespace-nowrap shrink-0">
+                <span className="text-xs font-semibold text-[#C24100] dark:text-[#FF8A4C] whitespace-nowrap shrink-0">
                   {gap.existingProposalId ? 'له مقترح أدناه' : 'بحاجة لمقترح'}
                 </span>
               </div>
@@ -227,7 +227,7 @@ export function AdminProposalsPage() {
       <div
         role="group"
         aria-label="تصفية المقترحات حسب الحالة"
-        className="flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl w-fit max-w-full overflow-x-auto"
+        className="flex items-center gap-1 p-1 bg-[#FFE6D0]/50 dark:bg-[#232323] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 rounded-xl w-fit max-w-full overflow-x-auto"
       >
         {(
           [
@@ -258,15 +258,15 @@ export function AdminProposalsPage() {
               onClick={() => setStatusFilter(tab.id)}
               className={`relative px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                 active
-                  ? 'text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'text-[#1A1A1A] dark:text-[#FFFAF5]'
+                  : 'text-[#524B44] dark:text-[#9E958C] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="proposals-status-pill"
                   transition={LAMMAH_SPRING}
-                  className="absolute inset-0 rounded-lg bg-white dark:bg-slate-800 shadow-sm"
+                  className="absolute inset-0 rounded-lg bg-white dark:bg-[#2B2B2B] shadow-sm border border-[#1A1A1A]/8 dark:border-[#FFE6D0]/12"
                 />
               )}
               <span className="relative z-10">{tab.label}</span>
@@ -278,7 +278,7 @@ export function AdminProposalsPage() {
       {/* Executive Decision Dossier Cards */}
       {visibleProposals.length === 0 ? (
         <div className="lammah-card rounded-2xl p-10 text-center">
-          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <p className="text-sm font-semibold text-[#1A1A1A] dark:text-[#D8CFC6]">
             لا توجد مقترحات ضمن هذا التصنيف.
           </p>
         </div>
@@ -302,14 +302,14 @@ export function AdminProposalsPage() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.24, ease: LAMMAH_EASE }}
                   className={`lammah-card rounded-[24px] overflow-hidden ${
-                    isActionable ? 'ring-1 ring-indigo-500/20 dark:ring-indigo-400/25' : ''
+                    isActionable ? 'ring-1 ring-[#2038E2]/22 dark:ring-[#007BFF]/28' : ''
                   }`}
                 >
                   <div className="p-6 space-y-5">
                     {/* Top Header + Demand Meter */}
                     <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
-                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                        <div className="text-xs text-[#787067] dark:text-[#9E958C] flex items-center gap-2 flex-wrap">
                           <span className={`font-bold ${st.tone}`}>{st.text}</span>
                           <span aria-hidden="true">·</span>
                           <span>المجال: {proposal.suggestedTopicKey}</span>
@@ -322,63 +322,63 @@ export function AdminProposalsPage() {
                             })}
                           </span>
                         </div>
-                        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] leading-snug">
                           {proposal.title}
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] leading-relaxed max-w-2xl">
                           {proposal.shortDescription}
                         </p>
                       </div>
 
                       {/* Visual Demand Signal Box */}
-                      <div className="rounded-2xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4 min-w-[210px] shrink-0 space-y-2">
+                      <div className="rounded-2xl bg-[#FFF3E8]/65 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 p-4 min-w-[210px] shrink-0 space-y-2">
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
-                            <Users className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                          <span className="text-[#787067] dark:text-[#9E958C] inline-flex items-center gap-1">
+                            <Users className="w-3.5 h-3.5 text-[#2038E2] dark:text-[#007BFF]" />
                             <span>حجم الطلب المرصود</span>
                           </span>
-                          <span className="font-mono font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
+                          <span className="font-mono font-bold text-[#2038E2] dark:text-[#66B2FF] tabular-nums">
                             {proposal.interestedMemberCount} / {totalMembers}
                           </span>
                         </div>
                         <AnimatedProgressBar
                           percent={demandPercent}
                           heightClass="h-2"
-                          trackClass="bg-slate-200/80 dark:bg-slate-800"
-                          fillClass="bg-gradient-to-l from-indigo-600 to-violet-500"
+                          trackClass="bg-[#FFE6D0]/70 dark:bg-[#1A1A1A]"
+                          fillClass="bg-gradient-to-l from-[#2038E2] to-[#007BFF]"
                         />
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                        <p className="text-[11px] text-[#787067] dark:text-[#9E958C] tabular-nums">
                           يمثل {demandPercent}% من الأعضاء التجريبيين
                         </p>
                       </div>
                     </div>
 
                     {/* Structured Dossier Details */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 text-xs">
                       <div className="space-y-3">
                         <div>
-                          <p className="font-bold text-slate-800 dark:text-slate-200 mb-1">
+                          <p className="font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mb-1">
                             سبب اقتراح وكيل لمّاح
                           </p>
-                          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                          <p className="text-[#524B44] dark:text-[#D8CFC6] leading-relaxed">
                             {proposal.rationale}
                           </p>
                         </div>
                         <div>
-                          <p className="font-bold text-slate-800 dark:text-slate-200 mb-1">
+                          <p className="font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mb-1">
                             الفئة المستهدفة
                           </p>
-                          <p className="text-slate-600 dark:text-slate-400">
+                          <p className="text-[#524B44] dark:text-[#D8CFC6]">
                             {proposal.targetAudience}
                           </p>
                         </div>
                       </div>
 
                       <div>
-                        <p className="font-bold text-slate-800 dark:text-slate-200 mb-1.5">
+                        <p className="font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mb-1.5">
                           الأهداف والمخرجات المقترحة
                         </p>
-                        <ul className="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc pr-4 leading-relaxed">
+                        <ul className="space-y-1.5 text-[#524B44] dark:text-[#D8CFC6] list-disc pr-4 leading-relaxed">
                           {proposal.objectives.map((obj, idx) => (
                             <li key={idx}>{obj}</li>
                           ))}
@@ -388,9 +388,9 @@ export function AdminProposalsPage() {
                   </div>
 
                   {/* Decision Footer */}
-                  <div className="px-6 py-4 bg-slate-50/80 dark:bg-slate-900/55 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                  <div className="px-6 py-4 bg-[#FFFDF9] dark:bg-[#1E1E1E] border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 flex flex-wrap items-center justify-between gap-3">
                     {proposal.status === 'approved' ? (
-                      <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                      <p className="text-xs font-semibold text-[#007BFF] dark:text-[#66B2FF] flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>
                           تم اعتماد هذا المقترح ونشره كفعالية متاحة للأعضاء ضمن قائمة الفرص.
@@ -402,7 +402,7 @@ export function AdminProposalsPage() {
                           type="button"
                           whileTap={{ scale: 0.97 }}
                           onClick={() => openPublishModal(proposal)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-xs font-semibold shadow-sm shadow-[#2038E2]/20 transition-colors"
                         >
                           <Lightbulb className="w-3.5 h-3.5" />
                           <span>مراجعة التفاصيل والاعتماد والنشر</span>
@@ -412,7 +412,7 @@ export function AdminProposalsPage() {
                           <button
                             type="button"
                             onClick={() => setProposalStatus(proposal.id, 'under_review')}
-                            className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                            className="px-3.5 py-2 rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-xs font-semibold hover:bg-[#FFE6D0]/45 dark:hover:bg-[#323232]"
                           >
                             تحويل لقيد المراجعة
                           </button>
@@ -422,7 +422,7 @@ export function AdminProposalsPage() {
                           <button
                             type="button"
                             onClick={() => setProposalStatus(proposal.id, 'rejected')}
-                            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/50"
+                            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-[#FF5A00]/30 bg-[#FFF1EA] dark:bg-[#FF5A00]/15 text-[#C24100] dark:text-[#FF8A4C] text-xs font-semibold hover:bg-[#FF5A00]/15 dark:hover:bg-[#FF5A00]/25"
                           >
                             <XCircle className="w-3.5 h-3.5" />
                             <span>رفض المقترح</span>
@@ -449,19 +449,19 @@ export function AdminProposalsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="publish-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1A1A1A]/70 backdrop-blur-sm overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.25, ease: LAMMAH_EASE }}
-              className="bg-white dark:bg-[#0d1527] border border-slate-200 dark:border-slate-800 rounded-[24px] w-full max-w-xl my-8 overflow-hidden shadow-2xl"
+              className="bg-[#FFFAF5] dark:bg-[#232323] border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 rounded-[24px] w-full max-w-xl my-8 overflow-hidden shadow-2xl"
             >
-              <div className="px-6 py-5 lammah-hero-surface text-white flex items-center justify-between relative overflow-hidden">
+              <div className="px-6 py-5 lammah-hero-surface text-[#FFFAF5] flex items-center justify-between relative overflow-hidden">
                 <ArchitecturalGridPattern />
                 <div className="relative">
-                  <p className="text-xs text-sky-300 font-medium">خطوة الاعتماد والنشر من الإدارة</p>
+                  <p className="text-xs text-[#FFE6D0] font-medium">خطوة الاعتماد والنشر من الإدارة</p>
                   <h3 id="publish-modal-title" className="text-base font-bold mt-0.5">
                     مراجعة بيانات الفعالية قبل نشرها للأعضاء
                   </h3>
@@ -470,7 +470,7 @@ export function AdminProposalsPage() {
                   type="button"
                   onClick={() => setPublishingProposal(null)}
                   aria-label="إغلاق نافذة الاعتماد"
-                  className="relative p-1.5 rounded-lg text-slate-300 hover:bg-white/10"
+                  className="relative p-1.5 rounded-lg text-[#D8CFC6] hover:bg-white/10"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -480,7 +480,7 @@ export function AdminProposalsPage() {
                 <div>
                   <label
                     htmlFor="pub-title"
-                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                    className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                   >
                     عنوان الفعالية
                   </label>
@@ -490,14 +490,14 @@ export function AdminProposalsPage() {
                     required
                     value={pubTitle}
                     onChange={(e) => setPubTitle(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="pub-desc"
-                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                    className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                   >
                     الوصف المختصر
                   </label>
@@ -507,7 +507,7 @@ export function AdminProposalsPage() {
                     required
                     value={pubDesc}
                     onChange={(e) => setPubDesc(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
                   />
                 </div>
 
@@ -515,7 +515,7 @@ export function AdminProposalsPage() {
                   <div>
                     <label
                       htmlFor="pub-category"
-                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                      className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                     >
                       التصنيف
                     </label>
@@ -523,7 +523,7 @@ export function AdminProposalsPage() {
                       id="pub-category"
                       value={pubCategory}
                       onChange={(e) => setPubCategory(e.target.value as OpportunityCategory)}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]"
                     >
                       <option value="ورشة عمل">ورشة عمل</option>
                       <option value="لقاء حواري">لقاء حواري</option>
@@ -536,7 +536,7 @@ export function AdminProposalsPage() {
                   <div>
                     <label
                       htmlFor="pub-mode"
-                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                      className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                     >
                       طريقة الحضور
                     </label>
@@ -544,7 +544,7 @@ export function AdminProposalsPage() {
                       id="pub-mode"
                       value={pubMode}
                       onChange={(e) => setPubMode(e.target.value as AttendanceMode)}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]"
                     >
                       <option value="هجين">هجين</option>
                       <option value="حضوري">حضوري</option>
@@ -555,7 +555,7 @@ export function AdminProposalsPage() {
                   <div>
                     <label
                       htmlFor="pub-date"
-                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                      className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                     >
                       التاريخ
                     </label>
@@ -565,14 +565,14 @@ export function AdminProposalsPage() {
                       required
                       value={pubDate}
                       onChange={(e) => setPubDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white font-mono"
+                      className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] font-mono"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="pub-time"
-                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                      className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                     >
                       الوقت
                     </label>
@@ -582,14 +582,14 @@ export function AdminProposalsPage() {
                       required
                       value={pubTime}
                       onChange={(e) => setPubTime(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="pub-location"
-                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                      className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                     >
                       المكان أو رابط الحضور
                     </label>
@@ -599,14 +599,14 @@ export function AdminProposalsPage() {
                       required
                       value={pubLocation}
                       onChange={(e) => setPubLocation(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="pub-capacity"
-                      className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                      className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                     >
                       السعة التجريبية
                     </label>
@@ -617,7 +617,7 @@ export function AdminProposalsPage() {
                       max={500}
                       value={pubCapacity}
                       onChange={(e) => setPubCapacity(Number(e.target.value))}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white font-mono"
+                      className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] font-mono"
                     />
                   </div>
                 </div>
@@ -625,7 +625,7 @@ export function AdminProposalsPage() {
                 <div>
                   <label
                     htmlFor="pub-reqs"
-                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                    className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1"
                   >
                     شروط المشاركة (اختياري)
                   </label>
@@ -634,22 +634,22 @@ export function AdminProposalsPage() {
                     type="text"
                     value={pubRequirements}
                     onChange={(e) => setPubRequirements(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
+                    className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
                   <button
                     type="button"
                     onClick={() => setPublishingProposal(null)}
-                    className="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    className="px-4 py-2 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
                   >
                     إلغاء
                   </button>
                   <motion.button
                     type="submit"
                     whileTap={{ scale: 0.97 }}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
+                    className="px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
                   >
                     اعتماد ونشر في فرص الأعضاء
                   </motion.button>

@@ -135,10 +135,23 @@ const INITIAL_ASSISTANT_MESSAGE: AgentChatMessage = {
 export function LammahProvider({ children }: { children: React.ReactNode }) {
   const [db, setDb] = useState<LammahDatabase>(() => lammahRepository.load());
   const [role, setRoleState] = useState<UserRole>('member');
+  const [hasManualThemePreference, setHasManualThemePreference] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const saved =
+      window.localStorage.getItem('baqeet_theme_mode') ??
+      window.localStorage.getItem('lammah_theme_mode');
+    return saved === 'dark' || saved === 'light';
+  });
+
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'light';
-    const saved = window.localStorage.getItem('lammah_theme_mode');
-    return saved === 'dark' ? 'dark' : 'light';
+    const saved =
+      window.localStorage.getItem('baqeet_theme_mode') ??
+      window.localStorage.getItem('lammah_theme_mode');
+    if (saved === 'dark' || saved === 'light') {
+      return saved;
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
   const [memberRoute, setMemberRoute] = useState<MemberRoute>('dashboard');
   const [adminRoute, setAdminRoute] = useState<AdminRoute>('overview');
@@ -153,12 +166,24 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     if (typeof document !== 'undefined') {
       document.documentElement.classList.toggle('dark', theme === 'dark');
     }
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && hasManualThemePreference) {
+      window.localStorage.setItem('baqeet_theme_mode', theme);
       window.localStorage.setItem('lammah_theme_mode', theme);
     }
-  }, [theme]);
+  }, [theme, hasManualThemePreference]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || hasManualThemePreference || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemChange = (event: MediaQueryListEvent) => {
+      setTheme(event.matches ? 'dark' : 'light');
+    };
+    mediaQuery.addEventListener('change', handleSystemChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemChange);
+  }, [hasManualThemePreference]);
 
   const toggleTheme = useCallback(() => {
+    setHasManualThemePreference(true);
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 

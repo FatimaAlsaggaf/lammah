@@ -41,31 +41,31 @@ export function AdminOverviewPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.36, ease: LAMMAH_EASE }}
-        className="lammah-hero-surface rounded-[28px] relative overflow-hidden text-white shadow-xl shadow-slate-950/15"
+        className="lammah-hero-surface rounded-[28px] relative overflow-hidden text-[#FFFAF5] shadow-xl shadow-[#1A1A1A]/15"
       >
         <ArchitecturalGridPattern />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-20 w-80 h-80 rounded-full bg-violet-500/20 blur-3xl"
+          className="pointer-events-none absolute -top-28 -left-20 w-80 h-80 rounded-full bg-[#2038E2]/25 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-10 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 right-10 w-72 h-72 rounded-full bg-[#FF5A00]/18 blur-3xl"
         />
 
         <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4 max-w-2xl">
             <LammahOrb state="idle" size="lg" />
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-sky-300/95 tracking-wide">
+              <p className="text-xs font-semibold text-[#FFE6D0] tracking-wide">
                 مركز ذكاء الأعضاء · لوحة قيادة إدارة الجمعية
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white leading-snug text-balance">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#FFFAF5] leading-snug text-balance">
                 {topUnmetNeed
                   ? `فجوة احتياج نشطة في "${topUnmetNeed.topic}" لدى ${topUnmetNeed.memberCount} أعضاء`
                   : 'نظرة تنفيذية حية على رحلة الأعضاء وتغطية الفعاليات'}
               </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-[#D8CFC6] leading-relaxed">
                 {topUnmetNeed
                   ? `يرصد وكيل لمّاح ${metrics.unmetNeedsCount} احتياجات مشتركة غير مغطاة بفعاليات منشورة، مع ${pendingProposals.length} مقترحات مبادرات جاهزة لمراجعة واعتماد الإدارة.`
                   : 'جميع الاهتمامات المشتركة الحالية مغطاة بفعاليات منشورة مع متابعة مستمرة لمؤشرات المشاركة.'}
@@ -79,7 +79,7 @@ export function AdminOverviewPage() {
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setAdminRoute('proposals')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-sky-400 via-blue-500 to-indigo-500 text-white text-sm font-semibold hover:brightness-110 shadow-md shadow-blue-950/30 transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-md shadow-[#1A1A1A]/30 transition-all whitespace-nowrap"
             >
               <Lightbulb className="w-4 h-4" />
               <span>مراجعة المقترحات ({pendingProposals.length})</span>
@@ -87,7 +87,7 @@ export function AdminOverviewPage() {
             <button
               type="button"
               onClick={() => setAdminRoute('opportunities')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium hover:bg-white/15 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFAF5]/10 border border-[#FFE6D0]/20 text-[#FFFAF5] text-sm font-medium hover:bg-[#FFFAF5]/15 transition-colors whitespace-nowrap"
             >
               <CalendarDays className="w-4 h-4" />
               <span>إدارة الفعاليات</span>
@@ -96,34 +96,34 @@ export function AdminOverviewPage() {
         </div>
       </motion.section>
 
-      {/* Unified Architectural 4-Column Hairline KPI Bar (NOT 4 generic floating boxes) */}
+      {/* Unified Architectural 4-Column Hairline KPI Bar */}
       <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.34, delay: 0.05, ease: LAMMAH_EASE }}
-        className="lammah-card rounded-[24px] overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-200/80 dark:divide-slate-800"
+        className="lammah-card rounded-[24px] overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12"
       >
         <div className="p-5 sm:p-6">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-[#787067] dark:text-[#9E958C]">
             إجمالي الأعضاء التجريبيين
           </p>
-          <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
+          <p className="text-3xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-2">
             <AnimatedCounter value={metrics.totalMembers} />
           </p>
-          <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-1.5 font-medium tabular-nums">
+          <p className="text-xs text-[#2038E2] dark:text-[#66B2FF] mt-1.5 font-medium tabular-nums">
             +{metrics.newMembersCount} أعضاء جدد هذا الشهر
           </p>
         </div>
 
         <div className="p-5 sm:p-6 flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-medium text-[#787067] dark:text-[#9E958C]">
               المشاركة والاعتماد
             </p>
-            <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
+            <p className="text-3xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-2">
               <AnimatedCounter value={metrics.activeRegistrationsCount} />
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">
+            <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1.5 tabular-nums">
               حضور معتمد: {metrics.verifiedAttendancesCount}
             </p>
           </div>
@@ -132,30 +132,30 @@ export function AdminOverviewPage() {
             size={58}
             strokeWidth={5}
             gradientId="adminParticipationRing"
-            fromColor="#2563EB"
-            toColor="#10B981"
+            fromColor="#2038E2"
+            toColor="#007BFF"
             label={`${metrics.participationRatePercent}%`}
-            labelClassName="text-[11px] font-bold text-slate-900 dark:text-white"
+            labelClassName="text-[11px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]"
           />
         </div>
 
         <div className="p-5 sm:p-6">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-[#787067] dark:text-[#9E958C]">
             الاحتياجات غير الملباة
           </p>
-          <p className="text-3xl font-bold text-amber-600 dark:text-amber-400 mt-2">
+          <p className="text-3xl font-bold text-[#FF5A00] mt-2">
             <AnimatedCounter value={metrics.unmetNeedsCount} />
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">
+          <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1.5 tabular-nums">
             بانتظار الاعتماد: {pendingProposals.length} مقترحات
           </p>
         </div>
 
         <div className="p-5 sm:p-6">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-[#787067] dark:text-[#9E958C]">
             متوسط رضا التجديد
           </p>
-          <p className="text-3xl font-bold text-indigo-700 dark:text-indigo-400 mt-2">
+          <p className="text-3xl font-bold text-[#2038E2] dark:text-[#66B2FF] mt-2">
             {metrics.renewalSummary.totalResponses > 0 ? (
               <AnimatedCounter
                 value={metrics.renewalSummary.averageSatisfaction}
@@ -166,7 +166,7 @@ export function AdminOverviewPage() {
               '—'
             )}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular-nums">
+          <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1.5 tabular-nums">
             {metrics.renewalSummary.totalResponses} استجابات · نية إيجابية:{' '}
             {metrics.renewalSummary.definitelyOrLikelyRenew}
           </p>
@@ -179,20 +179,20 @@ export function AdminOverviewPage() {
         <section className="lg:col-span-7 lammah-card rounded-[24px] p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 تحليل الطلب مقابل تغطية الفعاليات
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-0.5">
                 عدد الأعضاء المهتمين بكل مجال مقارنة بعدد الفرص المنشورة حاليًا
               </p>
             </div>
-            <div className="flex items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+            <div className="flex items-center gap-4 text-[11px] text-[#787067] dark:text-[#9E958C] shrink-0">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-amber-500" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#FF5A00]" />
                 <span>فجوة احتياج</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-indigo-600" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#2038E2]" />
                 <span>مغطى بفرص</span>
               </span>
             </div>
@@ -204,16 +204,16 @@ export function AdminOverviewPage() {
               return (
                 <div key={cluster.topic} className="space-y-1.5">
                   <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="font-semibold text-slate-800 dark:text-slate-100 truncate">
+                    <span className="font-semibold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                       {cluster.topic}
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap tabular-nums">
+                    <span className="text-xs text-[#787067] dark:text-[#9E958C] whitespace-nowrap tabular-nums">
                       {cluster.memberCount} أعضاء ·{' '}
                       <span
                         className={
                           cluster.isUnmetGap
-                            ? 'text-amber-700 dark:text-amber-400 font-semibold'
-                            : 'text-emerald-700 dark:text-emerald-400 font-medium'
+                            ? 'text-[#C24100] dark:text-[#FF8A4C] font-semibold'
+                            : 'text-[#2038E2] dark:text-[#66B2FF] font-medium'
                         }
                       >
                         {cluster.matchingPublishedOpportunities === 0
@@ -225,11 +225,11 @@ export function AdminOverviewPage() {
                   <AnimatedProgressBar
                     percent={widthPct}
                     heightClass="h-2.5"
-                    trackClass="bg-slate-100 dark:bg-slate-800"
+                    trackClass="bg-[#FFE6D0]/55 dark:bg-[#2B2B2B]"
                     fillClass={
                       cluster.isUnmetGap
-                        ? 'bg-gradient-to-l from-amber-500 to-orange-500'
-                        : 'bg-gradient-to-l from-blue-600 via-indigo-500 to-violet-600'
+                        ? 'bg-[#FF5A00]'
+                        : 'bg-gradient-to-l from-[#2038E2] to-[#007BFF]'
                     }
                   />
                 </div>
@@ -243,15 +243,15 @@ export function AdminOverviewPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <Sparkles className="w-4 h-4 text-[#FF5A00]" />
+                <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                   أبرز مقترح جاهز للقرار
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setAdminRoute('proposals')}
-                className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 inline-flex items-center gap-1"
+                className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] hover:text-[#192EC2] dark:hover:text-[#FFE6D0] inline-flex items-center gap-1"
               >
                 <span>كل المقترحات</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -259,31 +259,31 @@ export function AdminOverviewPage() {
             </div>
 
             {featuredProposal ? (
-              <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-4 space-y-3">
+              <div className="rounded-2xl bg-[#FFF3E8]/65 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-violet-700 dark:text-violet-400">
+                  <span className="font-semibold text-[#2038E2] dark:text-[#66B2FF]">
                     {featuredProposal.suggestedTopicKey}
                   </span>
-                  <span className="font-mono font-bold text-amber-700 dark:text-amber-400 tabular-nums">
+                  <span className="font-mono font-bold text-[#C24100] dark:text-[#FF8A4C] tabular-nums">
                     {featuredProposal.interestedMemberCount} أعضاء مهتمون
                   </span>
                 </div>
-                <p className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] leading-snug">
                   {featuredProposal.title}
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] line-clamp-2 leading-relaxed">
                   {featuredProposal.rationale}
                 </p>
                 <button
                   type="button"
                   onClick={() => setAdminRoute('proposals')}
-                  className="w-full py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 dark:hover:bg-indigo-500 transition-colors"
+                  className="w-full py-2 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-xs font-semibold transition-colors"
                 >
                   فتح بطاقة الاعتماد والنشر
                 </button>
               </div>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-[#787067] dark:text-[#9E958C]">
                 لا توجد مقترحات مسجلة بعد.
               </p>
             )}
@@ -291,19 +291,19 @@ export function AdminOverviewPage() {
             {/* Unmet Gaps Summary */}
             {metrics.unmetNeeds.length > 0 && (
               <div className="space-y-2 pt-1">
-                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-semibold text-[#787067] dark:text-[#9E958C]">
                   الفجوات المرصودة حاليًا
                 </p>
-                <ul className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <ul className="divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
                   {metrics.unmetNeeds.slice(0, 3).map((gap) => (
                     <li
                       key={gap.topic}
                       className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2 text-xs"
                     >
-                      <span className="font-medium text-slate-800 dark:text-slate-200 truncate">
+                      <span className="font-medium text-[#1A1A1A] dark:text-[#D8CFC6] truncate">
                         {gap.topic}
                       </span>
-                      <span className="text-amber-700 dark:text-amber-400 font-semibold tabular-nums whitespace-nowrap">
+                      <span className="text-[#C24100] dark:text-[#FF8A4C] font-semibold tabular-nums whitespace-nowrap">
                         {gap.memberCount} أعضاء
                       </span>
                     </li>
@@ -314,30 +314,30 @@ export function AdminOverviewPage() {
           </div>
 
           {/* Compact 4-Status Proposal Pipeline */}
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-4 divide-x divide-x-reverse divide-slate-100 dark:divide-slate-800 text-center">
+          <div className="pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 grid grid-cols-4 divide-x divide-x-reverse divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12 text-center">
             <div>
-              <p className="text-lg font-bold text-indigo-700 dark:text-indigo-400">
+              <p className="text-lg font-bold text-[#2038E2] dark:text-[#66B2FF]">
                 <AnimatedCounter value={metrics.proposalsByStatus.new} />
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">جديد</p>
+              <p className="text-[11px] text-[#787067] dark:text-[#9E958C]">جديد</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-amber-600 dark:text-amber-400">
+              <p className="text-lg font-bold text-[#FF5A00]">
                 <AnimatedCounter value={metrics.proposalsByStatus.under_review} />
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">مراجعة</p>
+              <p className="text-[11px] text-[#787067] dark:text-[#9E958C]">مراجعة</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
+              <p className="text-lg font-bold text-[#007BFF]">
                 <AnimatedCounter value={metrics.proposalsByStatus.approved} />
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">معتمد</p>
+              <p className="text-[11px] text-[#787067] dark:text-[#9E958C]">معتمد</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-slate-400">
+              <p className="text-lg font-bold text-[#787067] dark:text-[#9E958C]">
                 <AnimatedCounter value={metrics.proposalsByStatus.rejected} />
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">مرفوض</p>
+              <p className="text-[11px] text-[#787067] dark:text-[#9E958C]">مرفوض</p>
             </div>
           </div>
         </section>
@@ -349,45 +349,45 @@ export function AdminOverviewPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <StickyNote className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <StickyNote className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />
+                <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                   نبض ملاحظات الأعضاء
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setAdminRoute('feedback')}
-                className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300"
+                className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] hover:text-[#192EC2] dark:hover:text-[#FFE6D0]"
               >
                 فتح لوحة التحليل
               </button>
             </div>
 
-            <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200/80 dark:divide-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 py-4 text-center">
+            <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12 rounded-2xl border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 bg-[#FFF3E8]/55 dark:bg-[#2B2B2B] py-4 text-center">
               <div>
-                <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">
+                <p className="text-2xl font-bold text-[#007BFF]">
                   <AnimatedCounter value={metrics.stickyNotesByType.liked} />
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">أعجبني</p>
+                <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5">أعجبني</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-sky-700 dark:text-sky-400">
+                <p className="text-2xl font-bold text-[#2038E2] dark:text-[#FFE6D0]">
                   <AnimatedCounter value={metrics.stickyNotesByType.suggest} />
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">أقترح</p>
+                <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5">أقترح</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-amber-700 dark:text-amber-400">
+                <p className="text-2xl font-bold text-[#FF5A00]">
                   <AnimatedCounter value={metrics.stickyNotesByType.issue} />
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">مشكلة</p>
+                <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5">مشكلة</p>
               </div>
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 dark:text-slate-400 pt-3.5 border-t border-slate-100 dark:border-slate-800 leading-relaxed">
+          <p className="text-xs text-[#787067] dark:text-[#9E958C] pt-3.5 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 leading-relaxed">
             إجمالي النقاط الموثقة في النظام التجريبي:{' '}
-            <strong className="text-slate-900 dark:text-white tabular-nums">
+            <strong className="text-[#1A1A1A] dark:text-[#FFFAF5] tabular-nums">
               {metrics.totalPointsAwarded}
             </strong>{' '}
             نقطة عبر <span className="tabular-nums">{db.pointsTransactions.length}</span> عملية معتمدة.
@@ -397,36 +397,36 @@ export function AdminOverviewPage() {
         <section className="lg:col-span-7 lammah-card rounded-[24px] p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Bot className="w-4 h-4 text-violet-700 dark:text-violet-400" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <Bot className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />
+              <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
                 سجل حوكمة وإجراءات وكيل لمّاح
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 tabular-nums">
+            <span className="text-[11px] font-mono text-[#787067] dark:text-[#9E958C] tabular-nums">
               آخر {Math.min(5, db.agentActionLogs.length)} عمليات
             </span>
           </div>
 
           {db.agentActionLogs.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-[#787067] dark:text-[#9E958C]">
               لا توجد إجراءات مسجلة للوكيل بعد.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <ul className="divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
               {db.agentActionLogs.slice(0, 5).map((log) => (
                 <li
                   key={log.id}
                   className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3 text-xs"
                 >
                   <div className="min-w-0">
-                    <span className="font-mono text-violet-700 dark:text-violet-400 font-semibold">
+                    <span className="font-mono text-[#2038E2] dark:text-[#66B2FF] font-semibold">
                       {log.toolName}
                     </span>
-                    <p className="text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">
+                    <p className="text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
                       {log.summary}
                     </p>
                   </div>
-                  <span className="text-slate-400 dark:text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+                  <span className="text-[#787067] dark:text-[#9E958C] tabular-nums whitespace-nowrap shrink-0">
                     {new Date(log.timestamp).toLocaleTimeString('ar-SA', {
                       hour: '2-digit',
                       minute: '2-digit',

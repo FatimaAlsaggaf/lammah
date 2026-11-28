@@ -44,7 +44,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     prompt:
       'أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل، هل توجد ورشة مناسبة؟ وإذا لم توجد اقترحها للإدارة.',
     icon: Lightbulb,
-    accentClass: 'bg-violet-50 dark:bg-violet-950/55 text-violet-700 dark:text-violet-300',
+    accentClass: 'bg-[#FFE6D0]/80 dark:bg-[#FF5A00]/20 text-[#FF5A00]',
   },
   {
     id: 'recommend-goals',
@@ -52,7 +52,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     subtitle: 'يقرأ أهدافك النشطة ويطابقها مع الفعاليات المنشورة مع توضيح السبب',
     prompt: 'حلّل أهدافي الحالية ورشّح لي أنسب 3 فرص متاحة مع سبب كل ترشيح.',
     icon: Compass,
-    accentClass: 'bg-blue-50 dark:bg-blue-950/55 text-blue-700 dark:text-blue-300',
+    accentClass: 'bg-[#2038E2]/12 dark:bg-[#2038E2]/25 text-[#2038E2] dark:text-[#007BFF]',
   },
   {
     id: 'register-consent',
@@ -60,7 +60,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     subtitle: 'يحجز لك مقعدًا في ديوانية قادة تجربة العميل فقط بعد تأكيدك المباشر',
     prompt: 'أريد التسجيل في ديوانية قادة تجربة العميل، جهّز لي طلب التسجيل بعد موافقتي.',
     icon: ShieldCheck,
-    accentClass: 'bg-emerald-50 dark:bg-emerald-950/55 text-emerald-700 dark:text-emerald-300',
+    accentClass: 'bg-[#007BFF]/12 dark:bg-[#007BFF]/20 text-[#007BFF]',
   },
   {
     id: 'unmet-needs',
@@ -68,7 +68,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     subtitle: 'يحلّل الاهتمامات المشتركة لأعضاء الجمعية ويكشف الفجوات غير المغطاة',
     prompt: 'ما هي أبرز الاحتياجات غير الملباة لدى أعضاء الجمعية حاليًا؟',
     icon: Sparkles,
-    accentClass: 'bg-amber-50 dark:bg-amber-950/55 text-amber-700 dark:text-amber-300',
+    accentClass: 'bg-[#FFE6D0] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFE6D0]',
   },
 ];
 
@@ -85,7 +85,7 @@ function renderFormattedText(text: string): React.ReactNode {
     }
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
       return (
-        <em key={i} className="not-italic text-slate-600 dark:text-slate-300">
+        <em key={i} className="not-italic text-[#524B44] dark:text-[#D8CFC6]">
           {part.slice(1, -1)}
         </em>
       );
@@ -186,7 +186,6 @@ export function AgentChatPage() {
     [activeMember.id, chatMessages, commitDb, db, input, loading, role, setChatMessages]
   );
 
-  // Consume prompts launched from Member Dashboard Quick-Ask Hero
   useEffect(() => {
     if (pendingAgentPrompt && !loading) {
       const promptToRun = pendingAgentPrompt;
@@ -230,7 +229,7 @@ export function AgentChatPage() {
     m.executedTools?.some((t) => t.name === 'createInitiativeProposal')
   );
 
-  // ── SIGNATURE STUDIO WELCOME CANVAS (Before First User Turn) ─────────────────────────
+  // ── SIGNATURE WELCOME CANVAS ─────────────────────────
   if (isWelcomeCanvas) {
     return (
       <motion.section
@@ -239,15 +238,15 @@ export function AgentChatPage() {
         transition={{ duration: 0.35, ease: LAMMAH_EASE }}
         className="lammah-card rounded-[28px] relative overflow-hidden min-h-[640px] flex flex-col justify-between p-6 sm:p-10"
       >
-        <ArchitecturalGridPattern light className="dark:opacity-20" />
+        <ArchitecturalGridPattern light className="dark:opacity-25" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-gradient-to-b from-indigo-500/12 via-sky-400/8 to-transparent dark:from-indigo-500/20 dark:via-violet-500/12 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-gradient-to-b from-[#FFE6D0]/50 via-[#2038E2]/8 to-transparent dark:from-[#2038E2]/20 dark:via-[#FF5A00]/10 blur-3xl"
         />
 
         {/* Top Meta Bar */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <span className="font-semibold text-indigo-700 dark:text-indigo-400">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 text-xs text-[#787067] dark:text-[#D8CFC6]">
+          <span className="font-semibold text-[#2038E2] dark:text-[#007BFF]">
             وكيل لمّاح الذكي · Gemini Function Calling
           </span>
           <span>
@@ -255,17 +254,17 @@ export function AgentChatPage() {
           </span>
         </div>
 
-        {/* Centerpiece Studio Greeting + 2×2 Interactive Scenario Cards */}
+        {/* Centerpiece Greeting + 2×2 Interactive Scenario Cards */}
         <div className="relative max-w-3xl mx-auto w-full my-8 space-y-8">
           <div className="text-center space-y-4">
             <div className="flex justify-center">
               <LammahOrb state="idle" size="xl" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight text-balance">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] tracking-tight text-balance">
                 كيف أساعدك في رحلتك اليوم، {firstName}؟
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-[#524B44] dark:text-[#D8CFC6] max-w-xl mx-auto leading-relaxed">
                 أحلّل أهدافك، أرشّح لك الفعاليات المتوافقة معها، أجهّز تسجيلك بعد موافقتك الصريحة،
                 وأرفع الفجوات غير المغطاة كمقترحات لإدارة الجمعية.
               </p>
@@ -283,7 +282,7 @@ export function AgentChatPage() {
                   whileTap={{ scale: 0.985 }}
                   disabled={loading}
                   onClick={() => handleSend(card.prompt)}
-                  className="text-right p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-md hover:shadow-indigo-950/5 transition-all flex items-start gap-3.5 group"
+                  className="text-right p-4 sm:p-5 rounded-2xl bg-[#FFFAF5] dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 hover:border-[#2038E2] dark:hover:border-[#007BFF] hover:shadow-md transition-all flex items-start gap-3.5 group"
                 >
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${card.accentClass}`}
@@ -291,10 +290,10 @@ export function AgentChatPage() {
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors leading-snug">
+                    <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] group-hover:text-[#2038E2] dark:group-hover:text-[#007BFF] transition-colors leading-snug">
                       {card.title}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-1 leading-relaxed">
                       {card.subtitle}
                     </p>
                   </div>
@@ -309,9 +308,9 @@ export function AgentChatPage() {
           {errorMsg && (
             <div
               role="alert"
-              className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs flex items-center gap-2"
+              className="p-3.5 rounded-xl bg-[#FFE6D0]/70 dark:bg-[#FF5A00]/15 border border-[#FF5A00]/40 text-[#1A1A1A] dark:text-[#FFFAF5] text-xs flex items-center gap-2"
             >
-              <AlertCircle className="w-4 h-4 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#FF5A00] shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -321,7 +320,7 @@ export function AgentChatPage() {
               e.preventDefault();
               handleSend();
             }}
-            className="p-2 rounded-2xl bg-white dark:bg-[#0b1324] border border-slate-300/90 dark:border-slate-700 shadow-lg shadow-slate-900/5 focus-within:border-indigo-500 dark:focus-within:border-indigo-500 transition-colors flex items-center gap-2"
+            className="p-2 rounded-2xl bg-[#FFFFFF] dark:bg-[#1A1A1A] border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 shadow-lg shadow-[#1A1A1A]/5 focus-within:border-[#2038E2] dark:focus-within:border-[#007BFF] transition-colors flex items-center gap-2"
           >
             <input
               type="text"
@@ -330,21 +329,21 @@ export function AgentChatPage() {
               disabled={loading}
               aria-label="اكتب رسالتك لوكيل لمّاح"
               placeholder="اكتب هدفك أو اسأل لمّاح عن أي فعالية أو مبادرة جديدة..."
-              className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none min-w-0"
+              className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none min-w-0"
             />
             <motion.button
               type="submit"
               whileTap={{ scale: 0.96 }}
               disabled={loading || !input.trim()}
               aria-label="إرسال الرسالة"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 shadow-sm shadow-indigo-700/20 transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-sm font-semibold hover:bg-[#192EC2] disabled:opacity-45 shadow-sm transition-all whitespace-nowrap shrink-0"
             >
               <Send className="w-4 h-4" />
               <span>إرسال</span>
             </motion.button>
           </form>
 
-          <p className="text-[11px] text-center text-slate-400 dark:text-slate-500">
+          <p className="text-[11px] text-center text-[#787067] dark:text-[#9E958C]">
             حوكمة لمّاح: لا تسجيل تلقائي بدون موافقتك الصريحة · يعتمد فقط على بيانات النموذج الفعلية ·
             المقترحات تُراجع من الإدارة قبل النشر
           </p>
@@ -359,14 +358,14 @@ export function AgentChatPage() {
       {/* Main Conversational Stream */}
       <section className="lg:col-span-9 lammah-card rounded-[24px] flex flex-col min-h-[620px] max-h-[80vh] overflow-hidden">
         {/* Refined Header Bar */}
-        <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFE6D0]/35 dark:bg-[#1E1E1E] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <LammahOrb state={loading ? 'thinking' : 'idle'} size="sm" />
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              <h2 className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                 وكيل لمّاح الذكي
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-[11px] text-[#524B44] dark:text-[#D8CFC6] truncate">
                 {loading
                   ? 'يحلّل أهدافك ويبحث في قاعدة الفرص عبر الأدوات الفعلية...'
                   : 'جلسة تفاعلية متصلة بقاعدة بيانات الفرص والأهداف'}
@@ -384,7 +383,7 @@ export function AgentChatPage() {
                   setRole('admin');
                   setAdminRoute('proposals');
                 }}
-                className="px-3 py-1.5 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-xs font-semibold hover:bg-violet-100 dark:hover:bg-violet-900/70 inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#FFE6D0] dark:bg-[#FF5A00]/20 text-[#FF5A00] text-xs font-semibold hover:opacity-85 inline-flex items-center gap-1 whitespace-nowrap transition-opacity"
               >
                 <span>معاينة المقترح في الإدارة</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -394,7 +393,7 @@ export function AgentChatPage() {
               type="button"
               onClick={handleResetChatView}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 text-xs font-medium hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 bg-[#FFFFFF] dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] text-xs font-medium hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">محادثة جديدة</span>
@@ -421,23 +420,23 @@ export function AgentChatPage() {
                   transition={{ duration: 0.25, ease: LAMMAH_EASE }}
                   className={`flex flex-col ${isUser ? 'items-start' : 'items-end'}`}
                 >
-                  <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 mb-1.5 px-1">
+                  <span className="text-[11px] font-medium text-[#787067] dark:text-[#9E958C] mb-1.5 px-1">
                     {isUser ? activeMember.fullName : 'وكيل لمّاح الذكي'}
                   </span>
                   <div
                     className={`max-w-[94%] sm:max-w-[84%] rounded-2xl px-4 sm:px-5 py-3.5 text-sm leading-relaxed whitespace-pre-line ${
                       isUser
-                        ? 'bg-gradient-to-l from-[#0B152C] to-[#1D3B82] text-white shadow-sm'
-                        : 'bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-100'
+                        ? 'bg-[#2038E2] text-[#FFFAF5] shadow-sm'
+                        : 'bg-[#FFE6D0]/35 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 text-[#1A1A1A] dark:text-[#FFFAF5]'
                     }`}
                   >
                     {renderFormattedText(msg.content)}
 
                     {/* Interactive In-Chat Opportunity Recommendation Cards */}
                     {!isUser && recommendedOpps.length > 0 && (
-                      <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
-                        <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                      <div className="mt-4 pt-3.5 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 space-y-2.5">
+                        <p className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF] flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FF5A00]" />
                           <span>الفرص المرشّحة المرتبطة برد الوكيل:</span>
                         </p>
                         <div className="space-y-2.5">
@@ -451,20 +450,20 @@ export function AgentChatPage() {
                             return (
                               <div
                                 key={`${msg.id}-rec-${opp.id}`}
-                                className="rounded-xl bg-white dark:bg-[#0b1324] border border-slate-200/90 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                                className="rounded-xl bg-[#FFFFFF] dark:bg-[#1E1E1E] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                               >
                                 <div className="min-w-0">
-                                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                                    <span className="font-semibold text-indigo-700 dark:text-indigo-400">
+                                  <p className="text-[11px] text-[#787067] dark:text-[#D8CFC6]">
+                                    <span className="font-semibold text-[#2038E2] dark:text-[#007BFF]">
                                       {opp.category}
                                     </span>{' '}
                                     · <span className="tabular-nums">{opp.date}</span> ·{' '}
                                     {opp.attendanceMode}
                                   </p>
-                                  <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 truncate">
+                                  <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5 truncate">
                                     {opp.title}
                                   </p>
-                                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                                  <p className="text-xs text-[#524B44] dark:text-[#9E958C] mt-0.5 truncate">
                                     {opp.location}
                                   </p>
                                 </div>
@@ -472,7 +471,7 @@ export function AgentChatPage() {
                                   <button
                                     type="button"
                                     onClick={() => openOpportunityById(opp.id)}
-                                    className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                                    className="px-3 py-1.5 rounded-lg border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 bg-[#FFFAF5] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-xs font-medium hover:bg-[#FFE6D0]/55 dark:hover:bg-[#333333] transition-colors whitespace-nowrap"
                                   >
                                     عرض التفاصيل
                                   </button>
@@ -485,7 +484,7 @@ export function AgentChatPage() {
                                           `جهّز لي طلب التسجيل التجريبي في "${opp.title}" بعد موافقتي.`
                                         )
                                       }
-                                      className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 disabled:opacity-50 transition-colors whitespace-nowrap"
+                                      className="px-3 py-1.5 rounded-lg bg-[#2038E2] text-[#FFFAF5] text-xs font-semibold hover:bg-[#192EC2] disabled:opacity-50 transition-colors whitespace-nowrap"
                                     >
                                       تجهيز التسجيل
                                     </button>
@@ -502,35 +501,35 @@ export function AgentChatPage() {
                       </div>
                     )}
 
-                    {/* Explicit Consent Action Card for requestEventRegistration */}
+                    {/* Explicit Consent Action Card */}
                     {!isUser && msg.pendingAction && (
                       <motion.div
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mt-4 p-4 rounded-xl bg-white dark:bg-[#0b1324] border border-indigo-200 dark:border-indigo-800/80 space-y-3 shadow-sm"
+                        className="mt-4 p-4 rounded-xl bg-[#FFFFFF] dark:bg-[#1E1E1E] border border-[#2038E2]/30 dark:border-[#007BFF]/40 space-y-3 shadow-sm"
                       >
                         <div className="flex items-start gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-[#FFE6D0] dark:bg-[#2038E2]/25 text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center shrink-0">
                             <ShieldCheck className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                            <p className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF]">
                               طلب موافقة صريحة قبل التنفيذ — تسجيل تجريبي
                             </p>
-                            <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                            <h4 className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
                               {msg.pendingAction.opportunityTitle}
                             </h4>
                           </div>
                         </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                        <div className="text-xs text-[#524B44] dark:text-[#D8CFC6] space-y-1">
                           <p className="flex items-center gap-1.5 tabular-nums">
-                            <CalendarDays className="w-3.5 h-3.5 text-slate-400" />
+                            <CalendarDays className="w-3.5 h-3.5 text-[#787067]" />
                             <span>{msg.pendingAction.opportunityDate}</span>
                             <span>·</span>
                             <span>{msg.pendingAction.attendanceMode}</span>
                           </p>
                           <p className="flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                            <MapPin className="w-3.5 h-3.5 text-[#787067]" />
                             <span>{msg.pendingAction.opportunityLocation}</span>
                           </p>
                         </div>
@@ -546,7 +545,7 @@ export function AgentChatPage() {
                                   msg.pendingAction!.opportunityId
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-xs font-semibold hover:bg-[#192EC2] transition-colors"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>أوافق على التسجيل التجريبي</span>
@@ -554,7 +553,7 @@ export function AgentChatPage() {
                             <button
                               type="button"
                               onClick={() => handleCancelPendingAction(msg.id)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-[#FFFAF5] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-xs font-medium hover:bg-[#FFE6D0]/40 dark:hover:bg-[#333333]"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>إلغاء الطلب</span>
@@ -574,7 +573,7 @@ export function AgentChatPage() {
                         )}
 
                         {msg.pendingActionStatus === 'cancelled' && (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">
+                          <p className="text-xs text-[#787067] dark:text-[#9E958C] pt-1">
                             تم إلغاء الطلب بناءً على رغبتك ولم يتم التسجيل.
                           </p>
                         )}
@@ -583,14 +582,14 @@ export function AgentChatPage() {
 
                     {/* Collapsible Executed Tools Trace */}
                     {!isUser && msg.executedTools && msg.executedTools.length > 0 && (
-                      <div className="mt-3.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                      <div className="mt-3.5 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
                         <button
                           type="button"
                           onClick={() => toggleToolsTrace(msg.id)}
-                          className="w-full flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+                          className="w-full flex items-center justify-between gap-2 text-[11px] font-semibold text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] transition-colors"
                         >
                           <span className="flex items-center gap-1.5">
-                            <Wrench className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+                            <Wrench className="w-3.5 h-3.5 text-[#FF5A00]" />
                             <span>
                               نفّذ الوكيل {msg.executedTools.length} أدوات فعلية على البيانات
                             </span>
@@ -613,9 +612,9 @@ export function AgentChatPage() {
                               {msg.executedTools.map((tool, idx) => (
                                 <li
                                   key={`${msg.id}-tool-${idx}`}
-                                  className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-1.5"
+                                  className="text-xs text-[#524B44] dark:text-[#D8CFC6] flex items-start gap-1.5"
                                 >
-                                  <span className="font-mono text-[11px] text-violet-700 dark:text-violet-400 shrink-0">
+                                  <span className="font-mono text-[11px] text-[#2038E2] dark:text-[#007BFF] shrink-0">
                                     {tool.name}
                                   </span>
                                   <span aria-hidden="true">·</span>
@@ -646,9 +645,9 @@ export function AgentChatPage() {
           {errorMsg && (
             <div
               role="alert"
-              className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex items-start gap-2.5"
+              className="p-4 rounded-xl bg-[#FFE6D0]/70 dark:bg-[#FF5A00]/15 border border-[#FF5A00]/40 text-[#1A1A1A] dark:text-[#FFFAF5] text-sm flex items-start gap-2.5"
             >
-              <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-[#FF5A00] shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold">تعذر إكمال طلب الوكيل الذكي</p>
                 <p className="text-xs mt-1 leading-relaxed">{errorMsg}</p>
@@ -659,13 +658,13 @@ export function AgentChatPage() {
           <div ref={bottomRef} />
         </div>
 
-        {/* Floating-style Composer Bar */}
+        {/* Composer Bar */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleSend();
           }}
-          className="p-3.5 sm:p-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0d1527] flex items-center gap-2.5"
+          className="p-3.5 sm:p-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFFFFF] dark:bg-[#232323] flex items-center gap-2.5"
         >
           <input
             type="text"
@@ -674,14 +673,14 @@ export function AgentChatPage() {
             disabled={loading}
             aria-label="اكتب رسالتك لوكيل لمّاح"
             placeholder="اكتب متابعتك أو اطلب من لمّاح تنفيذ خطوة أخرى..."
-            className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60 min-w-0"
+            className="flex-1 rounded-xl border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 bg-[#FFFAF5] dark:bg-[#1A1A1A] px-4 py-2.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF] disabled:opacity-60 min-w-0"
           />
           <motion.button
             type="submit"
             whileTap={{ scale: 0.96 }}
             disabled={loading || !input.trim()}
             aria-label="إرسال الرسالة"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 disabled:opacity-50 shadow-sm shadow-indigo-700/20 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-sm font-semibold hover:bg-[#192EC2] disabled:opacity-50 shadow-sm transition-all whitespace-nowrap shrink-0"
           >
             <Send className="w-4 h-4" />
             <span className="hidden sm:inline">إرسال</span>
@@ -693,21 +692,21 @@ export function AgentChatPage() {
       <aside className="lg:col-span-3 space-y-4">
         <div className="lammah-card rounded-2xl p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <Target className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-            <h3 className="text-xs font-bold text-slate-900 dark:text-white">
+            <Target className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF] shrink-0" />
+            <h3 className="text-xs font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
               سياقك النشط لدى لمّاح
             </h3>
           </div>
           {memberGoals.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أهداف مسجلة بعد.</p>
+            <p className="text-xs text-[#787067] dark:text-[#9E958C]">لا توجد أهداف مسجلة بعد.</p>
           ) : (
-            <ul className="space-y-2 divide-y divide-slate-100 dark:divide-slate-800/80">
+            <ul className="space-y-2 divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
               {memberGoals.map((g) => (
                 <li key={g.id} className="pt-2 first:pt-0">
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
                     {g.title}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
+                  <p className="text-[11px] text-[#787067] dark:text-[#9E958C] mt-0.5 line-clamp-1">
                     {g.topics.join(' · ')}
                   </p>
                 </li>
@@ -717,7 +716,7 @@ export function AgentChatPage() {
         </div>
 
         <div className="lammah-card rounded-2xl p-4 space-y-2.5">
-          <h3 className="text-xs font-bold text-slate-900 dark:text-white">أوامر سريعة</h3>
+          <h3 className="text-xs font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">أوامر سريعة</h3>
           <div className="space-y-1.5">
             {SCENARIO_CARDS.map((card) => (
               <button
@@ -725,7 +724,7 @@ export function AgentChatPage() {
                 type="button"
                 disabled={loading}
                 onClick={() => handleSend(card.prompt)}
-                className="w-full text-right p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 hover:border-indigo-300 dark:hover:border-indigo-700 text-[11px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed transition-colors disabled:opacity-50"
+                className="w-full text-right p-2.5 rounded-xl border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFFAF5] dark:bg-[#2B2B2B] hover:bg-[#FFE6D0]/60 dark:hover:bg-[#333333] hover:border-[#2038E2]/35 dark:hover:border-[#007BFF]/45 text-[11px] font-medium text-[#1A1A1A] dark:text-[#FFFAF5] leading-relaxed transition-colors disabled:opacity-50"
               >
                 {card.title}
               </button>

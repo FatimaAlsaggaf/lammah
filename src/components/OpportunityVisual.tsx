@@ -24,9 +24,9 @@ export function OpportunityVisual({
       variant === 'networking' ? Users : variant === 'volunteering' ? Compass : CalendarDays;
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0F1B35] via-[#17274A] to-[#3B2667] text-white/90 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#1A1A1A] via-[#222536] to-[#2038E2]/80 text-[#FFFAF5] ${className}`}
       >
-        <FallbackIcon className="w-7 h-7 mb-2 text-blue-300" />
+        <FallbackIcon className="w-7 h-7 mb-2 text-[#FFE6D0]" />
         <span className="text-xs font-medium px-3 text-center line-clamp-1">{alt}</span>
       </div>
     );
