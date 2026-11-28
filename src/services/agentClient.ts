@@ -14,6 +14,24 @@ export interface AgentChatApiResponse {
   pendingAction?: AgentPendingAction;
 }
 
+type ApiObject = Record<string, unknown>;
+
+async function readAgentApiResponse(response: Response): Promise<ApiObject> {
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('مسار API الخاص بوكيل لمّاح غير متاح على الخادم. تحقق من نشر وظائف Vercel.');
+  }
+  let data: unknown;
+  try { data = await response.json(); }
+  catch { throw new Error('الخادم أرسل استجابة غير صالحة. يرجى إعادة المحاولة.'); }
+  const body = data && typeof data === 'object' && !Array.isArray(data) ? data as ApiObject : {};
+  if (!response.ok) {
+    throw new Error(typeof body.error === 'string'
+      ? body.error
+      : 'تعذر تنفيذ الطلب عبر الوكيل. يرجى إعادة المحاولة.');
+  }
+  return body;
+}
+
 export async function sendAgentChatMessage(payload: {
   db: LammahDatabase;
   activeMemberId: string;
@@ -27,15 +45,11 @@ export async function sendAgentChatMessage(payload: {
     body: JSON.stringify(payload),
   });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(
-      typeof data.error === 'string'
-        ? data.error
-        : 'تعذر التواصل مع وكيل لمّاح الذكي. يرجى المحاولة مرة أخرى.'
-    );
+  const data = await readAgentApiResponse(response);
+  if (!data || typeof data.reply !== 'string' || !data.updatedDb || !Array.isArray(data.executedTools)) {
+    throw new Error('استجابة وكيل لمّاح غير مكتملة. يرجى إعادة المحاولة.');
   }
-  return data as AgentChatApiResponse;
+  return data as unknown as AgentChatApiResponse;
 }
 
 export async function requestFeedbackSummary(
@@ -47,14 +61,8 @@ export async function requestFeedbackSummary(
     body: JSON.stringify({ db }),
   });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(
-      typeof data.error === 'string'
-        ? data.error
-        : 'تعذر تلخيص الملاحظات عبر Gemini حاليًا.'
-    );
-  }
+  const data = await readAgentApiResponse(response);
+  if (!data.summary || !data.updatedDb) throw new Error('تعذر استلام ملخص الملاحظات من الوكيل.');
   return data as { summary: FeedbackSummaryResult; updatedDb: LammahDatabase };
 }
 
@@ -67,13 +75,7 @@ export async function requestAdminUnmetNeedsDiscovery(
     body: JSON.stringify({ db }),
   });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(
-      typeof data.error === 'string'
-        ? data.error
-        : 'تعذر تحليل الاحتياجات غير الملباة حاليًا.'
-    );
-  }
-  return data as AgentChatApiResponse;
+  const data = await readAgentApiResponse(response);
+  if (!data.updatedDb || typeof data.reply !== 'string') throw new Error('تعذر استلام تحليل الاحتياجات من الوكيل.');
+  return data as unknown as AgentChatApiResponse;
 }
