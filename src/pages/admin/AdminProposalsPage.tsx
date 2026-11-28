@@ -7,7 +7,6 @@ import {
   Loader2,
   Sparkles,
   Users,
-  X,
   XCircle,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
@@ -466,14 +465,7 @@ export function AdminProposalsPage() {
                     مراجعة بيانات الفعالية قبل نشرها للأعضاء
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setPublishingProposal(null)}
-                  aria-label="إغلاق نافذة الاعتماد"
-                  className="relative p-1.5 rounded-lg text-[#D8CFC6] hover:bg-white/10"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                
               </div>
 
               <form onSubmit={handleConfirmPublish} className="p-6 space-y-4">
