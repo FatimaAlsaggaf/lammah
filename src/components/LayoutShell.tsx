@@ -121,7 +121,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
 
       {/* Role Switcher (Demo Only) — Baqeet Hub Segmented Control */}
       <div className="px-4 pt-4 pb-4 border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 space-y-3">
-        <div className="text-[11px] font-medium text-[#787067] dark:text-[#9E958C] flex items-center justify-between">
+        <div className="text-[12px] font-medium text-[#787067] dark:text-[#9E958C] flex items-center justify-between">
           <span>مساحة العرض التجريبي</span>
           <span className="font-mono">DEMO</span>
         </div>
@@ -133,7 +133,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => handleSelectRole('member')}
-            className={`px-2.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+            className={`px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-all whitespace-nowrap ${
               role === 'member'
                 ? 'bg-[#2038E2] text-[#FFFAF5] shadow-sm'
                 : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
@@ -144,7 +144,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => handleSelectRole('admin')}
-            className={`px-2.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+            className={`px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-all whitespace-nowrap ${
               role === 'admin'
                 ? 'bg-[#1A1A1A] dark:bg-[#FF5A00] text-[#FFFAF5] shadow-sm'
                 : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
@@ -158,7 +158,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
           <div>
             <label
               htmlFor="demo-member-select"
-              className="block text-[11px] font-medium text-[#524B44] dark:text-[#D8CFC6] mb-1"
+              className="block text-[12px] font-medium text-[#524B44] dark:text-[#D8CFC6] mb-1"
             >
               العضو التجريبي النشط
             </label>
@@ -166,7 +166,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
               id="demo-member-select"
               value={activeMember.id}
               onChange={(e) => setActiveMemberId(e.target.value)}
-              className="w-full rounded-xl bg-[#FFFAF5] dark:bg-[#232323] border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 px-3 py-2 text-xs font-medium text-[#1A1A1A] dark:text-[#FFFAF5] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
+              className="w-full rounded-xl bg-[#FFFAF5] dark:bg-[#232323] border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 px-3 py-2 text-[13px] font-medium text-[#1A1A1A] dark:text-[#FFFAF5] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
             >
               {db.members.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -193,7 +193,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen(false);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-right ${
+                  className={`relative w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition-colors text-right ${
                     active
                       ? 'text-[#2038E2] dark:text-[#FFFAF5] font-semibold'
                       : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] hover:bg-[#FFE6D0]/45 dark:hover:bg-[#232323]'
@@ -231,7 +231,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen(false);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-right ${
+                  className={`relative w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition-colors text-right ${
                     active
                       ? 'text-[#1A1A1A] dark:text-[#FFFAF5] font-semibold'
                       : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] hover:bg-[#FFE6D0]/45 dark:hover:bg-[#232323]'
@@ -255,7 +255,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
                     <span className="truncate">{item.label}</span>
                   </span>
                   {item.badge !== undefined && (
-                    <span className="relative text-xs font-mono tabular-nums font-bold text-[#FFFAF5] bg-[#FF5A00] px-2 py-0.5 rounded-md shrink-0">
+                    <span className="relative text-[13px] font-mono tabular-nums font-bold text-[#FFFAF5] bg-[#FF5A00] px-2 py-0.5 rounded-md shrink-0">
                       {item.badge}
                     </span>
                   )}
@@ -269,23 +269,23 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         {role === 'member' ? (
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-xs font-bold flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-[13px] font-bold flex items-center justify-center shrink-0">
                 {getInitials(activeMember.fullName)}
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
+                <p className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                   {activeMember.fullName}
                 </p>
-                <p className="text-[11px] text-[#524B44] dark:text-[#D8CFC6] truncate">
+                <p className="text-[12px] text-[#524B44] dark:text-[#D8CFC6] truncate">
                   {activeMember.jobTitle}
                 </p>
               </div>
             </div>
             <div className="text-left shrink-0">
-              <p className="text-xs font-bold text-[#2038E2] dark:text-[#007BFF] font-mono">
+              <p className="text-[13px] font-bold text-[#2038E2] dark:text-[#007BFF] font-mono">
                 <AnimatedCounter value={memberPoints} />
               </p>
-              <p className="text-[10px] text-[#787067] dark:text-[#9E958C]">نقطة</p>
+              <p className="text-[11px] text-[#787067] dark:text-[#9E958C]">نقطة</p>
             </div>
           </div>
         ) : (
@@ -294,10 +294,10 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
+              <p className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                 فريق إدارة الجمعية
               </p>
-              <p className="text-[11px] text-[#524B44] dark:text-[#D8CFC6] truncate">
+              <p className="text-[12px] text-[#524B44] dark:text-[#D8CFC6] truncate">
                 لوحة القرار التنفيذية
               </p>
             </div>
@@ -352,14 +352,14 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-sm min-w-0">
+            <div className="flex items-center gap-2 text-[15px] min-w-0">
               <span className="text-[#787067] dark:text-[#D8CFC6] hidden sm:inline whitespace-nowrap">
                 {role === 'member' ? 'بوابة العضو' : 'لوحة إدارة الجمعية'}
               </span>
               <span className="text-[#1A1A1A]/25 dark:text-[#FFE6D0]/25 hidden sm:inline" aria-hidden="true">
                 /
               </span>
-              <h1 className="text-sm sm:text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
+              <h1 className="text-[15px] sm:text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                 {currentTitle}
               </h1>
             </div>
@@ -387,22 +387,12 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
               )}
             </button>
 
-            {role === 'member' ? (
-              <motion.button
-                whileTap={{ scale: 0.97 }}
-                type="button"
-                onClick={() => setMemberRoute('agent')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] dark:bg-[#2038E2] dark:hover:bg-[#354DF0] transition-colors shadow-sm whitespace-nowrap shrink-0"
-              >
-                <Bot className="w-4 h-4 shrink-0 text-[#FFE6D0]" />
-                <span>اسأل لمّاح</span>
-              </motion.button>
-            ) : (
+            {role === 'admin' && (
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 type="button"
                 onClick={() => setAdminRoute('proposals')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] dark:bg-[#FF5A00] dark:hover:bg-[#E04F00] transition-colors shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-[13px] sm:text-[15px] font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] dark:bg-[#FF5A00] dark:hover:bg-[#E04F00] transition-colors shadow-sm whitespace-nowrap shrink-0"
               >
                 <Lightbulb className="w-4 h-4 shrink-0" />
                 <span>مقترحات الوكيل ({newProposalsCount})</span>
