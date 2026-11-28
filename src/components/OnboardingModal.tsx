@@ -23,7 +23,7 @@ export function OnboardingModal() {
       : ['الذكاء الاصطناعي في تجربة العميل', 'تصميم رحلة العميل']
   );
   const [customGoalText, setCustomGoalText] = useState<string>(
-    existingGoals[0]?.customDescription ?? ''
+    existingGoals.find((goal) => goal.category === 'custom')?.title ?? existingGoals[0]?.customDescription ?? ''
   );
   const [validationError, setValidationError] = useState('');
 
@@ -40,7 +40,7 @@ export function OnboardingModal() {
     setSelectedTopics(activeMember.interests.length ? [...activeMember.interests] : [
       'الذكاء الاصطناعي في تجربة العميل', 'تصميم رحلة العميل',
     ]);
-    setCustomGoalText(existingGoals[0]?.customDescription ?? '');
+    setCustomGoalText(existingGoals.find((goal) => goal.category === 'custom')?.title ?? existingGoals[0]?.customDescription ?? '');
     // Re-initialize only on opening or switching the demo member.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onboardingOpen, activeMember.id]);
@@ -63,6 +63,10 @@ export function OnboardingModal() {
       setValidationError('اختر هدفًا واحدًا على الأقل لنخصص لك رحلتك.');
       return;
     }
+    if (selectedCategories.includes('custom') && !customGoalText.trim()) {
+      setValidationError('اكتب هدفك الآخر في الحقل الظاهر أسفل الخيارات للمتابعة.');
+      return;
+    }
     setValidationError('');
     setStep(2);
   };
@@ -71,6 +75,11 @@ export function OnboardingModal() {
     e.preventDefault();
     if (selectedCategories.length === 0 && !customGoalText.trim()) {
       setValidationError('اختر هدفًا واحدًا على الأقل أو اكتب هدفك الخاص لنخصص لك التجربة.');
+      return;
+    }
+    if (selectedCategories.includes('custom') && !customGoalText.trim()) {
+      setValidationError('يرجى كتابة الهدف الآخر قبل حفظ أهدافك.');
+      setStep(1);
       return;
     }
     saveGoals(selectedCategories, customGoalText, selectedTopics);
@@ -224,6 +233,32 @@ export function OnboardingModal() {
                         );
                       })}
                     </div>
+                    {selectedCategories.includes('custom') && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="rounded-2xl border border-[#2038E2]/30 bg-[#F3F6FF] p-4 dark:border-[#7291FF]/40 dark:bg-[#2038E2]/10"
+                      >
+                        <label htmlFor="other-goal-input" className="mb-2 block text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                          وش هدفك الآخر؟ <span className="text-[#C14938]">*</span>
+                        </label>
+                        <textarea
+                          id="other-goal-input"
+                          autoFocus
+                          required
+                          rows={3}
+                          maxLength={500}
+                          value={customGoalText}
+                          onChange={(event) => { setCustomGoalText(event.target.value); setValidationError(''); }}
+                          placeholder="مثال: أبغى أتعرف على ممارسين في تجربة العميل وأطوّر مهاراتي في تحليل صوت العميل"
+                          aria-describedby="other-goal-help"
+                          className="w-full rounded-xl border border-[#CDD7F4] bg-white px-4 py-3 text-sm text-[#1A1A1A] outline-none placeholder:text-[#78849A] focus-visible:ring-2 focus-visible:ring-[#2038E2] dark:border-white/20 dark:bg-[#262C3F] dark:text-white dark:placeholder:text-[#AAB6CD]"
+                        />
+                        <p id="other-goal-help" className="mt-1.5 text-xs leading-relaxed text-[#61718C] dark:text-[#BCC7DA]">
+                          اكتب هدفك بطريقتك، ولمّاح يستخدمه لاحقًا لتخصيص الترشيحات.
+                        </p>
+                      </motion.div>
+                    )}
                   </motion.div>
                 ) : (
                   <motion.div
@@ -261,6 +296,7 @@ export function OnboardingModal() {
                       </div>
                     </div>
 
+                    {!selectedCategories.includes('custom') && (
                     <div>
                       <label
                         htmlFor="custom-goal-input"
@@ -280,6 +316,7 @@ export function OnboardingModal() {
                         className="w-full rounded-2xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-[#FFFFFF] dark:bg-[#1A1A1A] px-4 py-3 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
                       />
                     </div>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
