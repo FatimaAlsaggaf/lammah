@@ -1,21 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Award,
   Bot,
   CalendarDays,
+  Check,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
   Compass,
   LayoutDashboard,
   Lightbulb,
   Menu,
   MessageSquareText,
-  Moon,
   Settings,
   ShieldCheck,
   StickyNote,
-  Sun,
   User,
   X,
 } from 'lucide-react';
@@ -23,6 +23,8 @@ import { type AdminRoute, type MemberRoute, useLammah } from '../context/LammahC
 import { calculateMemberPoints } from '../services/analytics';
 import { AnimatedCounter, LAMMAH_EASE, LAMMAH_SPRING } from './motion/LammahMotion';
 import { BrandLogo } from './BrandLogo';
+import { MemberAvatar } from './MemberAvatar';
+import { SunMoonThemeToggle } from './SunMoonThemeToggle';
 
 interface NavItem<T extends string> {
   id: T;
@@ -34,12 +36,6 @@ interface NavItem<T extends string> {
 
 export function LammahLogoMark({ light = false }: { light?: boolean }) {
   return <BrandLogo onDark={light} />;
-}
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`;
-  return name.slice(0, 2);
 }
 
 export function LayoutShell({ children }: { children: React.ReactNode }) {
@@ -60,6 +56,25 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
   } = useLammah();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [memberPickerOpen, setMemberPickerOpen] = useState(false);
+  const memberPickerRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!memberPickerOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !memberPickerRef.current?.contains(event.target)) {
+        setMemberPickerOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMemberPickerOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [memberPickerOpen]);
 
   const memberPoints = calculateMemberPoints(db.pointsTransactions, activeMember.id);
   const newProposalsCount = db.initiativeProposals.filter(
@@ -101,6 +116,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
 
   const handleSelectRole = (nextRole: 'member' | 'admin') => {
     setRole(nextRole);
+    setMemberPickerOpen(false);
     setMobileMenuOpen(false);
   };
 
@@ -155,31 +171,62 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {role === 'member' && (
-          <div>
-            <label
-              htmlFor="demo-member-select"
-              className="block text-[12px] font-medium text-[#524B44] dark:text-[#D8CFC6] mb-1"
+          <div ref={memberPickerRef} className="relative">
+            <span id="member-picker-label" className="mb-1.5 block text-[12px] font-medium text-[#524B44] dark:text-[#D8CFC6]">
+              الحساب التجريبي النشط
+            </span>
+            <button
+              type="button"
+              aria-labelledby="member-picker-label member-picker-value"
+              aria-haspopup="listbox"
+              aria-expanded={memberPickerOpen}
+              aria-controls="demo-member-list"
+              onClick={() => setMemberPickerOpen((value) => !value)}
+              className={`flex w-full items-center gap-2.5 rounded-2xl border bg-white px-2.5 py-2.5 text-right shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2038E2] dark:bg-[#262626] ${memberPickerOpen ? 'border-[#2038E2] ring-2 ring-[#2038E2]/10 dark:border-[#8CA4FF]' : 'border-[#1A1A1A]/12 hover:border-[#2038E2]/45 dark:border-white/15'}`}
             >
-              العضو التجريبي النشط
-            </label>
-            <select
-              id="demo-member-select"
-              value={activeMember.id}
-              onChange={(e) => setActiveMemberId(e.target.value)}
-              className="w-full rounded-xl bg-[#FFFAF5] dark:bg-[#232323] border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 px-3 py-2 text-[13px] font-medium text-[#1A1A1A] dark:text-[#FFFAF5] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
-            >
-              {db.members.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.fullName} — {m.city}
-                </option>
-              ))}
-            </select>
+              <MemberAvatar memberId={activeMember.id} size="sm" />
+              <span id="member-picker-value" className="min-w-0 flex-1">
+                <span className="block truncate text-[14px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">{activeMember.fullName}</span>
+                <span className="block truncate text-[11px] text-[#787067] dark:text-[#B8AAA0]">{activeMember.city} · عضو تجريبي</span>
+              </span>
+              <ChevronDown className={`h-4 w-4 shrink-0 text-[#63718B] transition-transform duration-200 ${memberPickerOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {memberPickerOpen && (
+              <div
+                id="demo-member-list"
+                role="listbox"
+                aria-label="اختيار حساب عضو تجريبي"
+                className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-2xl border border-[#1A1A1A]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[#272727]"
+              >
+                <p className="px-2.5 py-2 text-[11px] text-[#787067] dark:text-[#C7BEB7]">جرّب رحلة عضو مختلف</p>
+                {db.members.map((m) => {
+                  const selected = activeMember.id === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="option"
+                      aria-selected={selected}
+                      onClick={() => { setActiveMemberId(m.id); setMemberPickerOpen(false); setMobileMenuOpen(false); }}
+                      className={`flex min-h-12 w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2038E2] ${selected ? 'bg-[#EAF0FF] text-[#2038E2] dark:bg-[#283660] dark:text-[#C8D6FF]' : 'text-[#1A1A1A] hover:bg-[#FFF3E8] dark:text-[#FFFAF5] dark:hover:bg-[#39302B]'}`}
+                    >
+                      <MemberAvatar memberId={m.id} size="sm" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[13px] font-semibold">{m.fullName}</span>
+                        <span className="block truncate text-[11px] opacity-70">{m.city} · {m.jobTitle}</span>
+                      </span>
+                      {selected && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>
 
       {/* Navigation Links with smooth spring indicator */}
-      <nav aria-label="التنقل الرئيسي" className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <nav aria-label="التنقل الرئيسي" className="min-h-0 flex-1 overflow-y-auto px-3 py-4 space-y-1">
         {role === 'member'
           ? memberNav.map((item) => {
               const Icon = item.icon;
@@ -269,9 +316,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         {role === 'member' ? (
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-[13px] font-bold flex items-center justify-center shrink-0">
-                {getInitials(activeMember.fullName)}
-              </div>
+              <MemberAvatar memberId={activeMember.id} size="sm" />
               <div className="min-w-0">
                 <p className="text-[13px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
                   {activeMember.fullName}
@@ -331,7 +376,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.25, ease: LAMMAH_EASE }}
-              className="relative w-[284px] max-w-[85vw] h-full z-10 shadow-2xl"
+              className="relative z-10 h-[100dvh] w-[min(320px,88vw)] max-w-[88vw] shadow-2xl"
             >
               {sidebarContent}
             </motion.aside>
@@ -342,13 +387,13 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Contextual Top Bar */}
-        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-[#FFFAF5]/90 dark:bg-[#1A1A1A]/90 backdrop-blur-md border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-colors">
+        <header className="sticky top-0 z-30 h-16 bg-[#FFFAF5]/90 dark:bg-[#1A1A1A]/90 backdrop-blur-md border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="فتح القائمة الجانبية"
-              className="lg:hidden p-2 -mr-2 rounded-xl text-[#1A1A1A] dark:text-[#FFFAF5] hover:bg-[#FFE6D0]/60 dark:hover:bg-[#2B2B2B]"
+              className="lg:hidden min-h-11 min-w-11 p-2 -mr-2 rounded-xl text-[#1A1A1A] dark:text-[#FFFAF5] hover:bg-[#FFE6D0]/60 dark:hover:bg-[#2B2B2B]"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -366,36 +411,17 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'}
-              aria-pressed={theme === 'dark'}
-              title={theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/18 bg-[#FFFFFF] dark:bg-[#232323] text-[#1A1A1A] dark:text-[#FFFAF5] hover:bg-[#FFE6D0]/55 dark:hover:bg-[#2B2B2B] transition-colors shrink-0 text-xs font-semibold"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4 text-[#FF5A00]" />
-                  <span className="hidden sm:inline whitespace-nowrap">الوضع الفاتح</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-[#2038E2]" />
-                  <span className="hidden sm:inline whitespace-nowrap">الوضع الداكن</span>
-                </>
-              )}
-            </button>
+            <SunMoonThemeToggle theme={theme} onToggle={toggleTheme} />
 
             {role === 'admin' && (
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 type="button"
                 onClick={() => setAdminRoute('proposals')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-[13px] sm:text-[15px] font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] dark:bg-[#FF5A00] dark:hover:bg-[#E04F00] transition-colors shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex min-h-11 items-center gap-2 px-3 py-2 text-[13px] sm:text-[15px] font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2] dark:bg-[#FF5A00] dark:hover:bg-[#E04F00] transition-colors shadow-sm whitespace-nowrap shrink-0"
               >
                 <Lightbulb className="w-4 h-4 shrink-0" />
-                <span>مقترحات الوكيل ({newProposalsCount})</span>
+                <span className="hidden sm:inline">مقترحات الوكيل ({newProposalsCount})</span><span className="sm:hidden">{newProposalsCount}</span>
               </motion.button>
             )}
           </div>
@@ -437,19 +463,14 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
 
         {/* Viewport Body */}
-        <main className="flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-20 lg:pb-10">
+        <main className="flex-1 w-full min-w-0 max-w-[1220px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-24 lg:pb-10">
           {children}
         </main>
 
         {/* Quiet Demo Attribution Footer */}
         <footer className="border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 bg-[#FFE6D0]/30 dark:bg-[#161616]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-14 lg:mb-0 transition-colors">
-          <div className="max-w-[1220px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#524B44] dark:text-[#D8CFC6]">
-            <p>
-              لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · جميع الفعاليات والنقاط والحسابات بيانات عرض تجريبية (DEMO).
-            </p>
-            <p className="whitespace-nowrap">
-              حفظ محلي مؤقت · بنية جاهزة للربط مع Supabase
-            </p>
+          <div className="mx-auto max-w-[1220px] text-center text-[12px] leading-relaxed text-[#524B44] dark:text-[#D8CFC6]">
+            لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · البيانات المعروضة تجريبية لأغراض التقييم.
           </div>
         </footer>
 
