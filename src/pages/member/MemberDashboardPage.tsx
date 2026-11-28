@@ -175,7 +175,7 @@ export function MemberDashboardPage() {
                   className="inline-flex items-center gap-1 text-[#D8CFC6] hover:text-[#FFFAF5] transition-colors"
                 >
                   <Edit3 className="w-3.5 h-3.5 shrink-0" />
-                  <span>تعديل أهدافي</span>
+                  <span>إعادة تجربة رحلة العضو</span>
                 </button>
               </div>
             </form>

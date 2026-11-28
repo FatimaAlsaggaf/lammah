@@ -2,13 +2,13 @@ import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
-  Bot,
   CalendarDays,
   Lightbulb,
   Sparkles,
   StickyNote,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
+import { AgentActivityLog } from '../../components/AgentActivityLog';
 import { computeAdminMetrics } from '../../services/analytics';
 import {
   AnimatedCounter,
@@ -394,49 +394,7 @@ export function AdminOverviewPage() {
           </p>
         </section>
 
-        <section className="lg:col-span-7 lammah-card rounded-[24px] p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Bot className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />
-              <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                سجل حوكمة وإجراءات وكيل لمّاح
-              </h3>
-            </div>
-            <span className="text-[11px] font-mono text-[#787067] dark:text-[#9E958C] tabular-nums">
-              آخر {Math.min(5, db.agentActionLogs.length)} عمليات
-            </span>
-          </div>
-
-          {db.agentActionLogs.length === 0 ? (
-            <p className="text-sm text-[#787067] dark:text-[#9E958C]">
-              لا توجد إجراءات مسجلة للوكيل بعد.
-            </p>
-          ) : (
-            <ul className="divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
-              {db.agentActionLogs.slice(0, 5).map((log) => (
-                <li
-                  key={log.id}
-                  className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3 text-xs"
-                >
-                  <div className="min-w-0">
-                    <span className="font-mono text-[#2038E2] dark:text-[#66B2FF] font-semibold">
-                      {log.toolName}
-                    </span>
-                    <p className="text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
-                      {log.summary}
-                    </p>
-                  </div>
-                  <span className="text-[#787067] dark:text-[#9E958C] tabular-nums whitespace-nowrap shrink-0">
-                    {new Date(log.timestamp).toLocaleTimeString('ar-SA', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        <AgentActivityLog logs={db.agentActionLogs} />
       </div>
     </div>
   );
