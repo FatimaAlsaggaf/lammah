@@ -40,7 +40,7 @@ try {
     page.on('pageerror', error => jsErrors.push(error.message));
 
     await page.goto(url, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('heading', { name: /كل عضو له طموح/ }).waitFor();
+    await page.getByRole('heading', { name: /العضوية، ليست بطاقة/ }).waitFor();
     await checkWidth(page, 'landing ' + width);
     assert((await page.locator('.lammah-landing-gradient').evaluate(el => getComputedStyle(el).backgroundImage)).includes('radial-gradient'),
       'soft pastel brand gradient must render at ' + width);
@@ -68,11 +68,12 @@ try {
       await extras.getByRole('button', { name: 'الملف والأهداف' }).waitFor();
       assert.equal(await extras.getByRole('button', { name: 'الرئيسية' }).count(), 0,
         'main tabs must not be repeated in the drawer');
-      await page.getByRole('button', { name: 'تسجيل الخروج' }).click();
-      await page.getByRole('heading', { name: /كل عضو له طموح/ }).waitFor();
+      await page.getByRole('button', { name: 'قائمة حساب العضو' }).click();
+      await page.getByRole('menuitem', { name: 'تسجيل الخروج' }).click();
+      await page.getByRole('heading', { name: /العضوية، ليست بطاقة/ }).waitFor();
       await checkWidth(page, 'return to landing ' + width);
       await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.getByRole('heading', { name: /كل عضو له طموح/ }).waitFor();
+      await page.getByRole('heading', { name: /العضوية، ليست بطاقة/ }).waitFor();
       await page.getByRole('button', { name: 'استكشاف لوحة إدارة الجمعية' }).click();
       const adminNav = page.getByRole('navigation', { name: 'التنقل السريع للجوال' });
       assert.equal(await adminNav.getByRole('button').count(), 5, 'expected five admin glass tabs');
@@ -83,7 +84,8 @@ try {
       await page.getByRole('button', { name: 'إغلاق القائمة الجانبية' }).click();
       await checkWidth(page, 'admin dashboard ' + width);
     } else {
-      await page.getByRole('button', { name: 'تسجيل الخروج' }).click();
+      await page.getByRole('button', { name: 'قائمة حساب العضو' }).click();
+      await page.getByRole('menuitem', { name: 'تسجيل الخروج' }).click();
       await page.getByRole('button', { name: 'استكشاف لوحة إدارة الجمعية' }).click();
       await checkWidth(page, 'desktop admin dashboard ' + width);
     }

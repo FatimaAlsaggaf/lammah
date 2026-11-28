@@ -1,78 +1,27 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  ArrowLeft,
-  Award,
-  CalendarDays,
-  CheckCircle2,
-  ClipboardCheck,
-  Compass,
-  Send,
-  Sparkles,
-  StickyNote,
-  Target,
-} from 'lucide-react';
+import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
-import {
-  calculateMemberPoints,
-  daysUntilRenewal,
-  getMemberBadgeTier,
-  isRenewalEvaluationDue,
-  recommendOpportunitiesForMember,
-} from '../../services/analytics';
+import { calculateMemberPoints, daysUntilRenewal, getMemberBadgeTier, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
-import {
-  AnimatedCounter,
-  ArchitecturalGridPattern,
-  LAMMAH_EASE,
-  LammahOrb,
-  RadialRingProgress,
-  StaggerCard,
-  StaggerGrid,
-} from '../../components/motion/LammahMotion';
+import { AnimatedCounter, LAMMAH_EASE, RadialRingProgress } from '../../components/motion/LammahMotion';
 
 export function MemberDashboardPage() {
-  const {
-    db,
-    activeMember,
-    setMemberRoute,
-    setOnboardingOpen,
-    openOpportunityById,
-    askAgentWithPrompt,
-  } = useLammah();
-
+  const { db, activeMember, setMemberRoute, setOnboardingOpen, openOpportunityById, askAgentWithPrompt } = useLammah();
   const [quickAsk, setQuickAsk] = useState('');
-
-  const memberGoals = db.memberGoals.filter((g) => g.memberId === activeMember.id);
-  const memberPoints = calculateMemberPoints(db.pointsTransactions, activeMember.id);
-  const badgeTier = getMemberBadgeTier(memberPoints);
+  const goals = db.memberGoals.filter((goal) => goal.memberId === activeMember.id);
+  const points = calculateMemberPoints(db.pointsTransactions, activeMember.id);
+  const tier = getMemberBadgeTier(points);
   const recommendations = recommendOpportunitiesForMember(db, activeMember.id, 3);
-  const leadRecommendation = recommendations[0];
-  const secondaryRecommendations = recommendations.slice(1, 3);
-
-  const activeRegistrations = db.registrations.filter(
-    (r) => r.memberId === activeMember.id && r.status === 'registered'
-  );
-  const verifiedAttendanceCount = db.attendanceRecords.filter(
-    (a) => a.memberId === activeMember.id && a.verified
-  ).length;
-  const memberNotesCount = db.stickyNotes.filter(
-    (n) => n.memberId === activeMember.id
-  ).length;
-
-  const renewalDue = isRenewalEvaluationDue(
-    activeMember,
-    db.settings.renewalPromptDaysBefore
-  );
+  const registrations = db.registrations.filter((entry) => entry.memberId === activeMember.id && entry.status === 'registered');
+  const attendances = db.attendanceRecords.filter((entry) => entry.memberId === activeMember.id && entry.verified).length;
+  const renewalDue = isRenewalEvaluationDue(activeMember, db.settings.renewalPromptDaysBefore);
+  const renewalSubmitted = db.renewalFeedbacks.some((entry) => entry.memberId === activeMember.id);
   const daysLeft = daysUntilRenewal(activeMember.renewalDate);
-  const hasSubmittedRenewal = db.renewalFeedbacks.some(
-    (f) => f.memberId === activeMember.id
-  );
-
   const firstName = activeMember.fullName.split(' ')[0] ?? activeMember.fullName;
 
-  const handleQuickAskSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const ask = (event: React.FormEvent) => {
+    event.preventDefault();
     if (!quickAsk.trim()) {
       setMemberRoute('agent');
       return;
@@ -82,527 +31,145 @@ export function MemberDashboardPage() {
   };
 
   return (
-    <div className="space-y-7 sm:space-y-8">
-      {/* Signature Charcoal & Electric Blue Companion Hero */}
+    <div className="space-y-6 sm:space-y-7">
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.36, ease: LAMMAH_EASE }}
-        className="lammah-hero-surface rounded-[28px] relative overflow-hidden text-[#FFFAF5]"
+        className="relative isolate overflow-hidden rounded-[28px] border border-[#DFE5F4] bg-gradient-to-l from-white via-[#F8FAFF] to-[#FFF1E8] p-6 shadow-[0_16px_45px_-34px_rgba(39,55,117,.34)] dark:border-white/10 dark:bg-none dark:bg-[#242837] sm:p-8 lg:p-10"
       >
-        <ArchitecturalGridPattern />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -left-24 w-96 h-96 rounded-full bg-[#2038E2]/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 right-12 w-80 h-80 rounded-full bg-[#FF5A00]/15 blur-3xl"
-        />
-
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 p-6 sm:p-8 lg:p-9 items-center">
-          {/* Right Narrative + Inline Quick-Ask Bar */}
-          <div className="lg:col-span-7 space-y-5">
-            <div>
-              <p className="text-[13px] font-semibold text-[#FFE6D0] tracking-wide">
-                {activeMember.membershipTier} · {activeMember.city} · عضو منذ{' '}
-                <span className="tabular-nums">{activeMember.joinedAt}</span>
-              </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#FFFAF5] leading-[1.28] tracking-tight mt-2 text-balance">
-                أهلًا {firstName}، رحلتك في تجربة العميل تبدأ من أهدافك
-              </h2>
-              <p className="text-[15px] sm:text-base text-[#D8CFC6] mt-2.5 leading-relaxed max-w-xl">
-                يقرأ لمّاح أهدافك النشطة ليرشّح لك الفعاليات الأنسب، ويجهّز التسجيل بعد موافقتك،
-                ويرفع احتياجاتك غير الملباة مباشرة لإدارة الجمعية.
-              </p>
-            </div>
-
-            {/* Inline Quick-Ask Lammah Agent Bar */}
-            <form onSubmit={handleQuickAskSubmit} className="space-y-2.5 max-w-xl">
-              <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white/[0.08] border border-[#FFE6D0]/18 focus-within:border-[#007BFF] focus-within:bg-white/[0.11] transition-colors backdrop-blur-sm">
-                <input
-                  type="text"
-                  value={quickAsk}
-                  onChange={(e) => setQuickAsk(e.target.value)}
-                  aria-label="اسأل وكيل لمّاح مباشرة"
-                  placeholder="اسأل لمّاح: رشّح لي ورشة تناسب أهدافي أو اقترح مبادرة جديدة..."
-                  className="flex-1 bg-transparent px-3.5 py-2 text-[15px] text-[#FFFAF5] placeholder:text-[#D8CFC6]/75 focus:outline-none min-w-0"
-                />
-                <motion.button
-                  type="submit"
-                  whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-[13px] sm:text-base font-semibold hover:bg-[#354DF0] transition-colors shadow-md shadow-[#1A1A1A]/30 whitespace-nowrap shrink-0"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>اسأل لمّاح</span>
-                </motion.button>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#D8CFC6]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    askAgentWithPrompt(
-                      'حلّل أهدافي الحالية ورشّح لي أنسب 3 فرص متاحة مع سبب كل ترشيح.'
-                    )
-                  }
-                  className="inline-flex items-center gap-1 text-[#FFE6D0] hover:text-[#FFFAF5] transition-colors"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#FF5A00] shrink-0" />
-                  <span>رشّح لي أنسب الفرص الآن</span>
-                </button>
-                <span className="text-[#FFE6D0]/30" aria-hidden="true">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    askAgentWithPrompt(
-                      'أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل، هل توجد ورشة مناسبة؟ وإذا لم توجد اقترحها للإدارة.'
-                    )
-                  }
-                  className="inline-flex items-center gap-1 text-[#007BFF] hover:text-[#FFFAF5] transition-colors font-medium"
-                >
-                  <span>اقترح ورشة ذكاء اصطناعي للإدارة</span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-          {/* Left Signature Telemetry Glass Deck */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white/[0.06] border border-[#FFE6D0]/15 p-5 sm:p-6 backdrop-blur-md space-y-5">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <LammahOrb state="idle" size="lg" />
-                  <div className="min-w-0">
-                    <p className="text-[12px] font-medium text-[#FFE6D0]">
-                      المستوى التقديري (تجريبي)
-                    </p>
-                    <p className="text-lg font-bold text-[#FFFAF5] truncate mt-0.5">
-                      {badgeTier.title}
-                    </p>
-                    <p className="text-[13px] text-[#D8CFC6] mt-0.5 tabular-nums">
-                      {badgeTier.nextTierPoints
-                        ? `متبقي ${badgeTier.pointsRemaining} نقطة للمستوى التالي`
-                        : 'أعلى مستوى تقديري في النموذج'}
-                    </p>
-                  </div>
-                </div>
-
-                <RadialRingProgress
-                  percent={
-                    badgeTier.nextTierPoints
-                      ? Math.min(100, Math.round((memberPoints / badgeTier.nextTierPoints) * 100))
-                      : 100
-                  }
-                  size={74}
-                  strokeWidth={6}
-                  trackColor="rgba(255,230,208,0.16)"
-                  gradientId="heroMemberPointsRing"
-                  fromColor="#007BFF"
-                  toColor="#FF5A00"
-                  label={<AnimatedCounter value={memberPoints} />}
-                  sublabel="نقطة"
-                  labelClassName="text-base font-bold text-[#FFFAF5]"
-                />
-              </div>
-
-              {/* Unified 3-Metric Hairline Strip inside Hero */}
-              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#FFE6D0]/15 pt-4 border-t border-[#FFE6D0]/15 text-center">
-                <div className="px-2">
-                  <p className="text-xl sm:text-2xl font-bold text-[#FFFAF5]">
-                    <AnimatedCounter value={memberGoals.length} />
-                  </p>
-                  <p className="text-[12px] text-[#D8CFC6] mt-0.5">أهداف نشطة</p>
-                </div>
-                <div className="px-2">
-                  <p className="text-xl sm:text-2xl font-bold text-[#007BFF]">
-                    <AnimatedCounter value={activeRegistrations.length} />
-                  </p>
-                  <p className="text-[12px] text-[#D8CFC6] mt-0.5">تسجيلات فعّالة</p>
-                </div>
-                <div className="px-2">
-                  <p className="text-xl sm:text-2xl font-bold text-[#FF5A00]">
-                    <AnimatedCounter value={verifiedAttendanceCount} />
-                  </p>
-                  <p className="text-[12px] text-[#D8CFC6] mt-0.5">حضور معتمد</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-28 -z-10 h-72 w-72 rounded-full bg-[#DCE5FF]/65 blur-3xl dark:bg-[#384775]/35" />
+        <p className="text-[12px] font-semibold text-[#3D56B2] dark:text-[#BDCBFF]">بوابة عضو الجمعية</p>
+        <h2 className="mt-3 max-w-3xl text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.45] tracking-tight text-[#1E2845] dark:text-[#FFFAF5]">
+          أهلًا {firstName}، وش الخطوة الجاية في رحلتك؟
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-[1.9] text-[#59667D] dark:text-[#CDD5E5] sm:text-base">
+          فرص تناسب أهدافك، ومساعد ذكي يفهم ما تبحث عنه.
+        </p>
+        <form onSubmit={ask} className="mt-6 flex max-w-2xl flex-col gap-2 rounded-2xl border border-[#DDE4F1] bg-white p-1.5 shadow-sm focus-within:border-[#8398EA] dark:border-white/15 dark:bg-[#303548] sm:flex-row">
+          <input type="text" value={quickAsk} onChange={(event) => setQuickAsk(event.target.value)}
+            aria-label="اكتب سؤالك لوكيل لمّاح" placeholder="اسأل لمّاح عن فرصة تناسب أهدافك..."
+            className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-[14px] text-[#243452] outline-none placeholder:text-[#929DB1] dark:text-white dark:placeholder:text-[#AFB9CB]" />
+          <button type="submit" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#2038E2] px-5 text-[13px] font-semibold text-white hover:bg-[#182CC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2038E2]">
+            <Send className="h-4 w-4" /> اسأل لمّاح
+          </button>
+        </form>
+        <button type="button" onClick={() => setMemberRoute('opportunities')} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[13px] font-semibold text-[#2038E2] hover:text-[#162AB5] dark:text-[#A9BFFF]">
+          استكشف الفرص والفعاليات <ArrowLeft className="h-4 w-4" />
+        </button>
       </motion.section>
 
-      {/* Renewal Prompt Strip */}
-      {renewalDue && !hasSubmittedRenewal && (
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: LAMMAH_EASE }}
-          className="lammah-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FFE6D0]/55 dark:bg-[#2B2622] border-[#FF5A00]/25 dark:border-[#FF5A00]/35"
-        >
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#FF5A00]/15 text-[#FF5A00] flex items-center justify-center shrink-0">
-              <ClipboardCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-[15px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                موعد تجديد عضويتك يقترب ({daysLeft > 0 ? `بعد ${daysLeft} يومًا` : 'قريبًا'})
-              </h3>
-              <p className="text-[13px] sm:text-base text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
-                راجع ملخص إنجازاتك هذا العام وشاركنا تقييمك السريع في 5 خطوات قصيرة لتخصيص برامج العام القادم.
+      <section aria-label="ملخص تقدم العضو" className="rounded-[24px] border border-[#E5E8F0] bg-white/85 p-5 shadow-[0_9px_35px_-30px_rgba(29,40,74,.3)] dark:border-white/10 dark:bg-[#262932] sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+          <div className="flex min-w-0 items-center gap-3.5 lg:w-[32%]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#2038E2] dark:bg-[#343E5B] dark:text-[#AEC5FF]"><Award className="h-5 w-5" /></span>
+            <div className="min-w-0">
+              <p className="text-[12px] text-[#69758A] dark:text-[#ABB5C7]">مستواك الحالي (تجريبي)</p>
+              <p className="truncate text-base font-bold text-[#1E2945] dark:text-[#FFFAF5]">{tier.title}</p>
+              <p className="text-[12px] text-[#69758A] dark:text-[#ABB5C7]">
+                {tier.nextTierPoints ? 'متبقي ' + tier.pointsRemaining + ' نقطة للمستوى التالي' : 'وصلت لأعلى مستوى تقديري'}
               </p>
             </div>
           </div>
-          <motion.button
-            type="button"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => setMemberRoute('renewal')}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5A00] text-[#FFFAF5] text-[13px] sm:text-base font-semibold hover:bg-[#E04F00] transition-colors whitespace-nowrap shrink-0"
-          >
-            <span>ابدأ تقييم التجديد</span>
-            <ArrowLeft className="w-4 h-4" />
-          </motion.button>
-        </motion.section>
+          <div className="grid flex-1 grid-cols-2 gap-y-5 sm:grid-cols-4 sm:gap-3">
+            {[
+              { label: 'نقطة', value: points },
+              { label: 'أهداف نشطة', value: goals.length },
+              { label: 'تسجيلات فعّالة', value: registrations.length },
+              { label: 'حضور معتمد', value: attendances },
+            ].map((stat) => (
+              <div key={stat.label} className="border-r border-[#E8ECF5] pr-4 first:border-r-0 first:pr-0 dark:border-white/10">
+                <p className="text-[23px] font-bold tabular-nums text-[#2538B9] dark:text-[#B3C5FF]"><AnimatedCounter value={stat.value} /></p>
+                <p className="mt-1 text-[12px] text-[#69758A] dark:text-[#B8C2D2]">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {renewalDue && !renewalSubmitted && (
+        <section className="flex flex-col justify-between gap-3 rounded-2xl border border-[#F4D8C7] bg-[#FFF4EA] px-5 py-4 dark:border-[#7E5140] dark:bg-[#352C2A] sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <ClipboardCheck className="mt-1 h-5 w-5 shrink-0 text-[#D45C2B]" />
+            <div>
+              <h3 className="text-sm font-bold text-[#713F2E] dark:text-[#FFE6D0]">
+                اقترب موعد تجديد عضويتك {daysLeft > 0 ? '(بعد ' + daysLeft + ' يومًا)' : ''}
+              </h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#846251] dark:text-[#E6C4B5]">شارك تقييمك لتساعد الجمعية على تحسين تجربتك القادمة.</p>
+            </div>
+          </div>
+          <button type="button" onClick={() => setMemberRoute('renewal')} className="min-h-10 shrink-0 rounded-xl bg-[#BF5125] px-4 text-[13px] font-semibold text-white hover:bg-[#A8451E]">تقييم التجديد</button>
+        </section>
       )}
 
-      {/* Editorial Asymmetric Opportunities Bento */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between gap-4">
+      <section aria-labelledby="recommended-opportunities" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[13px] font-semibold text-[#2038E2] dark:text-[#007BFF]">
-              ترشيحات مخصّصة بالذكاء الاصطناعي
-            </p>
-            <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
-              أبرز الفرص المتوافقة مع أهدافك
-            </h3>
+            <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#3E56B8] dark:text-[#A8BEFF]"><Sparkles className="h-4 w-4" /> ترشيحات مخصصة لأهدافك</p>
+            <h3 id="recommended-opportunities" className="mt-1 text-lg font-bold text-[#1E2945] dark:text-white sm:text-xl">فرص قد تهمك</h3>
           </div>
-          <button
-            type="button"
-            onClick={() => setMemberRoute('opportunities')}
-            className="text-[13px] sm:text-base font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 inline-flex items-center gap-1.5 whitespace-nowrap"
-          >
-            <span>استكشاف كل الفرص</span>
-            <ArrowLeft className="w-4 h-4" />
+          <button type="button" onClick={() => setMemberRoute('opportunities')} className="inline-flex min-h-10 items-center gap-1.5 text-[13px] font-semibold text-[#2038E2] dark:text-[#A8BEFF]">
+            جميع الفرص <ArrowLeft className="h-4 w-4" />
           </button>
         </div>
-
-        {leadRecommendation && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Featured Lead Spotlight Card */}
-            <motion.article
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.34, ease: LAMMAH_EASE }}
-              className="lg:col-span-6 lammah-card rounded-[24px] overflow-hidden flex flex-col justify-between group"
-            >
-              <div>
-                <div className="relative h-52 sm:h-56 bg-[#1A1A1A] overflow-hidden">
-                  <OpportunityVisual
-                    variant={leadRecommendation.opportunity.imageVariant}
-                    alt={leadRecommendation.opportunity.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/90 via-[#1A1A1A]/25 to-transparent flex flex-col justify-between p-5">
-                    <div className="flex items-center justify-between gap-2 text-[13px] text-[#FFE6D0] font-semibold">
-                      <span>الترشيح الأبرز لأهدافك</span>
-                      <span className="tabular-nums text-[#FFFAF5]">
-                        {leadRecommendation.opportunity.date}
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-[13px] text-[#FFE6D0]">
-                        {leadRecommendation.opportunity.category} ·{' '}
-                        {leadRecommendation.opportunity.attendanceMode}
-                      </p>
-                      <h4 className="text-lg sm:text-xl font-bold text-[#FFFAF5] leading-snug mt-1">
-                        {leadRecommendation.opportunity.title}
-                      </h4>
-                    </div>
-                  </div>
+        {recommendations.length === 0 ? (
+          <div className="rounded-2xl border border-[#E5E8F0] bg-white p-8 text-center text-sm text-[#68768A] dark:border-white/10 dark:bg-[#262932] dark:text-[#CCD4E4]">حدّث أهدافك لتحصل على ترشيحات مناسبة لاهتماماتك.</div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {recommendations.map((rec) => (
+              <article key={rec.opportunity.id} className="group flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#E5E8F0] bg-white shadow-[0_8px_30px_-28px_rgba(32,45,88,.4)] transition-all hover:border-[#B3C2F5] dark:border-white/10 dark:bg-[#262932]">
+                <div className="relative h-36 overflow-hidden bg-[#E9EDF6] sm:h-40">
+                  <OpportunityVisual variant={rec.opportunity.imageVariant} alt={rec.opportunity.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <span className="absolute right-3 top-3 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#243758] shadow-sm backdrop-blur-sm">
+                    {rec.isAttendanceVerified ? 'حضور معتمد' : rec.isRegistered ? 'مسجّل' : rec.opportunity.category}
+                  </span>
                 </div>
-
-                <div className="p-5 sm:p-6 space-y-4">
-                  <p className="text-[15px] text-[#524B44] dark:text-[#D8CFC6] leading-relaxed">
-                    {leadRecommendation.opportunity.shortDescription}
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="flex items-center gap-1.5 text-[12px] text-[#718097] dark:text-[#ACB9CC]">
+                    <CalendarDays className="h-3.5 w-3.5" /><span className="tabular-nums">{rec.opportunity.date}</span><span>·</span>{rec.opportunity.attendanceMode}
                   </p>
-                  <div className="pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-[13px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                        لماذا يرشّحها لك لمّاح؟
-                      </p>
-                      <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 leading-relaxed">
-                        {leadRecommendation.reasons.join('، ')}.
-                      </p>
-                    </div>
-                  </div>
+                  <h4 className="mt-2 line-clamp-2 text-[15px] font-bold leading-[1.65] text-[#1E2945] dark:text-white">{rec.opportunity.title}</h4>
+                  <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[#66748A] dark:text-[#BAC5D8]">{rec.reasons.join('، ')}</p>
+                  <button type="button" onClick={() => openOpportunityById(rec.opportunity.id)} className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 text-[13px] font-semibold text-[#2038E2] hover:text-[#162AB5] dark:text-[#A7BEFF]">
+                    عرض التفاصيل <ArrowLeft className="h-4 w-4" />
+                  </button>
                 </div>
-              </div>
-
-              <div className="px-5 sm:px-6 py-4 bg-[#FFE6D0]/40 dark:bg-[#1E1E1E] border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 flex items-center justify-between gap-3">
-                <span className="text-[13px] font-medium text-[#524B44] dark:text-[#D8CFC6]">
-                  {leadRecommendation.isAttendanceVerified
-                    ? 'تم اعتماد الحضور'
-                    : leadRecommendation.isRegistered
-                      ? 'مسجّل (تجريبي)'
-                      : `${leadRecommendation.opportunity.location}`}
-                </span>
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => openOpportunityById(leadRecommendation.opportunity.id)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-[13px] font-semibold hover:bg-[#192EC2] transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>التفاصيل والتسجيل</span>
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                </motion.button>
-              </div>
-            </motion.article>
-
-            {/* Stacked Secondary Recommendations */}
-            <StaggerGrid className="lg:col-span-6 flex flex-col gap-5">
-              {secondaryRecommendations.map((rec, index) => (
-                <StaggerCard key={rec.opportunity.id} className="flex-1 flex">
-                  <article className="lammah-card rounded-[24px] p-5 sm:p-6 flex flex-col justify-between w-full group hover:border-[#2038E2]/35 dark:hover:border-[#007BFF]/45 transition-all">
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-[#FFE6D0]/80 dark:bg-[#2B2B2B] text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center font-mono text-[15px] font-bold shrink-0">
-                            0{index + 2}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] truncate">
-                              <span className="font-semibold text-[#2038E2] dark:text-[#007BFF]">
-                                {rec.opportunity.category}
-                              </span>{' '}
-                              · <span className="tabular-nums">{rec.opportunity.date}</span> ·{' '}
-                              {rec.opportunity.attendanceMode}
-                            </p>
-                            <h4 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5] leading-snug mt-0.5">
-                              {rec.opportunity.title}
-                            </h4>
-                          </div>
-                        </div>
-                        <span className="text-[12px] font-semibold text-[#787067] dark:text-[#D8CFC6] whitespace-nowrap shrink-0">
-                          {rec.isAttendanceVerified
-                            ? 'حضور معتمد'
-                            : rec.isRegistered
-                              ? 'مسجّل'
-                              : 'متاح'}
-                        </span>
-                      </div>
-
-                      <p className="text-[15px] text-[#524B44] dark:text-[#D8CFC6] line-clamp-2 leading-relaxed">
-                        {rec.opportunity.shortDescription}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] leading-relaxed line-clamp-1">
-                        <span className="font-semibold text-[#FF5A00]">
-                          سبب الترشيح:
-                        </span>{' '}
-                        {rec.reasons.join('، ')}.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => openOpportunityById(rec.opportunity.id)}
-                        className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 whitespace-nowrap shrink-0 self-end sm:self-auto"
-                      >
-                        <span>عرض التفاصيل</span>
-                        <ArrowLeft className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </article>
-                </StaggerCard>
-              ))}
-            </StaggerGrid>
+              </article>
+            ))}
           </div>
         )}
       </section>
 
-      {/* Goals Roadmap & Member Journey Hub */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Active Goals with Precision Radial Gauges */}
-        <div className="lg:col-span-7 lammah-card rounded-[24px] p-6">
-          <div className="flex items-center justify-between gap-3 mb-5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#FFE6D0]/80 dark:bg-[#2B2B2B] text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center">
-                <Target className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                  خارطة أهدافك الحالية
-                </h3>
-                <p className="text-[13px] text-[#787067] dark:text-[#D8CFC6]">
-                  يتحدّث تقدّمك تلقائيًا مع مشاركاتك المعتمدة في الجمعية
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOnboardingOpen(true)}
-              className="text-[13px] font-semibold text-[#2038E2] dark:text-[#007BFF] hover:opacity-80 whitespace-nowrap"
-            >
-              تعديل الأهداف
-            </button>
-          </div>
-
-          {memberGoals.length === 0 ? (
-            <div className="py-10 text-center">
-              <p className="text-[15px] text-[#524B44] dark:text-[#D8CFC6]">لم تحدد أهدافك بعد.</p>
-              <button
-                type="button"
-                onClick={() => setOnboardingOpen(true)}
-                className="mt-3 px-4 py-2 text-[15px] font-semibold rounded-xl bg-[#2038E2] text-[#FFFAF5] hover:bg-[#192EC2]"
-              >
-                حدّد أهدافك الآن
-              </button>
-            </div>
-          ) : (
-            <ul className="divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
-              {memberGoals.map((goal, idx) => (
-                <li
-                  key={goal.id}
-                  className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
-                >
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="font-mono text-[13px] font-bold text-[#787067] dark:text-[#9E958C] mt-1 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[15px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                        {goal.title}
-                      </p>
-                      {goal.customDescription && (
-                        <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-1 leading-relaxed">
-                          {goal.customDescription}
-                        </p>
-                      )}
-                      {goal.topics.length > 0 && (
-                        <p className="text-[13px] text-[#787067] dark:text-[#9E958C] mt-1.5">
-                          {goal.topics.join(' · ')}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <RadialRingProgress
-                    percent={goal.progressPercent}
-                    size={54}
-                    strokeWidth={5}
-                    gradientId={`goalRing-${goal.id}`}
-                    fromColor="#2038E2"
-                    toColor="#007BFF"
-                    label={`${goal.progressPercent}%`}
-                    labelClassName="text-[12px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]"
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        {/* Member Journey Shortcuts Hub */}
-        <div className="lg:col-span-5 lammah-card rounded-[24px] p-6 flex flex-col justify-between gap-5">
-          <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-[#FFE6D0]/80 dark:bg-[#2B2B2B] text-[#FF5A00] flex items-center justify-center">
-                <Compass className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                  محطات رحلتك التفاعلية
-                </h3>
-                <p className="text-[13px] text-[#787067] dark:text-[#D8CFC6]">
-                  انتقال سريع لتجارب العضو داخل لمّاح
-                </p>
-              </div>
-            </div>
-
-            <div className="divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
-              <button
-                type="button"
-                onClick={() => setMemberRoute('notes')}
-                className="w-full py-3.5 flex items-center justify-between gap-3 text-right hover:bg-[#FFE6D0]/40 dark:hover:bg-[#2B2B2B] transition-colors rounded-xl px-2.5 -mx-2.5"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#FFE6D0]/70 dark:bg-[#FF5A00]/15 text-[#FF5A00] flex items-center justify-center shrink-0">
-                    <StickyNote className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                      لوحة الملاحظات الخاصة
-                    </p>
-                    <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
-                      {memberNotesCount > 0
-                        ? `لديك ${memberNotesCount} ملاحظات مرسلة لإدارة الجمعية`
-                        : 'شاركنا ما أعجبك أو مقترحك عبر Sticky Notes'}
-                    </p>
-                  </div>
-                </div>
-                <ArrowLeft className="w-4 h-4 text-[#787067] shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMemberRoute('points')}
-                className="w-full py-3.5 flex items-center justify-between gap-3 text-right hover:bg-[#FFE6D0]/40 dark:hover:bg-[#2B2B2B] transition-colors rounded-xl px-2.5 -mx-2.5"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#2038E2]/10 dark:bg-[#2038E2]/25 text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center shrink-0">
-                    <Award className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                      سجل النقاط والشارات
-                    </p>
-                    <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
-                      رصيدك الحالي <span className="tabular-nums">{memberPoints}</span> نقطة ·{' '}
-                      {badgeTier.title}
-                    </p>
-                  </div>
-                </div>
-                <ArrowLeft className="w-4 h-4 text-[#787067] shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMemberRoute('renewal')}
-                className="w-full py-3.5 flex items-center justify-between gap-3 text-right hover:bg-[#FFE6D0]/40 dark:hover:bg-[#2B2B2B] transition-colors rounded-xl px-2.5 -mx-2.5"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#007BFF]/10 dark:bg-[#007BFF]/20 text-[#007BFF] flex items-center justify-center shrink-0">
-                    {hasSubmittedRenewal ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    ) : (
-                      <CalendarDays className="w-4 h-4" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
-                      تقييم التجديد السنوي
-                    </p>
-                    <p className="text-[13px] text-[#524B44] dark:text-[#D8CFC6] mt-0.5 truncate">
-                      {hasSubmittedRenewal
-                        ? 'تم حفظ تقييمك — اضغط لمراجعة ملخص رحلتك'
-                        : 'استعرض إنجازات العام وقيّم تجربتك في دقيقتين'}
-                    </p>
-                  </div>
-                </div>
-                <ArrowLeft className="w-4 h-4 text-[#787067] shrink-0" />
-              </button>
+      <section aria-labelledby="active-goals-title" className="rounded-[24px] border border-[#E5E8F0] bg-white/85 p-5 dark:border-white/10 dark:bg-[#262932] sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#2038E2] dark:bg-[#344064] dark:text-[#ADC2FF]"><Target className="h-5 w-5" /></span>
+            <div>
+              <h3 id="active-goals-title" className="text-[15px] font-bold text-[#1F2D4A] dark:text-white">أهدافك الحالية</h3>
+              <p className="text-[12px] text-[#728097] dark:text-[#B1BBD0]">تقدمك مع مشاركاتك المعتمدة</p>
             </div>
           </div>
-
-          <p className="text-[12px] text-[#787067] dark:text-[#9E958C] pt-3.5 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 leading-relaxed">
-            سياسة النقاط: التسجيل في الفعالية لا يمنح نقاطًا تلقائيًا؛ تُضاف النقاط فور اعتماد حضورك
-            الفعلي من إدارة الجمعية.
-          </p>
+          <button type="button" onClick={() => setOnboardingOpen(true)} className="min-h-10 text-[13px] font-semibold text-[#2038E2] dark:text-[#ADC4FF]">
+            {goals.length ? 'تعديل الأهداف' : 'إضافة أهداف'}
+          </button>
         </div>
+        {goals.length === 0 ? (
+          <p className="mt-5 rounded-xl bg-[#F6F8FF] p-4 text-[13px] text-[#66748A] dark:bg-white/5 dark:text-[#CBD3E3]">أضف أهدافك حتى تصير الترشيحات أقرب لاهتماماتك.</p>
+        ) : (
+          <ul className="mt-4 divide-y divide-[#E9EDF5] dark:divide-white/10">
+            {goals.map((goal) => (
+              <li key={goal.id} className="flex items-center justify-between gap-4 py-3.5">
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold text-[#26334F] dark:text-white">{goal.title}</p>
+                  {goal.topics.length > 0 && <p className="mt-1 line-clamp-1 text-[12px] text-[#7B8799] dark:text-[#B3C0D4]">{goal.topics.join(' · ')}</p>}
+                </div>
+                <RadialRingProgress percent={goal.progressPercent} size={48} strokeWidth={4} gradientId={'dashboard-goal-' + goal.id}
+                  fromColor="#2038E2" toColor="#7196FF" label={String(goal.progressPercent) + '%'}
+                  labelClassName="text-[11px] font-bold text-[#26334F] dark:text-white" />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
