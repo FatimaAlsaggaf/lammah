@@ -1,5 +1,5 @@
 import React from 'react';
-import baqeetLogoUrl from '../assets/images/baqeet_hub_logo.png';
+import lammahLogoUrl from '../assets/images/lammah_brand_mark.png';
 
 interface BrandLogoProps {
   /** Whether the logo sits on a dark/hero background */
@@ -23,7 +23,7 @@ export function BrandLogo({
   return (
     <div className={`inline-flex items-center gap-3 shrink-0 ${className}`}>
       <img
-        src={baqeetLogoUrl}
+        src={lammahLogoUrl}
         alt="شعار لمّاح"
         referrerPolicy="no-referrer"
         className={`${iconDims} shrink-0 object-contain block select-none drop-shadow-[0_4px_8px_rgba(32,56,226,0.10)]`}

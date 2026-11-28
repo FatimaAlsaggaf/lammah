@@ -22,14 +22,7 @@ function getGeminiClient(): GoogleGenAI {
       'مفتاح Gemini API غير مضبوط في بيئة الخادم. يرجى التأكد من تفعيل GEMINI_API_KEY في إعدادات الأسرار.'
     );
   }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  return new GoogleGenAI({ apiKey });
 }
 
 const TOOL_DECLARATIONS: FunctionDeclaration[] = [
