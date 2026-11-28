@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import health from '../api/health.ts';
-import chat from '../api/agent/chat.ts';
-import summarize from '../api/agent/summarize-feedback.ts';
-import discover from '../api/agent/discover-needs.ts';
+import { health, chat, summarizeFeedback as summarize, discoverNeeds as discover } from '../server/apiHandlers.ts';
 import { INITIAL_DEMO_DATABASE } from '../src/data/seed.ts';
 import { saveMemberOnboardingAndGoals } from '../src/services/repository.ts';
 
