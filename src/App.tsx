@@ -8,6 +8,7 @@ import { MotionConfig } from 'motion/react';
 import { LammahProvider, useLammah } from './context/LammahContext';
 import { LayoutShell } from './components/LayoutShell';
 import { OnboardingModal } from './components/OnboardingModal';
+import { BrandIntroSplash } from './components/BrandIntroSplash';
 import { PageTransition } from './components/motion/LammahMotion';
 
 // Member Portal Pages
@@ -82,6 +83,7 @@ export default function App() {
           <LammahRouter />
         </LayoutShell>
         <OnboardingModal />
+        <BrandIntroSplash />
       </LammahProvider>
     </MotionConfig>
   );

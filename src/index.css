@@ -283,6 +283,30 @@
   animation: lammah-shimmer 1.6s ease-in-out infinite;
 }
 
+/* Narrow-screen safeguards: no horizontal overflow, readable form inputs, comfortable cards. */
+@media (max-width: 639px) {
+  .lammah-card {
+    min-width: 0;
+    border-radius: 20px;
+  }
+
+  .lammah-hero-surface {
+    border-radius: 22px;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .lammah-paper-board {
+    padding-inline: 15px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
