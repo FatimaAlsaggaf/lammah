@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Compass,
-  Edit3,
   Send,
   Sparkles,
   StickyNote,
@@ -165,17 +164,6 @@ export function MemberDashboardPage() {
                   className="inline-flex items-center gap-1 text-[#007BFF] hover:text-[#FFFAF5] transition-colors font-medium"
                 >
                   <span>اقترح ورشة ذكاء اصطناعي للإدارة</span>
-                </button>
-                <span className="text-[#FFE6D0]/30" aria-hidden="true">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setOnboardingOpen(true)}
-                  className="inline-flex items-center gap-1 text-[#D8CFC6] hover:text-[#FFFAF5] transition-colors"
-                >
-                  <Edit3 className="w-3.5 h-3.5 shrink-0" />
-                  <span>إعادة تجربة رحلة العضو</span>
                 </button>
               </div>
             </form>

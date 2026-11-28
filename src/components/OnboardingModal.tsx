@@ -295,15 +295,7 @@ export function OnboardingModal() {
 
               {/* Actions */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
-                {step === 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => setOnboardingOpen(false)}
-                    className="px-4 py-2 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
-                  >
-                    تخطي الآن
-                  </button>
-                ) : (
+                {step !== 0 && (
                   <button
                     type="button"
                     onClick={() => setStep(step === 2 ? 1 : 0)}

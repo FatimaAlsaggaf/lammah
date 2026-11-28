@@ -191,6 +191,30 @@
     radial-gradient(40% 24% at 88% 0%, rgb(255 90 0 / 0.06) 0%, transparent 70%);
 }
 
+/* Landing page: seamless soft Aurora in Lammah's blue, peach and warm-cream palette.
+   The pastel diffusion is intentional: no dot grid, visual cards or hard color edges. */
+.lammah-landing-gradient {
+  background-color: #f8f5fb;
+  background-image:
+    radial-gradient(ellipse 80% 75% at 1% 5%, rgba(219, 203, 255, 0.82) 0%, transparent 75%),
+    radial-gradient(ellipse 72% 63% at 99% 15%, rgba(255, 228, 207, 0.86) 0%, transparent 75%),
+    radial-gradient(ellipse 78% 78% at 4% 99%, rgba(255, 195, 176, 0.55) 0%, transparent 75%),
+    radial-gradient(ellipse 78% 78% at 96% 98%, rgba(152, 187, 255, 0.53) 0%, transparent 78%),
+    linear-gradient(128deg, #ece5fa 0%, #fff7ef 50%, #e6ecff 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.dark .lammah-landing-gradient {
+  background-color: #14192c;
+  background-image:
+    radial-gradient(ellipse 77% 70% at 0% 0%, rgba(78, 64, 141, 0.45) 0%, transparent 74%),
+    radial-gradient(ellipse 72% 66% at 100% 10%, rgba(138, 72, 55, 0.24) 0%, transparent 76%),
+    radial-gradient(ellipse 83% 81% at 5% 100%, rgba(142, 81, 98, 0.18) 0%, transparent 78%),
+    radial-gradient(ellipse 85% 81% at 100% 97%, rgba(39, 83, 168, 0.36) 0%, transparent 77%),
+    linear-gradient(128deg, #171a32 0%, #23202b 55%, #14213e 100%);
+}
+
 /* Member idea wall: custom tactile paper styling inspired by physical sticky notes.
    All interactions are implemented locally in StickyPaper, not a copied Pro component. */
 .lammah-paper-board {

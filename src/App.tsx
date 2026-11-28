@@ -114,6 +114,13 @@ function LammahExperience() {
     setEntered(false);
     try { window.sessionStorage.removeItem(PORTAL_SESSION_KEY); }
     catch { /* Still return to landing when storage is unavailable. */ }
+    // A demo deep link should not silently log the user back in after a refresh.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('autostart') || url.searchParams.has('journey')) {
+      url.searchParams.delete('autostart');
+      url.searchParams.delete('journey');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
   };
 
   return (

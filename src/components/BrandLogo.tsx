@@ -22,16 +22,12 @@ export function BrandLogo({
 
   return (
     <div className={`inline-flex items-center gap-3 shrink-0 ${className}`}>
-      <div
-        className={`${iconDims} rounded-2xl bg-[#FFFAF5] p-1.5 flex items-center justify-center shrink-0 border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/15 shadow-xs`}
-      >
-        <img
-          src={baqeetLogoUrl}
-          alt="شعار لمّاح"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-contain block select-none"
-        />
-      </div>
+      <img
+        src={baqeetLogoUrl}
+        alt="شعار لمّاح"
+        referrerPolicy="no-referrer"
+        className={`${iconDims} shrink-0 object-contain block select-none drop-shadow-[0_4px_8px_rgba(32,56,226,0.10)]`}
+      />
 
       {!compact && (
         <div className="flex flex-col leading-none">

@@ -6,7 +6,6 @@ import {
   Lightbulb,
   Lock,
   Plus,
-  X,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import type { StickyNote, StickyNoteType } from '../../types/domain';
@@ -278,14 +277,7 @@ export function StickyNotesBoardPage() {
                 >
                   {editingNote ? 'تعديل بطاقة الملاحظة' : 'إضافة ملاحظة جديدة'}
                 </h3>
-                <button
-                  type="button"
-                  onClick={() => setComposerOpen(false)}
-                  aria-label="إغلاق نافذة الملاحظة"
-                  className="p-1.5 rounded-lg text-[#787067] dark:text-[#9E958C] hover:bg-[#FFE6D0]/50 dark:hover:bg-[#2B2B2B]"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                
               </div>
 
               <form onSubmit={handleSaveNote} className="p-6 space-y-4">
