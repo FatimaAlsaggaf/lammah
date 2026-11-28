@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import health from '../api/health.ts';
+import chat from '../api/agent/chat.ts';
+import summarize from '../api/agent/summarize-feedback.ts';
+import discover from '../api/agent/discover-needs.ts';
+import { INITIAL_DEMO_DATABASE } from '../src/data/seed.ts';
+import { saveMemberOnboardingAndGoals } from '../src/services/repository.ts';
+
+process.env.GEMINI_API_KEY = '';
+
+function request(path, body, method = 'POST') {
+  return new Request('http://127.0.0.1/' + path, {
+    method, headers: { 'content-type': 'application/json' },
+    ...(method === 'POST' ? { body: JSON.stringify(body) } : {}),
+  });
+}
+
+const status = await health(request('api/health', {}, 'GET'));
+assert.equal(status.status, 200);
+assert.deepEqual(await status.json(), {
+  status: 'needs_configuration', service: 'lammah-cx-platform',
+  geminiConfigured: false, apiRoutesAvailable: true,
+});
+
+const db = structuredClone(INITIAL_DEMO_DATABASE);
+const payload = { db, activeMemberId: db.activeMemberId, actorRole: 'member', history: [], message: 'ما الفرص التي تناسب أهدافي؟' };
+const bad = await chat(request('api/agent/chat', { ...payload, message: '' }));
+assert.equal(bad.status, 400);
+
+const noKey = await chat(request('api/agent/chat', payload));
+assert.equal(noKey.status, 503);
+assert.match((await noKey.json()).error, /GEMINI_API_KEY/);
+
+const getNotAllowed = await chat(request('api/agent/chat', {}, 'GET'));
+assert.equal(getNotAllowed.status, 405);
+
+const admin = await discover(request('api/agent/discover-needs', { db }));
+assert.equal(admin.status, 503);
+
+const feedback = await summarize(request('api/agent/summarize-feedback', { db }));
+assert.ok([400, 503].includes(feedback.status));
+
+const updated = saveMemberOnboardingAndGoals(db, db.activeMemberId,
+  ['professional_skills', 'custom'], 'تطوير تجربة كبار السن في الخدمات الرقمية', []);
+const newGoals = updated.memberGoals.filter(g => g.memberId === db.activeMemberId);
+assert.equal(newGoals.find(g => g.category === 'custom')?.title, 'تطوير تجربة كبار السن في الخدمات الرقمية');
+assert.equal(newGoals.find(g => g.category === 'professional_skills')?.customDescription, undefined);
+console.log('PASS: API diagnostics, missing-key error, method validation, and custom-goal storage.');

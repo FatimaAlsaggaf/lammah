@@ -55,6 +55,24 @@ try {
     await page.getByRole('button', { name: 'إغلاق نافذة تحديد الأهداف' }).click();
     await checkWidth(page, 'member dashboard ' + width);
 
+    if (width === 390) {
+      // Other goals must be editable on the very step in which "هدف آخر" is chosen.
+      await page.getByRole('button', { name: 'تعديل الأهداف' }).click();
+      await page.getByRole('button', { name: 'ابدأ تخصيص رحلتي' }).click();
+      const customButton = page.getByRole('button', { name: /هدف آخر/ });
+      if ((await customButton.getAttribute('aria-pressed')) !== 'true') await customButton.click();
+      const customInput = page.getByRole('textbox', { name: /وش هدفك الآخر/ });
+      await customInput.waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: 'متابعة وتحديد المجالات' }).click();
+      await page.getByRole('alert', { name: /اكتب هدفك الآخر/ }).waitFor().catch(async () => {
+        await page.getByText('اكتب هدفك الآخر في الحقل الظاهر أسفل الخيارات للمتابعة.').waitFor();
+      });
+      await customInput.fill('أرغب في تطوير تجربة كبار السن في الخدمات الرقمية');
+      await page.getByRole('button', { name: 'متابعة وتحديد المجالات' }).click();
+      await page.getByRole('button', { name: 'حفظ الأهداف وتفعيل توصيات لمّاح' }).click();
+      await page.getByText('أرغب في تطوير تجربة كبار السن في الخدمات الرقمية').waitFor();
+    }
+
     if (width < 1024) {
       const nav = page.getByRole('navigation', { name: 'التنقل السريع للجوال' });
       await nav.waitFor();

@@ -4,12 +4,15 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "api/**"
+      - "scripts/**"
       - "server/**"
       - "index.html"
       - "package.json"
   push:
     branches:
       - "feat/lammah-judge-experience-20261128"
+      - "main"
 
 jobs:
   verify:
@@ -27,6 +30,8 @@ jobs:
         run: npm run lint
       - name: Production frontend build
         run: npm run build
+      - name: Verify serverless routes and custom goals
+        run: node --import tsx scripts/api-smoke.mjs
       - name: Install browser smoke-test tools
         run: |
           npm install --no-save --legacy-peer-deps --no-audit --no-fund playwright
