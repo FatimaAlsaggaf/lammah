@@ -1,3 +1,6 @@
+/* Saudi typeface: a site-safe hosted fallback. A locally authorised SaudiWeb-Regular.woff2
+   in src/assets/fonts/ takes priority through registerSaudiFontAssets(). */
+@import url("https://cdn.jsdelivr.net/gh/mokhtarbsaid/saudi-font@main/all.min.css");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -7,7 +10,7 @@
 
 @theme {
   /* Typography Tokens — Saudi Ministry of Culture Primary Typeface */
-  --font-saudi: "Saudi", "SaudiText", "SaudiDisplay", "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-saudi: "Saudi", "saudi-font", "SaudiText", "SaudiDisplay", "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-saudi);
   --font-display: var(--font-saudi);
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
@@ -186,6 +189,60 @@
   background-color: var(--surface-canvas);
   background-image: radial-gradient(50% 30% at 15% 0%, rgb(32 56 226 / 0.1) 0%, transparent 70%),
     radial-gradient(40% 24% at 88% 0%, rgb(255 90 0 / 0.06) 0%, transparent 70%);
+}
+
+/* Member idea wall: custom tactile paper styling inspired by physical sticky notes.
+   All interactions are implemented locally in StickyPaper, not a copied Pro component. */
+.lammah-paper-board {
+  background-color: #f7eee2;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(146, 113, 72, 0.13) 1px, transparent 1.3px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.48), transparent 65%);
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(145, 111, 78, 0.12);
+}
+
+.dark .lammah-paper-board {
+  background-color: #252421;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(222, 190, 144, 0.12) 1px, transparent 1.4px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.035), transparent 60%);
+}
+
+.lammah-paper-note {
+  background-image: linear-gradient(148deg, rgba(255, 255, 255, 0.4), transparent 54%);
+  box-shadow:
+    1px 2px 0 rgba(64, 51, 39, 0.06),
+    0 12px 18px -11px rgba(58, 40, 25, 0.26),
+    2px 22px 20px -24px rgba(42, 27, 18, 0.5);
+  will-change: transform;
+}
+
+.dark .lammah-paper-note {
+  background-image: linear-gradient(148deg, rgba(255, 255, 255, 0.07), transparent 60%);
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.65);
+}
+
+.lammah-paper-note::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 27px;
+  height: 27px;
+  background: linear-gradient(138deg, rgba(255,255,255,0.06) 0 48%, rgba(25,35,70,0.15) 50%, rgba(255,255,255,0.5) 100%);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.lammah-paper-pin {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 29%, #8dbaff 0, #3a5cc8 55%, #1a2865 100%);
+  box-shadow: 0 3px 5px rgba(20, 35, 70, 0.38);
+  touch-action: none;
 }
 
 /* Interactive Whiteboard Surface */

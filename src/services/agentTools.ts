@@ -61,9 +61,11 @@ export function executeLammahTool(
   switch (toolName) {
     case 'getMemberGoals': {
       const memberId =
-        typeof args.memberId === 'string' && args.memberId.trim()
-          ? args.memberId.trim()
-          : ctx.activeMemberId;
+        ctx.actorRole === 'member'
+          ? ctx.activeMemberId
+          : typeof args.memberId === 'string' && args.memberId.trim()
+            ? args.memberId.trim()
+            : ctx.activeMemberId;
       const member = db.members.find((m) => m.id === memberId);
       if (!member) {
         return {
@@ -187,9 +189,11 @@ export function executeLammahTool(
 
     case 'recommendOpportunities': {
       const memberId =
-        typeof args.memberId === 'string' && args.memberId.trim()
-          ? args.memberId.trim()
-          : ctx.activeMemberId;
+        ctx.actorRole === 'member'
+          ? ctx.activeMemberId
+          : typeof args.memberId === 'string' && args.memberId.trim()
+            ? args.memberId.trim()
+            : ctx.activeMemberId;
       const limit =
         typeof args.limit === 'number' && args.limit > 0 && args.limit <= 10 ? args.limit : 4;
 
@@ -226,9 +230,11 @@ export function executeLammahTool(
 
     case 'requestEventRegistration': {
       const memberId =
-        typeof args.memberId === 'string' && args.memberId.trim()
-          ? args.memberId.trim()
-          : ctx.activeMemberId;
+        ctx.actorRole === 'member'
+          ? ctx.activeMemberId
+          : typeof args.memberId === 'string' && args.memberId.trim()
+            ? args.memberId.trim()
+            : ctx.activeMemberId;
       const opportunityId = typeof args.opportunityId === 'string' ? args.opportunityId.trim() : '';
       const reason =
         typeof args.reason === 'string' && args.reason.trim()

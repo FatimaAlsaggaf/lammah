@@ -107,7 +107,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#FFFDF9] dark:bg-[#161616] text-[#1A1A1A] dark:text-[#FFFAF5] select-none transition-colors">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-5 h-16 border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10">
+      <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10">
         <BrandLogo />
         <button
           type="button"
@@ -455,7 +455,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         <footer className="border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 bg-[#FFE6D0]/30 dark:bg-[#161616]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-14 lg:mb-0 transition-colors">
           <div className="max-w-[1220px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#524B44] dark:text-[#D8CFC6]">
             <p>
-              Baqeet Hub · لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · جميع الفعاليات والنقاط والحسابات بيانات عرض تجريبية (DEMO).
+              لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · جميع الفعاليات والنقاط والحسابات بيانات عرض تجريبية (DEMO).
             </p>
             <p className="whitespace-nowrap">
               حفظ محلي مؤقت · بنية جاهزة للربط مع Supabase

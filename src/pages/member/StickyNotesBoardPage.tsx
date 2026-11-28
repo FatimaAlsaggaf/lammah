@@ -2,16 +2,15 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertTriangle,
-  Edit3,
   Heart,
   Lightbulb,
   Lock,
   Plus,
-  Trash2,
   X,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import type { StickyNote, StickyNoteType } from '../../types/domain';
+import { StickyPaper } from '../../components/StickyPaper';
 import { LAMMAH_EASE, LAMMAH_SPRING } from '../../components/motion/LammahMotion';
 
 const NOTE_META: Record<
@@ -116,12 +115,12 @@ export function StickyNotesBoardPage() {
             مساحة تعبير خاصة ومباشرة مع إدارة الجمعية
           </p>
           <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
-            لوحة الملاحظات التفاعلية (Sticky Notes)
+            مساحة أفكاري | الملاحظات اللاصقة
           </h2>
           <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] mt-1 flex items-center gap-1.5 flex-wrap">
             <Lock className="w-3.5 h-3.5 text-[#787067] dark:text-[#9E958C] shrink-0" />
             <span>
-              خصوصية افتراضية: ملاحظاتك خاصة بينك وبين الإدارة فقط، ولا تظهر لبقية الأعضاء.
+              مساحة تشبه ورق الأفكار الحقيقي؛ اسحب الدبوس لترتيب أوراقك على الكمبيوتر، وانقر مرتين لتعديلها.
             </span>
           </p>
         </div>
@@ -213,7 +212,7 @@ export function StickyNotesBoardPage() {
         </div>
 
         {/* Dotted Canvas Area */}
-        <div className="whiteboard-canvas min-h-[400px] p-5 sm:p-8 overflow-hidden">
+        <div className="lammah-paper-board min-h-[400px] p-5 sm:p-8 overflow-hidden">
           {visibleNotes.length === 0 ? (
             <div className="h-[320px] flex flex-col items-center justify-center text-center">
               <p className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
@@ -229,87 +228,22 @@ export function StickyNotesBoardPage() {
                 className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm transition-colors"
               >
                 <Plus className="w-4 h-4" />
-                <span>أضف أول Sticky Note</span>
+                <span>أضف أول ملاحظة</span>
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <AnimatePresence mode="popLayout">
-                {visibleNotes.map((note, index) => {
-                  const meta = NOTE_META[note.type];
-                  const Icon = meta.icon;
-                  const initialTilt = index % 3 === 0 ? -0.8 : index % 3 === 1 ? 0.7 : 0;
-
-                  return (
-                    <motion.article
-                      key={note.id}
-                      layout
-                      initial={{ opacity: 0, scale: 0.92, y: 12, rotate: initialTilt }}
-                      animate={{ opacity: 1, scale: 1, y: 0, rotate: initialTilt }}
-                      exit={{ opacity: 0, scale: 0.9, y: -8 }}
-                      whileHover={{ y: -4, rotate: 0 }}
-                      transition={LAMMAH_SPRING}
-                      className={`${meta.cardClass} relative border rounded-2xl p-5 pt-6 shadow-sm hover:shadow-lg hover:shadow-[#1A1A1A]/10 flex flex-col justify-between min-h-[220px]`}
-                    >
-                      {/* Tactile Top Adhesive Tape Strip */}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute -top-2 left-1/2 -translate-x-1/2 w-14 h-3.5 rounded-sm ${meta.tapeClass} backdrop-blur-xs shadow-xs`}
-                      />
-
-                      <div>
-                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
-                          <div
-                            className={`flex items-center gap-1.5 text-xs font-bold min-w-0 ${meta.accentText}`}
-                          >
-                            <Icon className="w-4 h-4 shrink-0" />
-                            <span className="shrink-0">{meta.label}</span>
-                            <span aria-hidden="true" className="opacity-40">
-                              ·
-                            </span>
-                            <span className="font-medium opacity-90 truncate">{note.topic}</span>
-                          </div>
-
-                          <div className="flex items-center gap-1 shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => openEditComposer(note)}
-                              aria-label={`تعديل ملاحظة ${note.topic}`}
-                              className="p-1.5 rounded-lg text-[#524B44] dark:text-[#D8CFC6] hover:bg-[#1A1A1A]/5 dark:hover:bg-[#FFE6D0]/10 hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] transition-colors"
-                            >
-                              <Edit3 className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => deleteStickyNote(note.id)}
-                              aria-label={`حذف ملاحظة ${note.topic}`}
-                              className="p-1.5 rounded-lg text-[#524B44] dark:text-[#D8CFC6] hover:bg-[#FF5A00]/15 hover:text-[#C24100] dark:hover:text-[#FF8A4C] transition-colors"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </div>
-
-                        <p className="text-sm text-[#1A1A1A] dark:text-[#FFFAF5] mt-3.5 leading-relaxed whitespace-pre-line">
-                          {note.content}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 mt-4 border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/12 flex items-center justify-between text-[11px] text-[#524B44] dark:text-[#D8CFC6]">
-                        <span className="flex items-center gap-1">
-                          <Lock className="w-3 h-3" />
-                          <span>خاصة للإدارة</span>
-                        </span>
-                        <span className="tabular-nums">
-                          {new Date(note.updatedAt).toLocaleDateString('ar-SA', {
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </span>
-                      </div>
-                    </motion.article>
-                  );
-                })}
+              <AnimatePresence>
+                {visibleNotes.map((note, index) => (
+                  <StickyPaper
+                    key={note.id}
+                    note={note}
+                    memberId={activeMember.id}
+                    index={index}
+                    onEdit={() => openEditComposer(note)}
+                    onDelete={() => deleteStickyNote(note.id)}
+                  />
+                ))}
               </AnimatePresence>
             </div>
           )}
@@ -342,7 +276,7 @@ export function StickyNotesBoardPage() {
                   id="sticky-modal-title"
                   className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]"
                 >
-                  {editingNote ? 'تعديل بطاقة الملاحظة' : 'إضافة Sticky Note جديدة'}
+                  {editingNote ? 'تعديل بطاقة الملاحظة' : 'إضافة ملاحظة جديدة'}
                 </h3>
                 <button
                   type="button"
