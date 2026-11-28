@@ -32,6 +32,9 @@ jobs:
         run: npm run build
       - name: Verify serverless routes and custom goals
         run: node --import tsx scripts/api-smoke.mjs
+      - name: Verify live Gemini and Function Calling on production
+        run: node --import tsx scripts/live-agent-check.mjs
+        timeout-minutes: 4
       - name: Install browser smoke-test tools
         run: |
           npm install --no-save --legacy-peer-deps --no-audit --no-fund playwright
