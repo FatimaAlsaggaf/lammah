@@ -1,0 +1,29 @@
+name: Prototype UI checks
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "server/**"
+      - "index.html"
+      - "package.json"
+  push:
+    branches:
+      - "feat/lammah-judge-experience-20261128"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck
+        run: npm run lint
+      - name: Production frontend build
+        run: npm run build
