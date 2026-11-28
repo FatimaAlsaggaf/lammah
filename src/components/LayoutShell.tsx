@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   Compass,
   LayoutDashboard,
+  House,
   Lightbulb,
   Menu,
   MessageSquareText,
@@ -38,7 +39,7 @@ export function LammahLogoMark({ light = false }: { light?: boolean }) {
   return <BrandLogo onDark={light} />;
 }
 
-export function LayoutShell({ children }: { children: React.ReactNode }) {
+export function LayoutShell({ children, onReturnToLanding }: { children: React.ReactNode; onReturnToLanding?: () => void }) {
   const {
     db,
     role,
@@ -106,8 +107,9 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
     { id: 'settings', label: 'الإعدادات الأساسية', shortLabel: 'الإعدادات', icon: Settings },
   ];
 
-  const mobileQuickMemberNav = memberNav.slice(0, 4);
-  const mobileQuickAdminNav = adminNav.slice(0, 4);
+  // Five accessible destinations, intentionally odd and uncluttered on mobile.
+  const mobileQuickMemberNav = memberNav.slice(0, 5);
+  const mobileQuickAdminNav = adminNav.slice(0, 5);
 
   const currentTitle =
     role === 'member'
@@ -349,6 +351,18 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </div>
+      {onReturnToLanding && (
+        <div className="border-t border-[#1A1A1A]/8 px-4 py-2.5 dark:border-white/10">
+          <button
+            type="button"
+            onClick={() => { setMobileMenuOpen(false); onReturnToLanding(); }}
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-[#566178] transition-colors hover:bg-[#E9EEFF] hover:text-[#2038E2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2038E2] dark:text-[#CAD2E5] dark:hover:bg-[#2C3759]"
+          >
+            <House className="h-[18px] w-[18px]" />
+            <span>العودة لصفحة البداية</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 
@@ -463,67 +477,57 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
 
         {/* Viewport Body */}
-        <main className="flex-1 w-full min-w-0 max-w-[1220px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-24 lg:pb-10">
+        <main className="flex-1 w-full min-w-0 max-w-[1220px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-36 lg:pb-10">
           {children}
         </main>
 
         {/* Quiet Demo Attribution Footer */}
-        <footer className="border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 bg-[#FFE6D0]/30 dark:bg-[#161616]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-14 lg:mb-0 transition-colors">
+        <footer className="border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 bg-[#FFE6D0]/30 dark:bg-[#161616]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-28 lg:mb-0 transition-colors">
           <div className="mx-auto max-w-[1220px] text-center text-[12px] leading-relaxed text-[#524B44] dark:text-[#D8CFC6]">
             لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · البيانات المعروضة تجريبية لأغراض التقييم.
           </div>
         </footer>
 
-        {/* Mobile Bottom Quick Navigation */}
+        {/* Five-item floating glass navigation (iOS-inspired). Account and extras remain in the menu. */}
         <nav
           aria-label="التنقل السريع للجوال"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-14 bg-[#FFFAF5]/95 dark:bg-[#161616]/95 backdrop-blur-md border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 grid grid-cols-4 px-2"
+          className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-3 right-3 z-40 mx-auto grid h-[74px] max-w-[450px] grid-cols-5 items-stretch gap-1 overflow-hidden rounded-[27px] border border-white/85 bg-white/[0.78] p-1.5 shadow-[0_16px_46px_-16px_rgba(17,30,80,0.35),0_2px_12px_rgba(17,30,80,0.12)] backdrop-blur-[26px] backdrop-saturate-150 dark:border-white/20 dark:bg-[#1B2233]/[0.86] lg:hidden"
         >
-          {role === 'member'
-            ? mobileQuickMemberNav.map((item) => {
-                const Icon = item.icon;
-                const active = memberRoute === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setMemberRoute(item.id)}
-                    className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
-                      active
-                        ? 'text-[#2038E2] dark:text-[#007BFF] font-semibold'
-                        : 'text-[#524B44] dark:text-[#D8CFC6]'
-                    }`}
-                  >
-                    {active && (
-                      <span className="absolute top-0 w-8 h-0.5 rounded-full bg-[#2038E2] dark:bg-[#007BFF]" />
-                    )}
-                    <Icon className="w-4 h-4" />
-                    <span className="truncate max-w-[76px]">{item.shortLabel ?? item.label}</span>
-                  </button>
-                );
-              })
-            : mobileQuickAdminNav.map((item) => {
-                const Icon = item.icon;
-                const active = adminRoute === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setAdminRoute(item.id)}
-                    className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
-                      active
-                        ? 'text-[#FF5A00] dark:text-[#FF5A00] font-semibold'
-                        : 'text-[#524B44] dark:text-[#D8CFC6]'
-                    }`}
-                  >
-                    {active && (
-                      <span className="absolute top-0 w-8 h-0.5 rounded-full bg-[#FF5A00]" />
-                    )}
-                    <Icon className="w-4 h-4" />
-                    <span className="truncate max-w-[76px]">{item.shortLabel ?? item.label}</span>
-                  </button>
-                );
-              })}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent dark:via-white/50" />
+          {(role === 'member' ? mobileQuickMemberNav : mobileQuickAdminNav).map((item) => {
+            const Icon = item.icon;
+            const active = role === 'member' ? memberRoute === item.id : adminRoute === item.id;
+            const accent = role === 'member' ? 'text-[#2038E2] dark:text-[#C4D6FF]' : 'text-[#C35319] dark:text-[#FFD0B5]';
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  if (role === 'member') setMemberRoute(item.id as MemberRoute);
+                  else setAdminRoute(item.id as AdminRoute);
+                }}
+                aria-current={active ? 'page' : undefined}
+                className={[
+                  'group relative flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-[19px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#2038E2]',
+                  active ? accent : 'text-[#667187] hover:text-[#283D82] dark:text-[#AEBAD1] dark:hover:text-white',
+                ].join(' ')}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={role === 'member' ? 'mobile-member-glass-indicator' : 'mobile-admin-glass-indicator'}
+                    transition={LAMMAH_SPRING}
+                    className={role === 'member'
+                      ? 'absolute inset-0 rounded-[19px] border border-[#2038E2]/15 bg-[#E9EEFF]/95 shadow-[0_3px_12px_rgba(32,56,226,0.10)] dark:border-[#7C9DFF]/20 dark:bg-[#35436D]/80'
+                      : 'absolute inset-0 rounded-[19px] border border-[#FF5A00]/15 bg-[#FFF0E4]/95 shadow-sm dark:border-[#FFAE70]/20 dark:bg-[#573A32]/75'}
+                  />
+                )}
+                <Icon className="relative h-5 w-5 shrink-0" strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
+                <span className="relative block max-w-full truncate px-0.5 text-center text-[10px] font-semibold leading-tight min-[375px]:text-[11px]">
+                  {item.shortLabel ?? item.label}
+                </span>
+              </button>
+            );
+          })}
         </nav>
       </div>
     </div>
