@@ -33,24 +33,24 @@ export function BrandIntroSplash() {
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.36 } }}
-          className="fixed inset-0 z-[120] isolate flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[#101633] text-[#FFFAF5]"
+          className="fixed inset-0 z-[120] isolate flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[var(--cxa-ink)] text-[var(--cxa-white)]"
         >
-          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_32%,rgba(32,56,226,.32),transparent_58%),radial-gradient(ellipse_at_20%_82%,rgba(255,90,0,.2),transparent_50%)]" />
+          <span aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_32%,rgba(61,61,150,.32),transparent_58%),radial-gradient(ellipse_at_20%_82%,rgba(154,106,30,.2),transparent_50%)]" />
           <motion.div
             aria-hidden
-            className="absolute -left-[20%] -top-[40%] h-[110vh] w-[75vw] rounded-full bg-[#2038E2]/35 blur-[90px]"
+            className="absolute -left-[20%] -top-[40%] h-[110vh] w-[75vw] rounded-full bg-[var(--cxa-indigo)]/35 blur-[90px]"
             animate={reduced ? undefined : { x: ['-6%', '14%', '-6%'], y: ['-4%', '14%', '-4%'], rotate: [-16, 15, -16] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
             aria-hidden
-            className="absolute -right-[24%] -bottom-[40%] h-[108vh] w-[86vw] rounded-full bg-[#007BFF]/30 blur-[90px]"
+            className="absolute -right-[24%] -bottom-[40%] h-[108vh] w-[86vw] rounded-full bg-[var(--cxa-indigo)]/30 blur-[90px]"
             animate={reduced ? undefined : { x: ['3%', '-12%', '3%'], y: ['2%', '-13%', '2%'] }}
             transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
             aria-hidden
-            className="absolute left-[26%] top-[45%] h-[48vh] w-[45vw] rounded-full bg-[#FF5A00]/30 blur-[85px]"
+            className="absolute left-[26%] top-[45%] h-[48vh] w-[45vw] rounded-full bg-[var(--cxa-indigo)]/30 blur-[85px]"
             animate={reduced ? undefined : { x: ['-12%', '10%', '-12%'], opacity: [0.4, 0.85, 0.4] }}
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -72,7 +72,7 @@ export function BrandIntroSplash() {
               transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : 0.62 }}
             >
               <h1 className="text-[clamp(3.2rem,12vw,5.1rem)] font-bold leading-tight tracking-tight">لمّاح</h1>
-              <p className="mt-1 text-sm font-medium text-[#FFE6D0] sm:text-base">تجربة أعضاء تبدأ بفهمك</p>
+              <p className="mt-1 text-sm font-medium text-[var(--cxa-gold)] sm:text-base">تجربة أعضاء تبدأ بفهمك</p>
             </motion.div>
           </div>
           <button

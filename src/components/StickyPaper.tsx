@@ -21,23 +21,23 @@ const PAPER: Record<StickyNoteType, {
 }> = {
   liked: {
     label: 'أعجبني',
-    color: 'bg-[#FFF1BB] dark:bg-[#3F351F] border-[#E6D28F] dark:border-[#816F40]',
-    labelColor: 'text-[#815D21] dark:text-[#F8D990]',
-    tape: 'bg-[#DDBA70]/70',
+    color: 'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-line)] dark:border-[var(--cxa-line)]',
+    labelColor: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]',
+    tape: 'bg-[var(--cxa-surface)]/70',
     icon: Heart,
   },
   suggest: {
     label: 'أقترح',
-    color: 'bg-[#DEEAFF] dark:bg-[#23344E] border-[#BDD4F7] dark:border-[#5874A2]',
-    labelColor: 'text-[#31569E] dark:text-[#C3D8FF]',
-    tape: 'bg-[#81A4D9]/70',
+    color: 'bg-[var(--cxa-mist)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)]',
+    labelColor: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]',
+    tape: 'bg-[var(--cxa-indigo)]/70',
     icon: Lightbulb,
   },
   issue: {
     label: 'واجهتني مشكلة',
-    color: 'bg-[#F9DFE8] dark:bg-[#442B36] border-[#EEC1D1] dark:border-[#A06780]',
-    labelColor: 'text-[#A44C6B] dark:text-[#FFC2D6]',
-    tape: 'bg-[#DA93AD]/70',
+    color: 'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-error-soft)] border-[var(--cxa-line)] dark:border-[var(--cxa-error-text)]',
+    labelColor: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-lavender)]',
+    tape: 'bg-[var(--cxa-surface)]/70',
     icon: AlertTriangle,
   },
 };
@@ -113,7 +113,7 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
       onDragEnd={handleDragEnd}
       onDoubleClick={onEdit}
       style={{ x: position.x, y: position.y, rotate: tilt }}
-      className={`lammah-paper-note ${paper.color} relative isolate flex h-full min-h-[250px] flex-col justify-between rounded-[7px] border px-5 pb-4 pt-8 text-[#283242] dark:text-[#FFF8F0]`}
+      className={`lammah-paper-note ${paper.color} relative isolate flex h-full min-h-[250px] flex-col justify-between rounded-[var(--cxa-radius-sm)] border px-5 pb-4 pt-8 text-[var(--cxa-indigo)] dark:text-[var(--cxa-slate)]`}
       aria-label={`ملاحظة ${paper.label}: ${note.topic || note.content.slice(0, 30)}`}
     >
       {index % 2 === 0 ? (
@@ -132,7 +132,7 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
           onPointerDown={(event) => { event.stopPropagation(); if (canDrag) controls.start(event); }}
           aria-label="اسحب اللاصق لترتيب الورقة"
           title={canDrag ? 'اسحب لترتيب الورقة' : 'ملاحظة مثبتة'}
-          className={`absolute -top-2 left-1/2 z-10 h-4 w-[72px] -translate-x-1/2 -rotate-3 cursor-grab rounded-[3px] shadow-sm backdrop-blur-[2px] ${paper.tape}`}
+          className={`absolute -top-2 left-1/2 z-10 h-4 w-[72px] -translate-x-1/2 -rotate-3 cursor-grab rounded-[var(--cxa-radius-sm)] shadow-sm backdrop-blur-[2px] ${paper.tape}`}
         />
       )}
 
@@ -148,7 +148,7 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
               type="button"
               onPointerDown={(event) => event.stopPropagation()}
               onClick={onEdit}
-              className="rounded-lg p-2 transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2038E2] dark:hover:bg-white/10"
+              className="rounded-lg p-2 transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--cxa-indigo)] dark:hover:bg-white/10"
               title="تعديل الورقة"
               aria-label="تعديل الملاحظة"
             >
