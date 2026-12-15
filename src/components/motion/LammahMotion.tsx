@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
 export const LAMMAH_EASE = [0.16, 1, 0.3, 1] as const;
@@ -326,6 +326,12 @@ export function ArchitecturalGridPattern({
  * Uses the association's design tokens, not its protected logo.
  * The three states are decorative only; reduced-motion users see a static orb.
  */
+/**
+ * Lammah's agent avatar, adapted from the supplied 21st.dev Avatar component.
+ * Keeps the original centered radial light, subtle dual grain, soft shadows and
+ * 3.6-second blinking. Its palette comes from CXA's approved indigo family.
+ * This is a display component; it doesn't change the agent's behavior.
+ */
 export function LammahOrb({
   state = 'idle',
   size = 'md',
@@ -334,71 +340,110 @@ export function LammahOrb({
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
   const reducedMotion = useReducedMotion();
-  const sizes = { sm: 36, md: 46, lg: 64, xl: 84 } as const;
-  const diameter = sizes[size];
-  const eyeWidth = Math.max(3.5, diameter * 0.078);
-  const eyeHeight = Math.max(6, diameter * 0.125);
-  const gap = diameter * 0.15;
-  const thinking = state === 'thinking';
+  const uid = useId().replace(/\W/g, '');
+  const noiseId = `lammah-avatar-noise-${uid}`;
+  const grainId = `lammah-avatar-grain-${uid}`;
+  const dimensions = {
+    sm: { orb: 36, eyeWidth: 4, eyeHeight: 6, eyeGap: 7, eyeLift: -2 },
+    md: { orb: 46, eyeWidth: 6, eyeHeight: 10, eyeGap: 10, eyeLift: -2 },
+    lg: { orb: 64, eyeWidth: 8, eyeHeight: 12, eyeGap: 14, eyeLift: -4 },
+    xl: { orb: 84, eyeWidth: 10, eyeHeight: 15, eyeGap: 18, eyeLift: -4 },
+  } as const;
+  const d = dimensions[size];
 
   return (
-    <span
+    <motion.span
       role="img"
-      aria-label={thinking ? 'لمّاح يحلّل طلبك' : state === 'success' ? 'لمّاح أكمل الإجراء' : 'مساعد لمّاح الذكي'}
+      aria-label={state === 'thinking' ? 'لمّاح يحلّل طلبك' : state === 'success' ? 'لمّاح أكمل الإجراء' : 'مساعد لمّاح الذكي'}
+      data-lammah-agent-avatar
+      data-agent-state={state}
       className="relative inline-flex shrink-0 items-center justify-center align-middle"
-      style={{ width: diameter, height: diameter }}
+      style={{ width: d.orb, height: d.orb }}
+      whileTap={reducedMotion ? undefined : { scaleX: 1.15, scaleY: 1.3 }}
+      transition={{ type: 'tween', duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
     >
-      {/* Subtle breathing glow. Kept behind the orb to preserve legibility. */}
       <motion.span
         aria-hidden="true"
-        className="absolute inset-[-16%] rounded-full blur-lg"
-        style={{ background: 'var(--cxa-indigo)', opacity: 0.16 }}
-        animate={reducedMotion ? undefined : { scale: thinking ? [0.95, 1.3, 0.95] : [1, 1.16, 1], opacity: thinking ? [0.15, 0.28, 0.15] : [0.13, 0.2, 0.13] }}
-        transition={{ duration: thinking ? 1.6 : 3.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-[-14%] rounded-full blur-md"
+        style={{ background: 'var(--cxa-indigo)', opacity: 0.12 }}
+        animate={reducedMotion ? undefined : state === 'thinking'
+          ? { scale: [1, 1.13, 1], opacity: [0.11, 0.2, 0.11] }
+          : { scale: 1, opacity: 0.12 }}
+        transition={{ duration: 1.8, ease: 'easeInOut', repeat: state === 'thinking' ? Infinity : 0 }}
       />
+
       <motion.span
         aria-hidden="true"
         className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full"
         style={{
-          background: 'radial-gradient(circle at 34% 24%, color-mix(in srgb, var(--cxa-white) 75%, var(--cxa-lavender)) 0%, color-mix(in srgb, var(--cxa-lavender) 68%, var(--cxa-indigo)) 29%, var(--cxa-indigo) 76%, color-mix(in srgb, var(--cxa-indigo) 87%, var(--cxa-ink)) 100%)',
-          boxShadow: '0 9px 22px -10px rgba(61,61,150,.37), inset 0 1px 2px rgba(255,255,255,.32)',
+          // The original 21st.dev color stops are mapped to CXA indigo.
+          background: 'radial-gradient(circle at 50% 45%, var(--cxa-indigo-hover) 0%, #6868B9 40%, #AAAADD 68%, var(--cxa-mist) 100%)',
+          boxShadow: '0 0 4px 0 rgba(61,61,150,.35), 0 0 16px 6px rgba(61,61,150,.18), inset 0 0 0 1px rgba(255,255,255,.05)',
         }}
-        animate={reducedMotion ? undefined : thinking
-          ? { y: [0, -3, 0], scale: [1, 1.055, 1], rotate: [0, -2, 0] }
+        animate={reducedMotion ? undefined : state === 'thinking'
+          ? { scale: [1, 1.025, 1] }
           : state === 'success'
-            ? { y: [0, -5, 0], scale: [1, 1.12, 1] }
-            : { y: [0, -3, 0, -1, 0], rotate: [0, -2, 0, 2, 0], scale: [1, 1.015, 1, 1.025, 1] }}
-        transition={{ duration: thinking ? 1.8 : state === 'success' ? 0.9 : 4.6, repeat: Infinity, ease: 'easeInOut' }}
+            ? { scale: [1, 1.09, 1] }
+            : { scale: 1 }}
+        transition={{ duration: state === 'thinking' ? 1.8 : 0.7, ease: 'easeInOut', repeat: state === 'thinking' ? Infinity : 0 }}
       >
+        {/* Same two low-opacity, unique SVG turbulence textures as the reference. */}
+        <svg
+          className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
+          width="100%" height="100%" aria-hidden="true"
+        >
+          <defs>
+            <filter id={noiseId} x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+          </defs>
+          <rect width="100%" height="100%" filter={`url(#${noiseId})`} />
+        </svg>
+        <svg
+          className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
+          width="100%" height="100%" aria-hidden="true"
+        >
+          <defs>
+            <filter id={grainId} x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+          </defs>
+          <rect width="100%" height="100%" filter={`url(#${grainId})`} />
+        </svg>
+
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full"
-          style={{ background: 'radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.40), transparent 56%)' }}
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse at 30% 24%, rgba(255,255,255,.75) 0%, rgba(255,255,255,.1) 50%, transparent 70%)' }}
         />
-        <motion.span
-          className="relative flex items-center justify-center"
-          style={{ gap, transform: 'translateY(-5%)' }}
-          animate={reducedMotion ? undefined : { x: thinking ? [0, 1.2, 0, -1.2, 0] : [0, 0, 1, 0, -1, 0] }}
-          transition={{ duration: thinking ? 2.2 : 5.6, repeat: Infinity, ease: 'easeInOut' }}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 blur-[1px]"
+          style={{ background: 'radial-gradient(circle at 62% 68%, rgba(0,0,0,.18) 0%, transparent 55%)' }}
+        />
+
+        <span
+          aria-hidden="true"
+          className="relative z-10 flex items-center justify-center"
+          style={{ gap: d.eyeGap, transform: `translateY(${d.eyeLift}px)` }}
         >
           {[0, 1].map((eye) => (
-            <motion.span
+            <span
               key={eye}
-              className="block shrink-0 rounded-full bg-white"
-              style={{ width: eyeWidth, height: eyeHeight, boxShadow: '0 0 7px rgba(255,255,255,.45)', transformOrigin: 'center' }}
-              animate={reducedMotion ? undefined : { scaleY: [1, 1, 1, 0.09, 1, 1] }}
-              transition={{
-                duration: thinking ? 2.9 : 4.9,
-                times: [0, 0.73, 0.86, 0.89, 0.94, 1],
-                repeat: Infinity,
-                delay: eye * 0.035,
-                ease: 'easeInOut',
+              className="lammah-avatar-eye block shrink-0 rounded-full"
+              style={{
+                width: d.eyeWidth,
+                height: d.eyeHeight,
+                background: 'linear-gradient(135deg, var(--cxa-white) 0%, var(--cxa-mist) 100%)',
+                animation: reducedMotion ? 'none' : `lammah-avatar-blink 3.6s ease-in-out ${eye * 60}ms infinite`,
               }}
             />
           ))}
-        </motion.span>
+        </span>
       </motion.span>
-    </span>
+    </motion.span>
   );
 }
 

@@ -95,6 +95,16 @@ try {
       await nav.getByRole('button', { name: 'النقاط' }).click();
       await page.getByRole('heading', { name: 'لوحة المتصدرين' }).waitFor();
       await page.getByRole('img', { name: 'مساعد لمّاح الذكي' }).first().waitFor();
+      const avatar = page.getByRole('img', { name: 'مساعد لمّاح الذكي' }).first();
+      assert.equal(await avatar.locator('.lammah-avatar-eye').count(), 2,
+        'agent should have two independent blinking eyes');
+      const avatarSkin = await avatar.locator('[style*="radial-gradient"]').first()
+        .evaluate(el => getComputedStyle(el).backgroundImage);
+      assert(avatarSkin.includes('radial-gradient'),
+        '21st.dev-style orb must keep the layered radial-gradient skin');
+      const animationsReduced = await avatar.locator('.lammah-avatar-eye').first()
+        .evaluate(el => getComputedStyle(el).animationName);
+      assert.equal(animationsReduced, 'none', 'reduced-motion setting must suppress blinking');
       await checkWidth(page, 'leaderboard ' + width);
       assert.equal(await page.locator('.lammah-podium-step').count(), 3,
         'leaderboard podium should present 3 valid participants');
@@ -151,6 +161,28 @@ try {
     console.log('PASS viewport ' + width + 'px: landing, demo login, navigation, admin');
     await page.close();
   }
+  // The regular-motion experience must actually blink, not just look correct.
+  const motionPage = await browser.newPage({
+    viewport: { width: 390, height: 760 },
+    reducedMotion: 'no-preference',
+  });
+  await motionPage.goto(url, { waitUntil: 'domcontentloaded' });
+  await motionPage.getByRole('button', { name: 'الدخول كتجربة عضو' }).click();
+  await motionPage.getByRole('button', { name: 'إغلاق نافذة تحديد الأهداف' }).click();
+  await motionPage.getByRole('navigation', { name: 'التنقل السريع للجوال' })
+    .getByRole('button', { name: 'النقاط' }).click();
+  const regularEye = motionPage.getByRole('img', { name: 'مساعد لمّاح الذكي' }).first()
+    .locator('.lammah-avatar-eye').first();
+  const regularAnimation = await regularEye.evaluate(el => ({
+    name: getComputedStyle(el).animationName,
+    duration: getComputedStyle(el).animationDuration,
+  }));
+  assert.equal(regularAnimation.name, 'lammah-avatar-blink',
+    'normal motion must use the original blink animation');
+  assert.equal(regularAnimation.duration, '3.6s',
+    'normal blink cadence should match the supplied component');
+  await checkWidth(motionPage, 'animated avatar viewport');
+  await motionPage.close();
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

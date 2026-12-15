@@ -195,6 +195,15 @@
   background-image: radial-gradient(var(--whiteboard-dot) 1.25px, transparent 1.25px);
   background-size: 24px 24px;
 }
+/* The 21st.dev blink cadence: mostly open, a short natural blink, then open. */
+@keyframes lammah-avatar-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  93%, 97% { transform: scaleY(.07); }
+}
+.lammah-avatar-eye {
+  transform-origin: center;
+  will-change: transform;
+}
 @keyframes lammah-shimmer {
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
