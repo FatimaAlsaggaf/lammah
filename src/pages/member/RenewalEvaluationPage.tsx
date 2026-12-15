@@ -138,13 +138,13 @@ export function RenewalEvaluationPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF]">
+          <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
             استبيان تفاعلي قصير قبل التجديد
           </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
             تقييم تجربة العضوية
           </h2>
-          <p className="text-xs sm:text-sm text-[#524B44] dark:text-[#D8CFC6] mt-1">
+          <p className="text-xs sm:text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
             تاريخ التجديد التجريبي:{' '}
             <span className="font-mono tabular-nums">{activeMember.renewalDate}</span> (
             {daysLeft > 0 ? `متبقي ${daysLeft} يومًا` : 'مستحق قريبًا'}) · نافذة التذكير:{' '}
@@ -155,7 +155,7 @@ export function RenewalEvaluationPage() {
 
       {/* Numbered 01–05 Visual Step Rail */}
       {step > 0 && step < 6 && (
-        <div className="lammah-card rounded-2xl px-4 py-3.5">
+        <div className="lammah-card rounded-[var(--cxa-radius-md)] px-4 py-3.5">
           <div className="grid grid-cols-5 gap-2">
             {STEP_LABELS.map((label, i) => {
               const num = i + 1;
@@ -169,12 +169,12 @@ export function RenewalEvaluationPage() {
                   className="flex flex-col items-center gap-1.5 text-center group"
                 >
                   <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center font-mono text-xs font-bold transition-all ${
+                    className={`w-8 h-8 rounded-[var(--cxa-radius-sm)] flex items-center justify-center font-mono text-xs font-bold transition-all ${
                       isCurrent
-                        ? 'bg-[#2038E2] text-[#FFFAF5] shadow-sm shadow-[#2038E2]/30'
+                        ? 'bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm shadow-[var(--cxa-indigo)]/30'
                         : isCompleted
-                          ? 'bg-[#FFE6D0] dark:bg-[#FFE6D0]/15 text-[#2038E2] dark:text-[#FFE6D0]'
-                          : 'bg-[#FFF3E8] dark:bg-[#2B2B2B] text-[#787067] dark:text-[#9E958C]'
+                          ? 'bg-[var(--cxa-mist)] dark:bg-[var(--cxa-mist)]/15 text-[var(--cxa-indigo)] dark:text-[var(--cxa-gold)]'
+                          : 'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]'
                     }`}
                   >
                     {isCompleted ? <Check className="w-4 h-4" /> : `0${num}`}
@@ -182,8 +182,8 @@ export function RenewalEvaluationPage() {
                   <span
                     className={`text-[11px] font-medium truncate max-w-full ${
                       isCurrent
-                        ? 'text-[#2038E2] dark:text-[#66B2FF] font-semibold'
-                        : 'text-[#787067] dark:text-[#9E958C]'
+                        ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] font-semibold'
+                        : 'text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]'
                     }`}
                   >
                     {label}
@@ -206,20 +206,20 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.26, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[26px] overflow-hidden"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] overflow-hidden"
           >
-            <div className="lammah-hero-surface text-[#FFFAF5] p-6 sm:p-8 relative overflow-hidden">
+            <div className="lammah-hero-surface text-[var(--cxa-white)] p-6 sm:p-8 relative overflow-hidden">
               <ArchitecturalGridPattern />
               <div className="relative flex items-start gap-4">
                 <LammahOrb state="idle" size="md" />
                 <div>
-                  <p className="text-xs font-semibold text-[#FFE6D0]">
+                  <p className="text-xs font-semibold text-[var(--cxa-gold)]">
                     ملخص رحلتك الفعلي من بياناتك المسجلة
                   </p>
                   <h3 className="text-xl sm:text-2xl font-bold mt-1">
                     إنجازاتك خلال فترة عضويتك، {activeMember.fullName}
                   </h3>
-                  <p className="text-sm text-[#D8CFC6] mt-2 leading-relaxed">
+                  <p className="text-sm text-[var(--cxa-lavender)] mt-2 leading-relaxed">
                     قبل أن تشاركنا رأيك، إليك ملخصًا حقيقيًا لمشاركاتك وأهدافك المسجلة لدينا حتى
                     اليوم:
                   </p>
@@ -228,28 +228,28 @@ export function RenewalEvaluationPage() {
             </div>
 
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="rounded-2xl border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 bg-[#FFF3E8]/55 dark:bg-[#2B2B2B] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12 text-center">
+              <div className="rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/14 bg-[var(--cxa-surface)]/55 dark:bg-[var(--cxa-ink)] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[var(--cxa-ink-text)]/10 dark:divide-[var(--cxa-gold)]/12 text-center">
                 <div className="p-4">
-                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">الأهداف</p>
-                  <p className="text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-1">
+                  <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">الأهداف</p>
+                  <p className="text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-1">
                     <AnimatedCounter value={memberGoals.length} />
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">التسجيلات</p>
-                  <p className="text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-1">
+                  <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">التسجيلات</p>
+                  <p className="text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-1">
                     <AnimatedCounter value={memberRegistrations.length} />
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">حضور معتمد</p>
-                  <p className="text-2xl font-bold text-[#007BFF] dark:text-[#66B2FF] mt-1">
+                  <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">حضور معتمد</p>
+                  <p className="text-2xl font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] mt-1">
                     <AnimatedCounter value={verifiedAttendances.length} />
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-[#787067] dark:text-[#9E958C]">النقاط</p>
-                  <p className="text-2xl font-bold text-[#2038E2] dark:text-[#FFE6D0] mt-1">
+                  <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">النقاط</p>
+                  <p className="text-2xl font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-gold)] mt-1">
                     <AnimatedCounter value={memberPoints} />
                   </p>
                 </div>
@@ -257,13 +257,13 @@ export function RenewalEvaluationPage() {
 
               {memberGoals.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-2">
+                  <p className="text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-2">
                     أهدافك التي عملت عليها:
                   </p>
-                  <ul className="space-y-1.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5]">
+                  <ul className="space-y-1.5 text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                     {memberGoals.map((g) => (
                       <li key={g.id} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0" />
                         <span>{g.title}</span>
                       </li>
                     ))}
@@ -271,15 +271,15 @@ export function RenewalEvaluationPage() {
                 </div>
               )}
 
-              <div className="pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-xs text-[#787067] dark:text-[#9E958C]">
+              <div className="pt-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
                   يستغرق التقييم أقل من دقيقتين ويساعد الجمعية على تحسين تجربتك.
                 </p>
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.98 }}
                   onClick={() => goToStep(1)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm shadow-[#2038E2]/25 whitespace-nowrap shrink-0 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold shadow-sm shadow-[var(--cxa-indigo)]/25 whitespace-nowrap shrink-0 transition-colors"
                 >
                   <span>بدء التقييم التفاعلي</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -299,13 +299,13 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.24, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
+              <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] mb-1">
                 السؤال 01 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 ما مدى رضاك العام عن تجربتك مع الجمعية خلال هذه الفترة؟
               </h3>
             </div>
@@ -321,17 +321,17 @@ export function RenewalEvaluationPage() {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setSatisfactionRating(rating)}
                     aria-pressed={selected}
-                    className={`flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-2xl border transition-all ${
+                    className={`flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-[var(--cxa-radius-md)] border transition-all ${
                       selected
-                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#2038E2] dark:text-[#FFFAF5] ring-2 ring-[#2038E2]/20 dark:ring-[#007BFF]/25'
-                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
+                        ? 'border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-indigo)] dark:text-[var(--cxa-white)] ring-2 ring-[var(--cxa-indigo)]/20 dark:ring-[var(--cxa-indigo)]/25'
+                        : 'border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/14 bg-white dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:border-[var(--cxa-ink-text)]/25 dark:hover:border-[var(--cxa-gold)]/28'
                     }`}
                   >
                     <Star
                       className={`w-6 h-6 transition-transform ${
                         rating <= satisfactionRating
-                          ? 'fill-[#FF5A00] text-[#FF5A00] scale-110'
-                          : 'text-[#1A1A1A]/20 dark:text-[#FFE6D0]/25'
+                          ? 'fill-[var(--cxa-indigo)] text-[var(--cxa-amber-text)] scale-110'
+                          : 'text-[var(--cxa-ink-text)]/20 dark:text-[var(--cxa-gold)]/25'
                       }`}
                     />
                     <span className="text-base font-bold font-mono tabular-nums">{rating}</span>
@@ -339,15 +339,15 @@ export function RenewalEvaluationPage() {
                 );
               })}
             </div>
-            <p className="text-center text-sm font-semibold text-[#2038E2] dark:text-[#66B2FF]">
+            <p className="text-center text-sm font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
               {SATISFACTION_LABELS[satisfactionRating]}
             </p>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
+            <div className="flex items-center justify-between pt-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
               <button
                 type="button"
                 onClick={() => goToStep(0)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>ملخص رحلتي</span>
@@ -356,7 +356,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(2)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -375,13 +375,13 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.24, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
+              <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] mb-1">
                 السؤال 02 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 كيف تقيّم مدى استفادتك الفعلية من العضوية والفعاليات؟
               </h3>
             </div>
@@ -396,24 +396,24 @@ export function RenewalEvaluationPage() {
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setValuePerceived(option)}
                     aria-pressed={selected}
-                    className={`p-4 rounded-2xl border text-right font-semibold text-sm flex items-center justify-between gap-2 transition-all ${
+                    className={`p-4 rounded-[var(--cxa-radius-md)] border text-right font-semibold text-sm flex items-center justify-between gap-2 transition-all ${
                       selected
-                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#1A1A1A] dark:text-[#FFFAF5] ring-1 ring-[#2038E2]/20'
-                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
+                        ? 'border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] ring-1 ring-[var(--cxa-indigo)]/20'
+                        : 'border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/14 bg-white dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:border-[var(--cxa-ink-text)]/25 dark:hover:border-[var(--cxa-gold)]/28'
                     }`}
                   >
                     <span>{option}</span>
-                    {selected && <Check className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />}
+                    {selected && <Check className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />}
                   </motion.button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
+            <div className="flex items-center justify-between pt-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
               <button
                 type="button"
                 onClick={() => goToStep(1)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -422,7 +422,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(3)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -441,13 +441,13 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.24, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
+              <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] mb-1">
                 السؤال 03 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 ما مدى اقترابك من تحقيق الأهداف التي انضممت لأجلها؟
               </h3>
             </div>
@@ -469,24 +469,24 @@ export function RenewalEvaluationPage() {
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setGoalProgressRating(option)}
                     aria-pressed={selected}
-                    className={`p-4 rounded-2xl border text-right font-semibold text-sm flex items-center justify-between gap-2 transition-all ${
+                    className={`p-4 rounded-[var(--cxa-radius-md)] border text-right font-semibold text-sm flex items-center justify-between gap-2 transition-all ${
                       selected
-                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#1A1A1A] dark:text-[#FFFAF5] ring-1 ring-[#2038E2]/20'
-                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
+                        ? 'border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] ring-1 ring-[var(--cxa-indigo)]/20'
+                        : 'border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/14 bg-white dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:border-[var(--cxa-ink-text)]/25 dark:hover:border-[var(--cxa-gold)]/28'
                     }`}
                   >
                     <span>{option}</span>
-                    {selected && <Check className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF]" />}
+                    {selected && <Check className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />}
                   </motion.button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
+            <div className="flex items-center justify-between pt-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
               <button
                 type="button"
                 onClick={() => goToStep(2)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -495,7 +495,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(4)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -514,16 +514,16 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.24, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
+              <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] mb-1">
                 السؤال 04 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 ما الخدمات أو الفرص التي تتمنى توفرها في الفترة القادمة؟
               </h3>
-              <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1">
+              <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-1">
                 يمكنك اختيار أكثر من خيار
               </p>
             </div>
@@ -538,24 +538,24 @@ export function RenewalEvaluationPage() {
                     whileTap={{ scale: 0.98 }}
                     onClick={() => toggleService(srv)}
                     aria-pressed={active}
-                    className={`p-4 rounded-2xl border text-right text-sm font-medium flex items-center justify-between gap-2 transition-all ${
+                    className={`p-4 rounded-[var(--cxa-radius-md)] border text-right text-sm font-medium flex items-center justify-between gap-2 transition-all ${
                       active
-                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 text-[#1A1A1A] dark:text-[#FFFAF5] ring-1 ring-[#2038E2]/20'
-                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
+                        ? 'border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] ring-1 ring-[var(--cxa-indigo)]/20'
+                        : 'border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/14 bg-white dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:border-[var(--cxa-ink-text)]/25 dark:hover:border-[var(--cxa-gold)]/28'
                     }`}
                   >
                     <span>{srv}</span>
-                    {active && <Check className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF] shrink-0" />}
+                    {active && <Check className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0" />}
                   </motion.button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
+            <div className="flex items-center justify-between pt-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
               <button
                 type="button"
                 onClick={() => goToStep(3)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -564,7 +564,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => goToStep(5)}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
               >
                 <span>التالي</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -583,16 +583,16 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.24, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[24px] p-6 sm:p-8 space-y-6"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF] mb-1">
+              <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] mb-1">
                 السؤال 05 من 05
               </p>
-              <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 ما نيتك الحالية بخصوص تجديد العضوية للعام القادم؟
               </h3>
-              <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1">
+              <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-1">
                 هذا السؤال يقيس نية التجديد لأغراض تطوير التجربة ولا يُعد تنفيذًا فعليًا لعملية دفع أو
                 تجديد.
               </p>
@@ -608,20 +608,20 @@ export function RenewalEvaluationPage() {
                     whileTap={{ scale: 0.99 }}
                     onClick={() => setRenewalIntent(opt.value)}
                     aria-pressed={selected}
-                    className={`w-full p-4 rounded-2xl border text-right flex items-start justify-between gap-3 transition-all ${
+                    className={`w-full p-4 rounded-[var(--cxa-radius-md)] border text-right flex items-start justify-between gap-3 transition-all ${
                       selected
-                        ? 'border-[#2038E2] dark:border-[#007BFF] bg-[#FFE6D0]/55 dark:bg-[#2038E2]/20 ring-1 ring-[#2038E2]/20'
-                        : 'border-[#1A1A1A]/12 dark:border-[#FFE6D0]/14 bg-white dark:bg-[#2B2B2B] hover:border-[#1A1A1A]/25 dark:hover:border-[#FFE6D0]/28'
+                        ? 'border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-indigo)]/20 ring-1 ring-[var(--cxa-indigo)]/20'
+                        : 'border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/14 bg-white dark:bg-[var(--cxa-ink)] hover:border-[var(--cxa-ink-text)]/25 dark:hover:border-[var(--cxa-gold)]/28'
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">{opt.title}</p>
-                      <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-0.5">
+                      <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{opt.title}</p>
+                      <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-0.5">
                         {opt.subtitle}
                       </p>
                     </div>
                     {selected && (
-                      <CheckCircle2 className="w-5 h-5 text-[#2038E2] dark:text-[#007BFF] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0 mt-0.5" />
                     )}
                   </motion.button>
                 );
@@ -631,7 +631,7 @@ export function RenewalEvaluationPage() {
             <div>
               <label
                 htmlFor="renewal-open-comment"
-                className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1.5"
+                className="block text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-1.5"
               >
                 هل تود إضافة رسالة أو مقترح أخير لإدارة الجمعية؟ (اختياري)
               </label>
@@ -641,15 +641,15 @@ export function RenewalEvaluationPage() {
                 value={openComment}
                 onChange={(e) => setOpenComment(e.target.value)}
                 placeholder="أي ملاحظة تساعدنا على تقديم تجربة أفضل في عامك القادم..."
-                className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
+                className="w-full rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 bg-white dark:bg-[var(--cxa-ink)] px-3.5 py-2.5 text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] placeholder:text-[var(--cxa-slate)] dark:placeholder:text-[var(--cxa-slate)] focus:outline-none focus:ring-2 focus:ring-[var(--cxa-indigo)] dark:focus:ring-[var(--cxa-indigo)]"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
+            <div className="flex items-center justify-between pt-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
               <button
                 type="button"
                 onClick={() => goToStep(4)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]"
               >
                 <ArrowRight className="w-4 h-4" />
                 <span>السابق</span>
@@ -658,7 +658,7 @@ export function RenewalEvaluationPage() {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={handleFinish}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm shadow-[#2038E2]/25 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold shadow-sm shadow-[var(--cxa-indigo)]/25 transition-colors"
               >
                 <ClipboardCheck className="w-4 h-4" />
                 <span>إرسال تقييم العضوية</span>
@@ -677,25 +677,25 @@ export function RenewalEvaluationPage() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.28, ease: LAMMAH_EASE }}
-            className="lammah-card rounded-[26px] overflow-hidden"
+            className="lammah-card rounded-[var(--cxa-radius-lg)] overflow-hidden"
           >
-            <div className="lammah-hero-surface text-[#FFFAF5] p-6 sm:p-8 relative overflow-hidden">
+            <div className="lammah-hero-surface text-[var(--cxa-white)] p-6 sm:p-8 relative overflow-hidden">
               <ArchitecturalGridPattern />
               <div className="relative flex items-start gap-4">
                 <motion.div
                   initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.35, ease: LAMMAH_EASE }}
-                  className="w-12 h-12 rounded-2xl bg-[#007BFF]/20 border border-[#007BFF]/40 text-[#66B2FF] flex items-center justify-center shrink-0"
+                  className="w-12 h-12 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-indigo)]/20 border border-[var(--cxa-indigo)]/40 text-[var(--cxa-lavender)] flex items-center justify-center shrink-0"
                 >
                   <CheckCircle2 className="w-6 h-6" />
                 </motion.div>
                 <div>
-                  <p className="text-xs font-semibold text-[#FFE6D0]">تم حفظ التقييم بنجاح</p>
+                  <p className="text-xs font-semibold text-[var(--cxa-gold)]">تم حفظ التقييم بنجاح</p>
                   <h3 className="text-xl font-bold mt-1">
                     شكرًا لك يا {activeMember.fullName}
                   </h3>
-                  <p className="text-sm text-[#D8CFC6] mt-1">
+                  <p className="text-sm text-[var(--cxa-lavender)] mt-1">
                     أصبحت نتيجتك متاحة الآن ضمن ملخص نتائج تقييم العضوية في لوحة إدارة الجمعية.
                   </p>
                 </div>
@@ -704,37 +704,37 @@ export function RenewalEvaluationPage() {
 
             <div className="p-6 sm:p-8 space-y-5">
               {awardedPoints > 0 && (
-                <div className="p-4 rounded-xl bg-[#FFE6D0]/55 dark:bg-[#FFE6D0]/12 border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/20 text-[#1A1A1A] dark:text-[#FFFAF5] text-sm flex items-center gap-2.5">
-                  <Award className="w-5 h-5 text-[#FF5A00] shrink-0" />
+                <div className="p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-mist)]/12 border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/20 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-sm flex items-center gap-2.5">
+                  <Award className="w-5 h-5 text-[var(--cxa-amber-text)] shrink-0" />
                   <span>تمت إضافة {awardedPoints} نقاط مشاركة إلى رصيدك لإكمال التقييم.</span>
                 </div>
               )}
 
-              <div className="p-4 rounded-2xl bg-[#FFF3E8]/55 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/14 divide-y divide-[#1A1A1A]/10 dark:divide-[#FFE6D0]/12 text-sm">
+              <div className="p-4 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-surface)]/55 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/14 divide-y divide-[var(--cxa-ink-text)]/10 dark:divide-[var(--cxa-gold)]/12 text-sm">
                 <div className="py-2.5 first:pt-0 flex items-center justify-between gap-3">
-                  <span className="text-[#787067] dark:text-[#9E958C]">مستوى الرضا المسجل:</span>
-                  <span className="font-bold tabular-nums text-[#1A1A1A] dark:text-[#FFFAF5]">
+                  <span className="text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">مستوى الرضا المسجل:</span>
+                  <span className="font-bold tabular-nums text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                     {satisfactionRating} / 5
                   </span>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-3">
-                  <span className="text-[#787067] dark:text-[#9E958C]">نية التجديد المسجلة:</span>
-                  <span className="font-semibold text-[#2038E2] dark:text-[#66B2FF]">
+                  <span className="text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">نية التجديد المسجلة:</span>
+                  <span className="font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
                     {INTENT_OPTIONS.find((o) => o.value === renewalIntent)?.title}
                   </span>
                 </div>
                 <div className="py-2.5 last:pb-0 flex items-center justify-between gap-3">
-                  <span className="text-[#787067] dark:text-[#9E958C]">
+                  <span className="text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
                     حالة التجديد الفعلي للعضوية:
                   </span>
-                  <span className="font-semibold text-[#C24100] dark:text-[#FF8A4C]">
+                  <span className="font-semibold text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]">
                     غير منفّذ بعد (بانتظار إجراء التجديد الرسمي)
                   </span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#2038E2]/6 dark:bg-[#007BFF]/10 border border-[#2038E2]/20 dark:border-[#007BFF]/25 text-xs text-[#524B44] dark:text-[#D8CFC6] flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-[#2038E2] dark:text-[#66B2FF] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)]/6 dark:bg-[var(--cxa-indigo)]/10 border border-[var(--cxa-indigo)]/20 dark:border-[var(--cxa-indigo)]/25 text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   توضيح مهم: تسجيل نيتك في التجديد هنا يساعد الجمعية على قياس الرضا والتخطيط المسبق،
                   ولا يعني إتمام عملية التجديد أو السداد الفعلي عبر بوابة دفع.
@@ -745,7 +745,7 @@ export function RenewalEvaluationPage() {
                 <button
                   type="button"
                   onClick={() => goToStep(0)}
-                  className="px-4 py-2 rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-sm font-medium hover:bg-[#FFE6D0]/45 dark:hover:bg-[#323232]"
+                  className="px-4 py-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 bg-white dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-sm font-medium hover:bg-[var(--cxa-mist)]/45 dark:hover:bg-[var(--cxa-ink)]"
                 >
                   إعادة استعراض أو تحديث التقييم
                 </button>

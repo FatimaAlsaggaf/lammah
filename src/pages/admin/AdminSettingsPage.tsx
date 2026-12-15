@@ -16,19 +16,19 @@ export function AdminSettingsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+        <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
           الإعدادات الأساسية للجمعية
         </h2>
-        <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] mt-1">
+        <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
           ضبط نافذة تقييم التجديد وإدارة بيانات العرض التجريبي.
         </p>
       </div>
 
       {/* Renewal Window Setting */}
-      <form onSubmit={handleSave} className="lammah-card rounded-2xl p-6 space-y-4">
+      <form onSubmit={handleSave} className="lammah-card rounded-[var(--cxa-radius-md)] p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Settings className="w-5 h-5 text-[#2038E2] dark:text-[#007BFF]" />
-          <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+          <Settings className="w-5 h-5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />
+          <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
             إعدادات تجربة التقييم قبل التجديد
           </h3>
         </div>
@@ -36,7 +36,7 @@ export function AdminSettingsPage() {
         <div>
           <label
             htmlFor="renewal-days-input"
-            className="block text-sm font-semibold text-[#1A1A1A] dark:text-[#D8CFC6] mb-1.5"
+            className="block text-sm font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-1.5"
           >
             إظهار تنبيه التقييم التفاعلي قبل تاريخ انتهاء العضوية بـ (أيام)
           </label>
@@ -48,9 +48,9 @@ export function AdminSettingsPage() {
               max={90}
               value={daysBefore}
               onChange={(e) => setDaysBefore(Number(e.target.value))}
-              className="w-28 rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2 text-sm font-mono tabular-nums text-[#1A1A1A] dark:text-[#FFFAF5] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
+              className="w-28 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 bg-white dark:bg-[var(--cxa-ink)] px-3.5 py-2 text-sm font-mono tabular-nums text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] focus:outline-none focus:ring-2 focus:ring-[var(--cxa-indigo)] dark:focus:ring-[var(--cxa-indigo)]"
             />
-            <span className="text-sm text-[#787067] dark:text-[#9E958C]">
+            <span className="text-sm text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
               يومًا قبل موعد التجديد (من 7 إلى 90 يومًا)
             </span>
           </div>
@@ -60,7 +60,7 @@ export function AdminSettingsPage() {
           <motion.button
             type="submit"
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>حفظ الإعدادات</span>
@@ -69,17 +69,17 @@ export function AdminSettingsPage() {
       </form>
 
       {/* Architecture & Future Supabase Readiness Card */}
-      <section className="lammah-card rounded-2xl p-6 space-y-3">
+      <section className="lammah-card rounded-[var(--cxa-radius-md)] p-6 space-y-3">
         <div className="flex items-center gap-2">
-          <Database className="w-5 h-5 text-[#007BFF]" />
-          <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+          <Database className="w-5 h-5 text-[var(--cxa-indigo)]" />
+          <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
             حالة التخزين والاستعداد للربط المستقبلي مع Supabase
           </h3>
         </div>
-        <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] leading-relaxed">
+        <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] leading-relaxed">
           {db.settings.demoModeNotice}
         </p>
-        <ul className="text-xs text-[#524B44] dark:text-[#D8CFC6] space-y-1.5 list-disc pr-4 leading-relaxed">
+        <ul className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] space-y-1.5 list-disc pr-4 leading-relaxed">
           <li>
             التخزين المحلي (LocalStorage) مؤقت داخل هذا المتصفح فقط، وليس قاعدة بيانات مشتركة أو
             آمنة للإنتاج.
@@ -95,12 +95,12 @@ export function AdminSettingsPage() {
       </section>
 
       {/* Reset Demo Data */}
-      <section className="lammah-card rounded-2xl p-6 space-y-4">
+      <section className="lammah-card rounded-[var(--cxa-radius-md)] p-6 space-y-4">
         <div>
-          <h3 className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+          <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
             إعادة تعيين بيانات العرض التجريبي
           </h3>
-          <p className="text-xs text-[#787067] dark:text-[#9E958C] mt-1">
+          <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-1">
             يُعيد جميع الأعضاء التجريبيين والفرص والتسجيلات والملاحظات والمقترحات إلى حالتها
             الأولية الجاهزة للعرض أمام لجنة التحكيم.
           </p>
@@ -111,14 +111,14 @@ export function AdminSettingsPage() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={() => setConfirmReset(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#FF5A00]/30 bg-[#FFF1EA] dark:bg-[#FF5A00]/15 text-[#C24100] dark:text-[#FF8A4C] text-sm font-semibold hover:bg-[#FF5A00]/15 dark:hover:bg-[#FF5A00]/25 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-amber-text)]/30 bg-[var(--cxa-surface)] dark:bg-[var(--cxa-indigo)]/15 text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] text-sm font-semibold hover:bg-[var(--cxa-indigo)]/15 dark:hover:bg-[var(--cxa-indigo)]/25 transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
             <span>إعادة تعيين بيانات DEMO</span>
           </motion.button>
         ) : (
-          <div className="flex flex-wrap items-center gap-3 p-4 rounded-xl bg-[#FFF1EA] dark:bg-[#FF5A00]/15 border border-[#FF5A00]/30">
-            <p className="text-xs font-semibold text-[#C24100] dark:text-[#FF8A4C]">
+          <div className="flex flex-wrap items-center gap-3 p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-surface)] dark:bg-[var(--cxa-indigo)]/15 border border-[var(--cxa-amber-text)]/30">
+            <p className="text-xs font-semibold text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]">
               هل أنت متأكد من مسح التعديلات المحلية وإعادة البيانات التجريبية؟
             </p>
             <div className="flex items-center gap-2">
@@ -128,14 +128,14 @@ export function AdminSettingsPage() {
                   resetAllDemoData();
                   setConfirmReset(false);
                 }}
-                className="px-3.5 py-1.5 rounded-lg bg-[#FF5A00] hover:bg-[#E04E00] text-[#FFFAF5] text-xs font-semibold transition-colors"
+                className="px-3.5 py-1.5 rounded-lg bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-surface)] text-[var(--cxa-white)] text-xs font-semibold transition-colors"
               >
                 نعم، أعد التعيين
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#2B2B2B] border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 text-[#1A1A1A] dark:text-[#FFFAF5] text-xs font-medium"
+                className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-xs font-medium"
               >
                 تراجع
               </button>
