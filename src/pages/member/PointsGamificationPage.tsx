@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Award, CheckCircle2, Info, ShieldCheck, Sparkles } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
+import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import {
   BADGE_TIERS,
   calculateMemberPoints,
@@ -16,7 +17,7 @@ import {
 } from '../../components/motion/LammahMotion';
 
 export function PointsGamificationPage() {
-  const { db, activeMember, setRole, setAdminRoute } = useLammah();
+  const { db, activeMember, setRole, setAdminRoute, setLeaderboardVisibility } = useLammah();
 
   const memberTransactions = db.pointsTransactions.filter(
     (tx) => tx.memberId === activeMember.id
@@ -133,6 +134,12 @@ export function PointsGamificationPage() {
           </div>
         </div>
       </motion.section>
+
+      <ParticipationLeaderboard
+        db={db}
+        activeMemberId={activeMember.id}
+        onVisibilityChange={setLeaderboardVisibility}
+      />
 
       {/* Pending Attendance Clarification Banner */}
       {pendingRegistrations.length > 0 && (

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Award, CheckCircle2, ShieldCheck, Sliders } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { calculateMemberPoints } from '../../services/analytics';
+import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import type { PointsRuleKey } from '../../types/domain';
 import { AnimatedCounter } from '../../components/motion/LammahMotion';
 
@@ -37,6 +38,8 @@ export function AdminGamificationPage() {
           الفعلي هنا، مع منع التكرار تلقائيًا.
         </p>
       </div>
+
+      <ParticipationLeaderboard db={db} />
 
       {/* Attendance Verification Table */}
       <section className="lammah-card rounded-[var(--cxa-radius-md)] overflow-hidden">
