@@ -13,7 +13,6 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
-  Target,
   Wrench,
   XCircle,
 } from 'lucide-react';
@@ -116,7 +115,6 @@ export function AgentChatPage() {
   const [expandedToolsByMsg, setExpandedToolsByMsg] = useState<Record<string, boolean>>({});
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
-  const memberGoals = db.memberGoals.filter((g) => g.memberId === activeMember.id);
   const firstName = activeMember.fullName.split(' ')[0] ?? activeMember.fullName;
 
   const isWelcomeCanvas = chatMessages.length <= 1 && !loading;
@@ -252,9 +250,7 @@ export function AgentChatPage() {
           <span className="font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
             وكيل لمّاح الذكي · Gemini Function Calling
           </span>
-          <span>
-            مرتبط بأهدافك النشطة ({memberGoals.length}) وبيانات الفرص الحالية
-          </span>
+
         </div>
 
         {/* Centerpiece Greeting + 2×2 Interactive Scenario Cards */}
@@ -347,8 +343,7 @@ export function AgentChatPage() {
           </form>
 
           <p className="text-[11px] text-center text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
-            حوكمة لمّاح: لا تسجيل تلقائي بدون موافقتك الصريحة · يعتمد فقط على بيانات النموذج الفعلية ·
-            المقترحات تُراجع من الإدارة قبل النشر
+            أنت من يقرر: لا تسجيل دون موافقتك.
           </p>
         </div>
       </motion.section>
@@ -359,7 +354,7 @@ export function AgentChatPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Main Conversational Stream */}
-      <section className="lg:col-span-9 lammah-card rounded-[var(--cxa-radius-lg)] flex flex-col min-h-[620px] max-h-[80vh] overflow-hidden">
+      <section className="lg:col-span-12 lammah-card rounded-[var(--cxa-radius-lg)] flex flex-col min-h-[620px] max-h-[80vh] overflow-hidden">
         {/* Refined Header Bar */}
         <div className="px-5 py-3.5 border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 bg-[var(--cxa-mist)]/35 dark:bg-[var(--cxa-ink)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -371,7 +366,7 @@ export function AgentChatPage() {
               <p className="text-[11px] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] truncate">
                 {loading
                   ? 'يحلّل أهدافك ويبحث في قاعدة الفرص عبر الأدوات الفعلية...'
-                  : 'جلسة تفاعلية تستخدم بيانات النموذج الفعلية وأدوات البحث والتحليل'}
+                  : 'جاهز أساعدك في خطوتك القادمة'}
               </p>
             </div>
           </div>
@@ -691,50 +686,7 @@ export function AgentChatPage() {
         </form>
       </section>
 
-      {/* Compact Context Rail */}
-      <aside className="lg:col-span-3 space-y-4">
-        <div className="lammah-card rounded-[var(--cxa-radius-md)] p-4 space-y-3">
-          <div className="flex items-center gap-2">
-            <Target className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0" />
-            <h3 className="text-xs font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-              سياقك النشط لدى لمّاح
-            </h3>
-          </div>
-          {memberGoals.length === 0 ? (
-            <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">لا توجد أهداف مسجلة بعد.</p>
-          ) : (
-            <ul className="space-y-2 divide-y divide-[var(--cxa-ink-text)]/8 dark:divide-[var(--cxa-gold)]/10">
-              {memberGoals.map((g) => (
-                <li key={g.id} className="pt-2 first:pt-0">
-                  <p className="text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                    {g.title}
-                  </p>
-                  <p className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5 line-clamp-1">
-                    {g.topics.join(' · ')}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
 
-        <div className="lammah-card rounded-[var(--cxa-radius-md)] p-4 space-y-2.5">
-          <h3 className="text-xs font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">أوامر سريعة</h3>
-          <div className="space-y-1.5">
-            {SCENARIO_CARDS.map((card) => (
-              <button
-                key={card.id}
-                type="button"
-                disabled={loading}
-                onClick={() => handleSend(card.prompt)}
-                className="w-full text-right p-2.5 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] hover:bg-[var(--cxa-mist)]/60 dark:hover:bg-[var(--cxa-ink)] hover:border-[var(--cxa-indigo)]/35 dark:hover:border-[var(--cxa-indigo)]/45 text-[11px] font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] leading-relaxed transition-colors disabled:opacity-50"
-              >
-                {card.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      </aside>
     </div>
   );
 }

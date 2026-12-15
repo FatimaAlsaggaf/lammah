@@ -441,13 +441,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           {children}
         </main>
 
-        {/* Quiet Demo Attribution Footer */}
-        <footer className="border-t border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10 bg-[var(--cxa-mist)]/30 dark:bg-[var(--cxa-ink)]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-28 lg:mb-0 transition-colors">
-          <div className="mx-auto max-w-[1220px] text-center text-[12px] leading-relaxed text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)]">
-            لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · البيانات المعروضة تجريبية لأغراض التقييم.
-          </div>
-        </footer>
-
         {/* Five-item floating glass navigation (iOS-inspired). Account and extras remain in the menu. */}
         <nav
           aria-label="التنقل السريع للجوال"
