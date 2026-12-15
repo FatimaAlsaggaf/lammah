@@ -1,5 +1,5 @@
-import React, { useMemo, useState };
-import { motion, useReducedMotion } from 'motion/react' from 'react';
+import React, { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Award, Crown, Info, Trophy } from 'lucide-react';
 import type { LammahDatabase } from '../types/domain';
 import { getParticipationLeaderboard, isLeaderboardVisible } from '../services/analytics';

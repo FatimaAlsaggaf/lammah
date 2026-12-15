@@ -141,7 +141,7 @@ export function AdminGamificationPage() {
                 إعدادات نقاط المشاركة
               </h3>
               <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5">
-                يمكن للإدارة ضبط القيم وفق سياسة النقاط المعتمدة.
+                يمكن للإدارة ضبط القيم، وتُعتمد سياسة النقاط قبل التطبيق الفعلي.
               </p>
             </div>
           </div>
