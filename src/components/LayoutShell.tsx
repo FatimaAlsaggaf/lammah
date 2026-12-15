@@ -120,7 +120,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] select-none transition-colors">
+    <div className="lammah-sidebar flex flex-col h-full text-[var(--cxa-ink-text)] select-none transition-colors">
       {/* Brand Header */}
       <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10">
         <div className="flex items-center gap-3 min-w-0">
@@ -160,7 +160,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
             onClick={() => handleSelectRole('admin')}
             className={`px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-all whitespace-nowrap ${
               role === 'admin'
-                ? 'bg-[var(--cxa-ink)] dark:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm'
+                ? 'bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm'
                 : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]'
             }`}
           >
@@ -260,27 +260,24 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     setMobileMenuOpen(false);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative min-h-11 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[var(--cxa-radius-sm)] text-[15px] font-medium transition-colors text-right ${
+                  data-nav-item={item.id}
+                  className={`lammah-sidebar-link group relative min-h-11 w-full flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--cxa-radius-md)] text-[15px] font-medium transition-colors text-right ${
                     active
-                      ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-white)] font-semibold'
-                      : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/45 dark:hover:bg-[var(--cxa-ink)]'
+                      ? 'text-white font-semibold'
+                      : 'text-[var(--cxa-ink-text)] hover:text-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo-soft)]/35'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="member-nav-indicator"
                       transition={LAMMAH_SPRING}
-                      className="absolute inset-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/75 dark:bg-[var(--cxa-indigo)]/22 border border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/45"
+                      className="lammah-sidebar-active-indicator absolute inset-0 rounded-[var(--cxa-radius-md)]"
                     />
                   )}
-                  <span className="relative flex items-center gap-3 min-w-0">
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        active
-                          ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]'
-                          : 'text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]'
-                      }`}
-                    />
+                  <span className="relative flex items-center gap-2.5 min-w-0">
+                    <span className="lammah-sidebar-icon relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--cxa-radius-sm)]">
+                      <Icon className="h-[19px] w-[19px] shrink-0" />
+                    </span>
                     <span className="min-w-0 whitespace-normal break-words text-right leading-snug">{item.label}</span>
                   </span>
                 </button>
@@ -298,27 +295,24 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     setMobileMenuOpen(false);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative min-h-11 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[var(--cxa-radius-sm)] text-[15px] font-medium transition-colors text-right ${
+                  data-nav-item={item.id}
+                  className={`lammah-sidebar-link group relative min-h-11 w-full flex items-center justify-between gap-3 px-3 py-2 rounded-[var(--cxa-radius-md)] text-[15px] font-medium transition-colors text-right ${
                     active
-                      ? 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] font-semibold'
-                      : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/45 dark:hover:bg-[var(--cxa-ink)]'
+                      ? 'text-white font-semibold'
+                      : 'text-[var(--cxa-ink-text)] hover:text-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo-soft)]/35'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="admin-nav-indicator"
                       transition={LAMMAH_SPRING}
-                      className="absolute inset-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/80 dark:bg-[var(--cxa-indigo)]/18 border border-[var(--cxa-amber-text)]/30 dark:border-[var(--cxa-amber-text)]/45"
+                      className="lammah-sidebar-active-indicator absolute inset-0 rounded-[var(--cxa-radius-md)]"
                     />
                   )}
-                  <span className="relative flex items-center gap-3 min-w-0">
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        active
-                          ? 'text-[var(--cxa-amber-text)] dark:text-[var(--cxa-amber-text)]'
-                          : 'text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]'
-                      }`}
-                    />
+                  <span className="relative flex items-center gap-2.5 min-w-0">
+                    <span className="lammah-sidebar-icon relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--cxa-radius-sm)]">
+                      <Icon className="h-[19px] w-[19px] shrink-0" />
+                    </span>
                     <span className="min-w-0 whitespace-normal break-words text-right leading-snug">{item.label}</span>
                   </span>
                   {item.badge !== undefined && (
@@ -450,19 +444,20 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           {(role === 'member' ? mobileQuickMemberNav : mobileQuickAdminNav).map((item) => {
             const Icon = item.icon;
             const active = role === 'member' ? memberRoute === item.id : adminRoute === item.id;
-            const accent = role === 'member' ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]' : 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]';
+            const accent = 'text-[var(--cxa-indigo)]';
             return (
               <button
                 key={item.id}
                 type="button"
+                data-nav-item={item.id}
                 onClick={() => {
                   if (role === 'member') setMemberRoute(item.id as MemberRoute);
                   else setAdminRoute(item.id as AdminRoute);
                 }}
                 aria-current={active ? 'page' : undefined}
                 className={[
-                  'group relative flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-[var(--cxa-radius-lg)] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)]',
-                  active ? accent : 'text-[var(--cxa-indigo)] hover:text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] dark:hover:text-white',
+                  'lammah-mobile-tab group relative flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-[var(--cxa-radius-lg)] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)]',
+                  active ? accent : 'text-[var(--cxa-indigo)] hover:text-[var(--cxa-indigo-hover)]',
                 ].join(' ')}
               >
                 {active && (
@@ -470,8 +465,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     layoutId={role === 'member' ? 'mobile-member-glass-indicator' : 'mobile-admin-glass-indicator'}
                     transition={LAMMAH_SPRING}
                     className={role === 'member'
-                      ? 'absolute inset-0 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-[var(--cxa-surface)]/95 shadow-[0_3px_12px_rgba(61,61,150,0.10)] dark:border-[var(--cxa-indigo)]/20 dark:bg-[var(--cxa-indigo)]/80'
-                      : 'absolute inset-0 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-amber-text)]/15 bg-[var(--cxa-surface)]/95 shadow-sm dark:border-[var(--cxa-line)]/20 dark:bg-[var(--cxa-error-soft)]/75'}
+                      ? 'absolute inset-0 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-[var(--cxa-indigo-soft)]/65 shadow-[0_3px_12px_rgba(61,61,150,.08)]'
+                      : 'absolute inset-0 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-[var(--cxa-indigo-soft)]/65 shadow-[0_3px_12px_rgba(61,61,150,.08)]'}
                   />
                 )}
                 <Icon className="relative h-5 w-5 shrink-0" />
