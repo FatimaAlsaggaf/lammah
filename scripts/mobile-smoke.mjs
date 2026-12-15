@@ -53,6 +53,9 @@ try {
       body: getComputedStyle(document.body).backgroundColor,
     }));
     assert.equal(cxTokens.indigo, '#3D3D96', 'official CXA tokens must be loaded');
+    const ctaColor = await page.getByRole('button', { name: 'الدخول كتجربة عضو' })
+      .evaluate(el => getComputedStyle(el).backgroundColor);
+    assert.equal(ctaColor, 'rgb(154, 106, 30)', 'primary landing action must use the CXA amber token');
     assert(!await page.locator('html').evaluate(el => el.classList.contains('dark')), 'CXA default UI must be light');
     const entry = page.getByRole('button', { name: 'الدخول كتجربة عضو' });
     await entry.click();

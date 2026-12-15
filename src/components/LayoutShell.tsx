@@ -394,7 +394,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:inline text-xs font-medium text-[var(--cxa-slate)]">جمعية تجربة العميل · لمّاح</span>
+            <AssociationLogo className="!w-[120px] lg:hidden" />
+            <span className="hidden lg:inline text-xs font-medium text-[var(--cxa-slate)]">جمعية تجربة العميل · لمّاح</span>
 
 
           </div>

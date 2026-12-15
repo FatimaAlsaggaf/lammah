@@ -9,6 +9,14 @@
   --font-sans: var(--cxa-font-ar);
   --font-display: var(--cxa-font-ar);
   --font-mono: var(--cxa-font-mono);
+  --text-xs: var(--cxa-fs-overline);
+  --text-sm: var(--cxa-fs-caption);
+  --text-base: var(--cxa-fs-body);
+  --text-lg: var(--cxa-fs-h5);
+  --text-xl: var(--cxa-fs-h4);
+  --text-2xl: var(--cxa-fs-h3);
+  --text-3xl: var(--cxa-fs-h2);
+  --text-4xl: var(--cxa-fs-h1);
 
   --color-brand-cream: var(--cxa-paper);
   --color-brand-blue: var(--cxa-indigo);
