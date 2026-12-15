@@ -44,9 +44,19 @@ try {
     await checkWidth(page, 'landing ' + width);
     assert((await page.locator('.lammah-landing-gradient').evaluate(el => getComputedStyle(el).backgroundImage)).includes('radial-gradient'),
       'soft pastel brand gradient must render at ' + width);
-    await page.getByRole('button', { name: 'تفعيل الوضع الداكن' }).click();
-    assert(await page.locator('html').evaluate(el => el.classList.contains('dark')), 'dark mode toggle should work');
-    await page.getByRole('button', { name: 'تفعيل الوضع الفاتح' }).click();
+    const associationLogo = page.getByRole('img', { name: 'جمعية تجربة العميل' }).first();
+    await associationLogo.waitFor();
+    assert(await associationLogo.evaluate(img => img.complete && img.naturalWidth > 0),
+      'official CXA logo must load at ' + width);
+    const cxTokens = await page.evaluate(() => ({
+      indigo: getComputedStyle(document.documentElement).getPropertyValue('--cxa-indigo').trim().toUpperCase(),
+      body: getComputedStyle(document.body).backgroundColor,
+    }));
+    assert.equal(cxTokens.indigo, '#3D3D96', 'official CXA tokens must be loaded');
+    const ctaColor = await page.getByRole('button', { name: 'الدخول كتجربة عضو' })
+      .evaluate(el => getComputedStyle(el).backgroundColor);
+    assert.equal(ctaColor, 'rgb(154, 106, 30)', 'primary landing action must use the CXA amber token');
+    assert(!await page.locator('html').evaluate(el => el.classList.contains('dark')), 'CXA default UI must be light');
     const entry = page.getByRole('button', { name: 'الدخول كتجربة عضو' });
     await entry.click();
     const dialog = page.getByRole('dialog');

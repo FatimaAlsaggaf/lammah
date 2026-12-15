@@ -44,7 +44,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     prompt:
       'أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل، هل توجد ورشة مناسبة؟ وإذا لم توجد اقترحها للإدارة.',
     icon: Lightbulb,
-    accentClass: 'bg-[#FFE6D0]/80 dark:bg-[#FF5A00]/20 text-[#FF5A00]',
+    accentClass: 'bg-[var(--cxa-mist)]/80 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-amber-text)]',
   },
   {
     id: 'recommend-goals',
@@ -52,7 +52,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     subtitle: 'يقرأ أهدافك النشطة ويطابقها مع الفعاليات المنشورة مع توضيح السبب',
     prompt: 'حلّل أهدافي الحالية ورشّح لي أنسب 3 فرص متاحة مع سبب كل ترشيح.',
     icon: Compass,
-    accentClass: 'bg-[#2038E2]/12 dark:bg-[#2038E2]/25 text-[#2038E2] dark:text-[#007BFF]',
+    accentClass: 'bg-[var(--cxa-indigo)]/12 dark:bg-[var(--cxa-indigo)]/25 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]',
   },
   {
     id: 'register-consent',
@@ -60,7 +60,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     subtitle: 'يجهّز طلب تسجيل تجريبي في الديوانية، ولا ينفّذه إلا بعد موافقتك',
     prompt: 'أريد التسجيل في ديوانية قادة تجربة العميل، جهّز لي طلب التسجيل بعد موافقتي.',
     icon: ShieldCheck,
-    accentClass: 'bg-[#007BFF]/12 dark:bg-[#007BFF]/20 text-[#007BFF]',
+    accentClass: 'bg-[var(--cxa-indigo)]/12 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-indigo)]',
   },
   {
     id: 'unmet-needs',
@@ -68,7 +68,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
     subtitle: 'يحلّل الاهتمامات المشتركة لأعضاء الجمعية ويكشف الفجوات غير المغطاة',
     prompt: 'ما هي أبرز الاحتياجات غير الملباة لدى أعضاء الجمعية حاليًا؟',
     icon: Sparkles,
-    accentClass: 'bg-[#FFE6D0] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFE6D0]',
+    accentClass: 'bg-[var(--cxa-mist)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-gold)]',
   },
 ];
 
@@ -85,7 +85,7 @@ function renderFormattedText(text: string): React.ReactNode {
     }
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
       return (
-        <em key={i} className="not-italic text-[#524B44] dark:text-[#D8CFC6]">
+        <em key={i} className="not-italic text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)]">
           {part.slice(1, -1)}
         </em>
       );
@@ -239,17 +239,17 @@ export function AgentChatPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: LAMMAH_EASE }}
-        className="lammah-card rounded-[28px] relative overflow-hidden min-h-[640px] flex flex-col justify-between p-6 sm:p-10"
+        className="lammah-card rounded-[var(--cxa-radius-lg)] relative overflow-hidden min-h-[640px] flex flex-col justify-between p-6 sm:p-10"
       >
         <ArchitecturalGridPattern light className="dark:opacity-25" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-gradient-to-b from-[#FFE6D0]/50 via-[#2038E2]/8 to-transparent dark:from-[#2038E2]/20 dark:via-[#FF5A00]/10 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-gradient-to-b from-[var(--cxa-mist)]/50 via-[var(--cxa-indigo)]/8 to-transparent dark:from-[var(--cxa-indigo)]/20 dark:via-[var(--cxa-indigo)]/10 blur-3xl"
         />
 
         {/* Top Meta Bar */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 text-xs text-[#787067] dark:text-[#D8CFC6]">
-          <span className="font-semibold text-[#2038E2] dark:text-[#007BFF]">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">
+          <span className="font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
             وكيل لمّاح الذكي · Gemini Function Calling
           </span>
           <span>
@@ -264,10 +264,10 @@ export function AgentChatPage() {
               <LammahOrb state="idle" size="xl" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] tracking-tight text-balance">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] tracking-tight text-balance">
                 كيف أساعدك في رحلتك اليوم، {firstName}؟
               </h2>
-              <p className="text-sm sm:text-base text-[#524B44] dark:text-[#D8CFC6] max-w-xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] max-w-xl mx-auto leading-relaxed">
                 أحلّل أهدافك، أرشّح لك الفعاليات المتوافقة معها، أجهّز تسجيلك بعد موافقتك الصريحة،
                 وأرفع الاحتياجات المشتركة غير المغطاة كمقترحات تراجعها إدارة الجمعية.
               </p>
@@ -285,18 +285,18 @@ export function AgentChatPage() {
                   whileTap={{ scale: 0.985 }}
                   disabled={loading}
                   onClick={() => handleSend(card.prompt)}
-                  className="text-right p-4 sm:p-5 rounded-2xl bg-[#FFFAF5] dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 hover:border-[#2038E2] dark:hover:border-[#007BFF] hover:shadow-md transition-all flex items-start gap-3.5 group"
+                  className="text-right p-4 sm:p-5 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 hover:border-[var(--cxa-indigo)] dark:hover:border-[var(--cxa-indigo)] hover:shadow-md transition-all flex items-start gap-3.5 group"
                 >
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${card.accentClass}`}
+                    className={`w-10 h-10 rounded-[var(--cxa-radius-sm)] flex items-center justify-center shrink-0 ${card.accentClass}`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] group-hover:text-[#2038E2] dark:group-hover:text-[#007BFF] transition-colors leading-snug">
+                    <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] group-hover:text-[var(--cxa-indigo)] dark:group-hover:text-[var(--cxa-indigo)] transition-colors leading-snug">
                       {card.title}
                     </p>
-                    <p className="text-xs text-[#524B44] dark:text-[#D8CFC6] mt-1 leading-relaxed">
+                    <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1 leading-relaxed">
                       {card.subtitle}
                     </p>
                   </div>
@@ -311,9 +311,9 @@ export function AgentChatPage() {
           {errorMsg && (
             <div
               role="alert"
-              className="p-3.5 rounded-xl bg-[#FFE6D0]/70 dark:bg-[#FF5A00]/15 border border-[#FF5A00]/40 text-[#1A1A1A] dark:text-[#FFFAF5] text-xs flex items-center gap-2"
+              className="p-3.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/70 dark:bg-[var(--cxa-indigo)]/15 border border-[var(--cxa-amber-text)]/40 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-xs flex items-center gap-2"
             >
-              <AlertCircle className="w-4 h-4 text-[#FF5A00] shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[var(--cxa-amber-text)] shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -323,7 +323,7 @@ export function AgentChatPage() {
               e.preventDefault();
               handleSend();
             }}
-            className="p-2 rounded-2xl bg-[#FFFFFF] dark:bg-[#1A1A1A] border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 shadow-lg shadow-[#1A1A1A]/5 focus-within:border-[#2038E2] dark:focus-within:border-[#007BFF] transition-colors flex items-center gap-2"
+            className="p-2 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 shadow-lg shadow-[var(--cxa-ink-text)]/5 focus-within:border-[var(--cxa-indigo)] dark:focus-within:border-[var(--cxa-indigo)] transition-colors flex items-center gap-2"
           >
             <input
               type="text"
@@ -332,21 +332,21 @@ export function AgentChatPage() {
               disabled={loading}
               aria-label="اكتب رسالتك لوكيل لمّاح"
               placeholder="اكتب هدفك أو اسأل لمّاح عن أي فعالية أو مبادرة جديدة..."
-              className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none min-w-0"
+              className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] placeholder:text-[var(--cxa-slate)] dark:placeholder:text-[var(--cxa-slate)] focus:outline-none min-w-0"
             />
             <motion.button
               type="submit"
               whileTap={{ scale: 0.96 }}
               disabled={loading || !input.trim()}
               aria-label="إرسال الرسالة"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-sm font-semibold hover:bg-[#192EC2] disabled:opacity-45 shadow-sm transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold hover:bg-[var(--cxa-indigo)] disabled:opacity-45 shadow-sm transition-all whitespace-nowrap shrink-0"
             >
               <Send className="w-4 h-4" />
               <span>إرسال</span>
             </motion.button>
           </form>
 
-          <p className="text-[11px] text-center text-[#787067] dark:text-[#9E958C]">
+          <p className="text-[11px] text-center text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
             حوكمة لمّاح: لا تسجيل تلقائي بدون موافقتك الصريحة · يعتمد فقط على بيانات النموذج الفعلية ·
             المقترحات تُراجع من الإدارة قبل النشر
           </p>
@@ -359,16 +359,16 @@ export function AgentChatPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Main Conversational Stream */}
-      <section className="lg:col-span-9 lammah-card rounded-[24px] flex flex-col min-h-[620px] max-h-[80vh] overflow-hidden">
+      <section className="lg:col-span-9 lammah-card rounded-[var(--cxa-radius-lg)] flex flex-col min-h-[620px] max-h-[80vh] overflow-hidden">
         {/* Refined Header Bar */}
-        <div className="px-5 py-3.5 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFE6D0]/35 dark:bg-[#1E1E1E] flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 bg-[var(--cxa-mist)]/35 dark:bg-[var(--cxa-ink)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <LammahOrb state={loading ? 'thinking' : 'idle'} size="sm" />
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
+              <h2 className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] truncate">
                 وكيل لمّاح الذكي
               </h2>
-              <p className="text-[11px] text-[#524B44] dark:text-[#D8CFC6] truncate">
+              <p className="text-[11px] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] truncate">
                 {loading
                   ? 'يحلّل أهدافك ويبحث في قاعدة الفرص عبر الأدوات الفعلية...'
                   : 'جلسة تفاعلية تستخدم بيانات النموذج الفعلية وأدوات البحث والتحليل'}
@@ -386,7 +386,7 @@ export function AgentChatPage() {
                   setRole('admin');
                   setAdminRoute('proposals');
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#FFE6D0] dark:bg-[#FF5A00]/20 text-[#FF5A00] text-xs font-semibold hover:opacity-85 inline-flex items-center gap-1 whitespace-nowrap transition-opacity"
+                className="px-3 py-1.5 rounded-lg bg-[var(--cxa-mist)] dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-amber-text)] text-xs font-semibold hover:opacity-85 inline-flex items-center gap-1 whitespace-nowrap transition-opacity"
               >
                 <span>معاينة المقترح في الإدارة</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -396,7 +396,7 @@ export function AgentChatPage() {
               type="button"
               onClick={handleResetChatView}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 bg-[#FFFFFF] dark:bg-[#2B2B2B] text-[#524B44] dark:text-[#D8CFC6] text-xs font-medium hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/15 bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] text-xs font-medium hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">محادثة جديدة</span>
@@ -423,23 +423,23 @@ export function AgentChatPage() {
                   transition={{ duration: 0.25, ease: LAMMAH_EASE }}
                   className={`flex flex-col ${isUser ? 'items-start' : 'items-end'}`}
                 >
-                  <span className="text-[11px] font-medium text-[#787067] dark:text-[#9E958C] mb-1.5 px-1">
+                  <span className="text-[11px] font-medium text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mb-1.5 px-1">
                     {isUser ? activeMember.fullName : 'وكيل لمّاح الذكي'}
                   </span>
                   <div
-                    className={`max-w-[94%] sm:max-w-[84%] rounded-2xl px-4 sm:px-5 py-3.5 text-sm leading-relaxed whitespace-pre-line ${
+                    className={`max-w-[94%] sm:max-w-[84%] rounded-[var(--cxa-radius-md)] px-4 sm:px-5 py-3.5 text-sm leading-relaxed whitespace-pre-line ${
                       isUser
-                        ? 'bg-[#2038E2] text-[#FFFAF5] shadow-sm'
-                        : 'bg-[#FFE6D0]/35 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 text-[#1A1A1A] dark:text-[#FFFAF5]'
+                        ? 'bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm'
+                        : 'bg-[var(--cxa-mist)]/35 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]'
                     }`}
                   >
                     {renderFormattedText(msg.content)}
 
                     {/* Interactive In-Chat Opportunity Recommendation Cards */}
                     {!isUser && recommendedOpps.length > 0 && (
-                      <div className="mt-4 pt-3.5 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 space-y-2.5">
-                        <p className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF] flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FF5A00]" />
+                      <div className="mt-4 pt-3.5 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 space-y-2.5">
+                        <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 shrink-0 text-[var(--cxa-amber-text)]" />
                           <span>الفرص المرشّحة المرتبطة برد الوكيل:</span>
                         </p>
                         <div className="space-y-2.5">
@@ -453,20 +453,20 @@ export function AgentChatPage() {
                             return (
                               <div
                                 key={`${msg.id}-rec-${opp.id}`}
-                                className="rounded-xl bg-[#FFFFFF] dark:bg-[#1E1E1E] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                                className="rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                               >
                                 <div className="min-w-0">
-                                  <p className="text-[11px] text-[#787067] dark:text-[#D8CFC6]">
-                                    <span className="font-semibold text-[#2038E2] dark:text-[#007BFF]">
+                                  <p className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">
+                                    <span className="font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
                                       {opp.category}
                                     </span>{' '}
                                     · <span className="tabular-nums">{opp.date}</span> ·{' '}
                                     {opp.attendanceMode}
                                   </p>
-                                  <p className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5 truncate">
+                                  <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5 truncate">
                                     {opp.title}
                                   </p>
-                                  <p className="text-xs text-[#524B44] dark:text-[#9E958C] mt-0.5 truncate">
+                                  <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-slate)] mt-0.5 truncate">
                                     {opp.location}
                                   </p>
                                 </div>
@@ -474,7 +474,7 @@ export function AgentChatPage() {
                                   <button
                                     type="button"
                                     onClick={() => openOpportunityById(opp.id)}
-                                    className="px-3 py-1.5 rounded-lg border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 bg-[#FFFAF5] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-xs font-medium hover:bg-[#FFE6D0]/55 dark:hover:bg-[#333333] transition-colors whitespace-nowrap"
+                                    className="px-3 py-1.5 rounded-lg border border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/15 bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-xs font-medium hover:bg-[var(--cxa-mist)]/55 dark:hover:bg-[var(--cxa-ink)] transition-colors whitespace-nowrap"
                                   >
                                     عرض التفاصيل
                                   </button>
@@ -487,7 +487,7 @@ export function AgentChatPage() {
                                           `جهّز لي طلب التسجيل التجريبي في "${opp.title}" بعد موافقتي.`
                                         )
                                       }
-                                      className="px-3 py-1.5 rounded-lg bg-[#2038E2] text-[#FFFAF5] text-xs font-semibold hover:bg-[#192EC2] disabled:opacity-50 transition-colors whitespace-nowrap"
+                                      className="px-3 py-1.5 rounded-lg bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-indigo)] disabled:opacity-50 transition-colors whitespace-nowrap"
                                     >
                                       تجهيز التسجيل
                                     </button>
@@ -509,30 +509,30 @@ export function AgentChatPage() {
                       <motion.div
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mt-4 p-4 rounded-xl bg-[#FFFFFF] dark:bg-[#1E1E1E] border border-[#2038E2]/30 dark:border-[#007BFF]/40 space-y-3 shadow-sm"
+                        className="mt-4 p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] border border-[var(--cxa-indigo)]/30 dark:border-[var(--cxa-indigo)]/40 space-y-3 shadow-sm"
                       >
                         <div className="flex items-start gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-[#FFE6D0] dark:bg-[#2038E2]/25 text-[#2038E2] dark:text-[#007BFF] flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-[var(--cxa-mist)] dark:bg-[var(--cxa-indigo)]/25 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] flex items-center justify-center shrink-0">
                             <ShieldCheck className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF]">
+                            <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
                               طلب موافقة صريحة قبل التنفيذ — تسجيل تجريبي
                             </p>
-                            <h4 className="text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
+                            <h4 className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
                               {msg.pendingAction.opportunityTitle}
                             </h4>
                           </div>
                         </div>
-                        <div className="text-xs text-[#524B44] dark:text-[#D8CFC6] space-y-1">
+                        <div className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] space-y-1">
                           <p className="flex items-center gap-1.5 tabular-nums">
-                            <CalendarDays className="w-3.5 h-3.5 text-[#787067]" />
+                            <CalendarDays className="w-3.5 h-3.5 text-[var(--cxa-slate)]" />
                             <span>{msg.pendingAction.opportunityDate}</span>
                             <span>·</span>
                             <span>{msg.pendingAction.attendanceMode}</span>
                           </p>
                           <p className="flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-[#787067]" />
+                            <MapPin className="w-3.5 h-3.5 text-[var(--cxa-slate)]" />
                             <span>{msg.pendingAction.opportunityLocation}</span>
                           </p>
                         </div>
@@ -548,7 +548,7 @@ export function AgentChatPage() {
                                   msg.pendingAction!.opportunityId
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-xs font-semibold hover:bg-[#192EC2] transition-colors"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-indigo)] transition-colors"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>أوافق على التسجيل التجريبي</span>
@@ -556,7 +556,7 @@ export function AgentChatPage() {
                             <button
                               type="button"
                               onClick={() => handleCancelPendingAction(msg.id)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-[#FFFAF5] dark:bg-[#2B2B2B] text-[#1A1A1A] dark:text-[#FFFAF5] text-xs font-medium hover:bg-[#FFE6D0]/40 dark:hover:bg-[#333333]"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-xs font-medium hover:bg-[var(--cxa-mist)]/40 dark:hover:bg-[var(--cxa-ink)]"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>إلغاء الطلب</span>
@@ -576,7 +576,7 @@ export function AgentChatPage() {
                         )}
 
                         {msg.pendingActionStatus === 'cancelled' && (
-                          <p className="text-xs text-[#787067] dark:text-[#9E958C] pt-1">
+                          <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] pt-1">
                             تم إلغاء الطلب بناءً على رغبتك ولم يتم التسجيل.
                           </p>
                         )}
@@ -585,14 +585,14 @@ export function AgentChatPage() {
 
                     {/* Collapsible Executed Tools Trace */}
                     {!isUser && msg.executedTools && msg.executedTools.length > 0 && (
-                      <div className="mt-3.5 pt-3 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12">
+                      <div className="mt-3.5 pt-3 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
                         <button
                           type="button"
                           onClick={() => toggleToolsTrace(msg.id)}
-                          className="w-full flex items-center justify-between gap-2 text-[11px] font-semibold text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] transition-colors"
+                          className="w-full flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] transition-colors"
                         >
                           <span className="flex items-center gap-1.5">
-                            <Wrench className="w-3.5 h-3.5 text-[#FF5A00]" />
+                            <Wrench className="w-3.5 h-3.5 text-[var(--cxa-amber-text)]" />
                             <span>
                               نفّذ الوكيل {msg.executedTools.length} أدوات فعلية على البيانات
                             </span>
@@ -615,9 +615,9 @@ export function AgentChatPage() {
                               {msg.executedTools.map((tool, idx) => (
                                 <li
                                   key={`${msg.id}-tool-${idx}`}
-                                  className="text-xs text-[#524B44] dark:text-[#D8CFC6] flex items-start gap-1.5"
+                                  className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] flex items-start gap-1.5"
                                 >
-                                  <span className="font-mono text-[11px] text-[#2038E2] dark:text-[#007BFF] shrink-0">
+                                  <span className="font-mono text-[11px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0">
                                     {tool.name}
                                   </span>
                                   <span aria-hidden="true">·</span>
@@ -648,9 +648,9 @@ export function AgentChatPage() {
           {errorMsg && (
             <div
               role="alert"
-              className="p-4 rounded-xl bg-[#FFE6D0]/70 dark:bg-[#FF5A00]/15 border border-[#FF5A00]/40 text-[#1A1A1A] dark:text-[#FFFAF5] text-sm flex items-start gap-2.5"
+              className="p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/70 dark:bg-[var(--cxa-indigo)]/15 border border-[var(--cxa-amber-text)]/40 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-sm flex items-start gap-2.5"
             >
-              <AlertCircle className="w-5 h-5 text-[#FF5A00] shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-[var(--cxa-amber-text)] shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold">تعذر إكمال طلب الوكيل الذكي</p>
                 <p className="text-xs mt-1 leading-relaxed">{errorMsg}</p>
@@ -667,7 +667,7 @@ export function AgentChatPage() {
             e.preventDefault();
             handleSend();
           }}
-          className="p-3.5 sm:p-4 border-t border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFFFFF] dark:bg-[#232323] flex items-center gap-2.5"
+          className="p-3.5 sm:p-4 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] flex items-center gap-2.5"
         >
           <input
             type="text"
@@ -676,14 +676,14 @@ export function AgentChatPage() {
             disabled={loading}
             aria-label="اكتب رسالتك لوكيل لمّاح"
             placeholder="اكتب متابعتك أو اطلب من لمّاح تنفيذ خطوة أخرى..."
-            className="flex-1 rounded-xl border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 bg-[#FFFAF5] dark:bg-[#1A1A1A] px-4 py-2.5 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF] disabled:opacity-60 min-w-0"
+            className="flex-1 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/15 bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] px-4 py-2.5 text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] placeholder:text-[var(--cxa-slate)] dark:placeholder:text-[var(--cxa-slate)] focus:outline-none focus:ring-2 focus:ring-[var(--cxa-indigo)] dark:focus:ring-[var(--cxa-indigo)] disabled:opacity-60 min-w-0"
           />
           <motion.button
             type="submit"
             whileTap={{ scale: 0.96 }}
             disabled={loading || !input.trim()}
             aria-label="إرسال الرسالة"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2038E2] text-[#FFFAF5] text-sm font-semibold hover:bg-[#192EC2] disabled:opacity-50 shadow-sm transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold hover:bg-[var(--cxa-indigo)] disabled:opacity-50 shadow-sm transition-all whitespace-nowrap shrink-0"
           >
             <Send className="w-4 h-4" />
             <span className="hidden sm:inline">إرسال</span>
@@ -693,23 +693,23 @@ export function AgentChatPage() {
 
       {/* Compact Context Rail */}
       <aside className="lg:col-span-3 space-y-4">
-        <div className="lammah-card rounded-2xl p-4 space-y-3">
+        <div className="lammah-card rounded-[var(--cxa-radius-md)] p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <Target className="w-4 h-4 text-[#2038E2] dark:text-[#007BFF] shrink-0" />
-            <h3 className="text-xs font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+            <Target className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0" />
+            <h3 className="text-xs font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
               سياقك النشط لدى لمّاح
             </h3>
           </div>
           {memberGoals.length === 0 ? (
-            <p className="text-xs text-[#787067] dark:text-[#9E958C]">لا توجد أهداف مسجلة بعد.</p>
+            <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">لا توجد أهداف مسجلة بعد.</p>
           ) : (
-            <ul className="space-y-2 divide-y divide-[#1A1A1A]/8 dark:divide-[#FFE6D0]/10">
+            <ul className="space-y-2 divide-y divide-[var(--cxa-ink-text)]/8 dark:divide-[var(--cxa-gold)]/10">
               {memberGoals.map((g) => (
                 <li key={g.id} className="pt-2 first:pt-0">
-                  <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#FFFAF5]">
+                  <p className="text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                     {g.title}
                   </p>
-                  <p className="text-[11px] text-[#787067] dark:text-[#9E958C] mt-0.5 line-clamp-1">
+                  <p className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5 line-clamp-1">
                     {g.topics.join(' · ')}
                   </p>
                 </li>
@@ -718,8 +718,8 @@ export function AgentChatPage() {
           )}
         </div>
 
-        <div className="lammah-card rounded-2xl p-4 space-y-2.5">
-          <h3 className="text-xs font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">أوامر سريعة</h3>
+        <div className="lammah-card rounded-[var(--cxa-radius-md)] p-4 space-y-2.5">
+          <h3 className="text-xs font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">أوامر سريعة</h3>
           <div className="space-y-1.5">
             {SCENARIO_CARDS.map((card) => (
               <button
@@ -727,7 +727,7 @@ export function AgentChatPage() {
                 type="button"
                 disabled={loading}
                 onClick={() => handleSend(card.prompt)}
-                className="w-full text-right p-2.5 rounded-xl border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFFAF5] dark:bg-[#2B2B2B] hover:bg-[#FFE6D0]/60 dark:hover:bg-[#333333] hover:border-[#2038E2]/35 dark:hover:border-[#007BFF]/45 text-[11px] font-medium text-[#1A1A1A] dark:text-[#FFFAF5] leading-relaxed transition-colors disabled:opacity-50"
+                className="w-full text-right p-2.5 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] hover:bg-[var(--cxa-mist)]/60 dark:hover:bg-[var(--cxa-ink)] hover:border-[var(--cxa-indigo)]/35 dark:hover:border-[var(--cxa-indigo)]/45 text-[11px] font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] leading-relaxed transition-colors disabled:opacity-50"
               >
                 {card.title}
               </button>

@@ -159,8 +159,8 @@ export function AnimatedCounter({
 export function AnimatedProgressBar({
   percent,
   heightClass = 'h-2',
-  trackClass = 'bg-[#FFE6D0]/70 dark:bg-[#2F2C29]',
-  fillClass = 'bg-gradient-to-l from-[#2038E2] to-[#007BFF]',
+  trackClass = 'bg-[var(--cxa-mist)]/70 dark:bg-[var(--cxa-ink)]',
+  fillClass = 'bg-gradient-to-l from-[var(--cxa-indigo)] to-[var(--cxa-indigo)]',
 }: {
   percent: number;
   heightClass?: string;
@@ -190,13 +190,13 @@ export function RadialRingProgress({
   percent,
   size = 64,
   strokeWidth = 6,
-  trackColor = 'rgba(26, 26, 26, 0.12)',
+  trackColor = 'rgba(35,34,78, 0.12)',
   gradientId = 'lammahRing',
-  fromColor = '#2038E2',
-  toColor = '#007BFF',
+  fromColor = 'var(--cxa-indigo)',
+  toColor = 'var(--cxa-indigo)',
   label,
   sublabel,
-  labelClassName = 'text-sm font-bold text-[#1A1A1A] dark:text-[#FFFAF5]',
+  labelClassName = 'text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]',
 }: {
   percent: number;
   size?: number;
@@ -267,7 +267,7 @@ export function RadialRingProgress({
             </span>
           )}
           {sublabel && (
-            <span className="text-[10px] text-[#787067] dark:text-[#D8CFC6] mt-0.5 leading-none">{sublabel}</span>
+            <span className="text-[10px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] mt-0.5 leading-none">{sublabel}</span>
           )}
         </div>
       )}
@@ -304,7 +304,7 @@ export function ArchitecturalGridPattern({
           <path
             d="M 32 0 L 0 0 0 32"
             fill="none"
-            stroke={light ? 'rgba(26, 26, 26, 0.05)' : 'rgba(255, 230, 208, 0.07)'}
+            stroke={light ? 'rgba(35,34,78, 0.05)' : 'rgba(255, 230, 208, 0.07)'}
             strokeWidth="1"
           />
         </pattern>
@@ -338,9 +338,9 @@ export function LammahOrb({
           ? 'w-20 h-20'
           : 'w-11 h-11';
   const radiusClass =
-    size === 'sm' ? 'rounded-xl' : size === 'md' ? 'rounded-2xl' : 'rounded-[22px]';
+    size === 'sm' ? 'rounded-[var(--cxa-radius-sm)]' : size === 'md' ? 'rounded-[var(--cxa-radius-md)]' : 'rounded-[var(--cxa-radius-lg)]';
   const innerRadius =
-    size === 'sm' ? 'rounded-[10px]' : size === 'md' ? 'rounded-[14px]' : 'rounded-[20px]';
+    size === 'sm' ? 'rounded-[var(--cxa-radius-sm)]' : size === 'md' ? 'rounded-[var(--cxa-radius-md)]' : 'rounded-[var(--cxa-radius-lg)]';
 
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${dims}`}>
@@ -359,7 +359,7 @@ export function LammahOrb({
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className={`absolute -inset-1.5 ${radiusClass} bg-gradient-to-tr from-[#2038E2]/45 via-[#007BFF]/40 to-[#FF5A00]/35 blur-md`}
+        className={`absolute -inset-1.5 ${radiusClass} bg-gradient-to-tr from-[var(--cxa-indigo)]/45 via-[var(--cxa-indigo)]/40 to-[var(--cxa-indigo)]/35 blur-md`}
       />
 
       {/* Precision orbital ring (visible on lg/xl) */}
@@ -391,9 +391,9 @@ export function LammahOrb({
           />
           <defs>
             <linearGradient id="lammahOrbitGrad" x1="0" y1="0" x2="88" y2="88">
-              <stop offset="0%" stopColor="#007BFF" />
-              <stop offset="55%" stopColor="#2038E2" />
-              <stop offset="100%" stopColor="#FF5A00" />
+              <stop offset="0%" stopColor="var(--cxa-indigo)" />
+              <stop offset="55%" stopColor="var(--cxa-indigo)" />
+              <stop offset="100%" stopColor="var(--cxa-amber-text)" />
             </linearGradient>
           </defs>
         </motion.svg>
@@ -413,14 +413,14 @@ export function LammahOrb({
             ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
             : { duration: 0.3 }
         }
-        className={`relative ${dims} ${radiusClass} bg-gradient-to-br from-[#007BFF]/80 via-[#2038E2]/90 to-[#FF5A00]/75 p-[1.5px] shadow-lg shadow-[#1A1A1A]/35`}
+        className={`relative ${dims} ${radiusClass} bg-gradient-to-br from-[var(--cxa-indigo)]/80 via-[var(--cxa-indigo)]/90 to-[var(--cxa-indigo)]/75 p-[1.5px] shadow-lg shadow-[var(--cxa-ink-text)]/35`}
       >
         <div
-          className={`w-full h-full ${innerRadius} bg-gradient-to-b from-[#232634] to-[#1A1A1A] flex items-center justify-center relative overflow-hidden`}
+          className={`w-full h-full ${innerRadius} bg-gradient-to-b from-[var(--cxa-ink)] to-[var(--cxa-ink)] flex items-center justify-center relative overflow-hidden`}
         >
           <div
             aria-hidden="true"
-            className="absolute -top-3 inset-x-0 h-6 bg-[#007BFF]/25 blur-md rounded-full"
+            className="absolute -top-3 inset-x-0 h-6 bg-[var(--cxa-indigo)]/25 blur-md rounded-full"
           />
           <motion.svg
             viewBox="0 0 28 28"
@@ -446,7 +446,7 @@ export function LammahOrb({
             />
             <path
               d="M14 7.8L16.8 12.1L14 19.4L11.2 12.1L14 7.8Z"
-              fill="#FFFAF5"
+              fill="var(--cxa-white)"
               fillOpacity="0.96"
             />
             <defs>
@@ -458,9 +458,9 @@ export function LammahOrb({
                 y2="25.5"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop stopColor="#007BFF" />
-                <stop offset="0.55" stopColor="#2038E2" />
-                <stop offset="1" stopColor="#FF5A00" />
+                <stop stopColor="var(--cxa-indigo)" />
+                <stop offset="0.55" stopColor="var(--cxa-indigo)" />
+                <stop offset="1" stopColor="var(--cxa-amber-text)" />
               </linearGradient>
             </defs>
           </motion.svg>
@@ -475,10 +475,10 @@ export function LammahOrb({
  */
 export function ThinkingSkeleton({ label }: { label: string }) {
   return (
-    <div className="lammah-card rounded-2xl p-4 space-y-3 max-w-md w-full">
+    <div className="lammah-card rounded-[var(--cxa-radius-md)] p-4 space-y-3 max-w-md w-full">
       <div className="flex items-center gap-3">
         <LammahOrb state="thinking" size="sm" />
-        <span className="text-xs font-semibold text-[#2038E2] dark:text-[#007BFF]">
+        <span className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
           {label}
         </span>
       </div>

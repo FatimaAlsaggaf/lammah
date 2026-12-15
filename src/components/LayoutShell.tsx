@@ -25,7 +25,7 @@ import { type AdminRoute, type MemberRoute, useLammah } from '../context/LammahC
 import { LAMMAH_EASE, LAMMAH_SPRING } from './motion/LammahMotion';
 import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
-import { SunMoonThemeToggle } from './SunMoonThemeToggle';
+import { AssociationLogo } from './AssociationLogo';
 
 interface NavItem<T extends string> {
   id: T;
@@ -43,8 +43,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   const {
     db,
     role,
-    theme,
-    toggleTheme,
     setRole,
     memberRoute,
     setMemberRoute,
@@ -122,34 +120,37 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#FFFDF9] dark:bg-[#161616] text-[#1A1A1A] dark:text-[#FFFAF5] select-none transition-colors">
+    <div className="flex flex-col h-full bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] select-none transition-colors">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10">
-        <BrandLogo />
+      <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10">
+        <div className="flex items-center gap-3 min-w-0">
+          <AssociationLogo className="!w-[120px]" />
+          <BrandLogo compact size="sm" />
+        </div>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
           aria-label="إغلاق القائمة الجانبية"
-          className="lg:hidden p-2 rounded-xl text-[#524B44] dark:text-[#D8CFC6] hover:bg-[#FFE6D0]/60 dark:hover:bg-[#2B2B2B]"
+          className="lg:hidden p-2 rounded-[var(--cxa-radius-sm)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:bg-[var(--cxa-mist)]/60 dark:hover:bg-[var(--cxa-ink)]"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* Demo account controls; five main routes live in the mobile dock. */}
-      <div className="px-4 pt-4 pb-4 border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 space-y-3">
+      <div className="px-4 pt-4 pb-4 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10 space-y-3">
         <div
           role="group"
           aria-label="تبديل نوع الحساب التجريبي"
-          className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FFE6D0]/55 dark:bg-[#232323] border border-[#1A1A1A]/8 dark:border-[#FFE6D0]/12"
+          className="grid grid-cols-2 gap-1 p-1 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/12"
         >
           <button
             type="button"
             onClick={() => handleSelectRole('member')}
             className={`px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-all whitespace-nowrap ${
               role === 'member'
-                ? 'bg-[#2038E2] text-[#FFFAF5] shadow-sm'
-                : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
+                ? 'bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm'
+                : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]'
             }`}
           >
             بوابة العضو
@@ -159,8 +160,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
             onClick={() => handleSelectRole('admin')}
             className={`px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-all whitespace-nowrap ${
               role === 'admin'
-                ? 'bg-[#1A1A1A] dark:bg-[#FF5A00] text-[#FFFAF5] shadow-sm'
-                : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
+                ? 'bg-[var(--cxa-ink)] dark:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm'
+                : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]'
             }`}
           >
             إدارة الجمعية
@@ -169,7 +170,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
 
         {role === 'member' && (
           <div ref={memberPickerRef} className="relative">
-            <span id="member-picker-label" className="mb-1.5 block text-[12px] font-medium text-[#524B44] dark:text-[#D8CFC6]">
+            <span id="member-picker-label" className="mb-1.5 block text-[12px] font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)]">
               حسابك
             </span>
             <button
@@ -179,24 +180,24 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               aria-expanded={memberPickerOpen}
               aria-controls="demo-member-list"
               onClick={() => setMemberPickerOpen((value) => !value)}
-              className={`flex w-full items-center gap-2.5 rounded-2xl border bg-white px-2.5 py-2.5 text-right shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2038E2] dark:bg-[#262626] ${memberPickerOpen ? 'border-[#2038E2] ring-2 ring-[#2038E2]/10 dark:border-[#8CA4FF]' : 'border-[#1A1A1A]/12 hover:border-[#2038E2]/45 dark:border-white/15'}`}
+              className={`flex w-full items-center gap-2.5 rounded-[var(--cxa-radius-md)] border bg-white px-2.5 py-2.5 text-right shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] ${memberPickerOpen ? 'border-[var(--cxa-indigo)] ring-2 ring-[var(--cxa-indigo)]/10 dark:border-[var(--cxa-indigo)]' : 'border-[var(--cxa-ink-text)]/12 hover:border-[var(--cxa-indigo)]/45 dark:border-white/15'}`}
             >
               <MemberAvatar memberId={activeMember.id} size="sm" />
               <span id="member-picker-value" className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">{activeMember.fullName}</span>
-                <span className="block truncate text-[11px] text-[#787067] dark:text-[#B8AAA0]">{activeMember.city} · عضو تجريبي</span>
+                <span className="block truncate text-[14px] font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{activeMember.fullName}</span>
+                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">{activeMember.city} · عضو تجريبي</span>
               </span>
-              <ChevronDown className={`h-4 w-4 shrink-0 text-[#63718B] transition-transform duration-200 ${memberPickerOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--cxa-indigo)] transition-transform duration-200 ${memberPickerOpen ? 'rotate-180' : ''}`} />
             </button>
             {memberPickerOpen && (
               <div
                 id="demo-member-list"
                 role="menu"
                 aria-label="قائمة حساب العضو"
-                className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-2xl border border-[#1A1A1A]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[#272727]"
+                className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[var(--cxa-ink)]"
               >
-                <button type="button" role="menuitem" onClick={() => { setMemberRoute('profile'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] font-semibold text-[#243A88] hover:bg-[#EEF2FF] dark:text-[#B7C8FF] dark:hover:bg-white/10"><User className="h-4 w-4" />الملف والأهداف</button>
-                <p className="border-t border-[#1A1A1A]/10 px-2.5 pb-1 pt-3 text-[11px] text-[#787067] dark:border-white/10 dark:text-[#C7BEB7]">تبديل العضو التجريبي</p>
+                <button type="button" role="menuitem" onClick={() => { setMemberRoute('profile'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"><User className="h-4 w-4" />الملف والأهداف</button>
+                <p className="border-t border-[var(--cxa-ink-text)]/10 px-2.5 pb-1 pt-3 text-[11px] text-[var(--cxa-slate)] dark:border-white/10 dark:text-[var(--cxa-lavender)]">تبديل العضو التجريبي</p>
                 {db.members.map((m) => {
                   const selected = activeMember.id === m.id;
                   return (
@@ -206,7 +207,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                       role="menuitemradio"
                       aria-checked={selected}
                       onClick={() => { setActiveMemberId(m.id); setMemberPickerOpen(false); setMobileMenuOpen(false); }}
-                      className={`flex min-h-12 w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2038E2] ${selected ? 'bg-[#EAF0FF] text-[#2038E2] dark:bg-[#283660] dark:text-[#C8D6FF]' : 'text-[#1A1A1A] hover:bg-[#FFF3E8] dark:text-[#FFFAF5] dark:hover:bg-[#39302B]'}`}
+                      className={`flex min-h-12 w-full items-center gap-2.5 rounded-[var(--cxa-radius-sm)] px-2.5 py-2 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)] ${selected ? 'bg-[var(--cxa-surface)] text-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] dark:text-[var(--cxa-lavender)]' : 'text-[var(--cxa-ink-text)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-white)] dark:hover:bg-[var(--cxa-ink)]'}`}
                     >
                       <MemberAvatar memberId={m.id} size="sm" />
                       <span className="min-w-0 flex-1">
@@ -218,7 +219,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                   );
                 })}
                 {onReturnToLanding && (
-                  <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="mt-2 flex min-h-11 w-full items-center gap-2 rounded-xl border-t border-[#1A1A1A]/10 px-3 text-right text-[13px] font-semibold text-[#B23C42] hover:bg-[#FFF0F1] dark:border-white/10 dark:text-[#FFB4B6] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>
+                  <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="mt-2 flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] border-t border-[var(--cxa-ink-text)]/10 px-3 text-right text-[13px] font-semibold text-[var(--cxa-error-text)] hover:bg-[var(--cxa-surface)] dark:border-white/10 dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>
                 )}
               </div>
             )}
@@ -226,15 +227,15 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
         )}
         {role === 'admin' && (
           <div ref={memberPickerRef} className="relative">
-            <button type="button" aria-label="قائمة حساب الإدارة" aria-haspopup="menu" aria-expanded={memberPickerOpen} aria-controls="admin-account-menu" onClick={() => setMemberPickerOpen((v) => !v)} className="flex w-full items-center gap-2.5 rounded-2xl border border-[#1A1A1A]/10 bg-white px-3 py-3 text-right shadow-sm hover:border-[#2038E2]/40 focus-visible:ring-2 focus-visible:ring-[#2038E2] dark:border-white/15 dark:bg-[#262626]">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2038E2] text-white"><ShieldCheck className="h-4 w-4" /></span>
-              <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-bold">فريق إدارة الجمعية</span><span className="text-[11px] text-[#787067] dark:text-[#B8AAA0]">حساب إداري تجريبي</span></span>
-              <ChevronDown className={'h-4 w-4 text-[#63718B] transition-transform ' + (memberPickerOpen ? 'rotate-180' : '')} />
+            <button type="button" aria-label="قائمة حساب الإدارة" aria-haspopup="menu" aria-expanded={memberPickerOpen} aria-controls="admin-account-menu" onClick={() => setMemberPickerOpen((v) => !v)} className="flex w-full items-center gap-2.5 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white px-3 py-3 text-right shadow-sm hover:border-[var(--cxa-indigo)]/40 focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)] dark:border-white/15 dark:bg-[var(--cxa-ink)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-white"><ShieldCheck className="h-4 w-4" /></span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-bold">فريق إدارة الجمعية</span><span className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">حساب إداري تجريبي</span></span>
+              <ChevronDown className={'h-4 w-4 text-[var(--cxa-indigo)] transition-transform ' + (memberPickerOpen ? 'rotate-180' : '')} />
             </button>
             {memberPickerOpen && (
-              <div id="admin-account-menu" role="menu" aria-label="خيارات حساب الإدارة" className="absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-2xl border border-[#1A1A1A]/10 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[#272727]">
-                <button type="button" role="menuitem" onClick={() => { setAdminRoute('settings'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] hover:bg-[#EEF2FF] dark:hover:bg-white/10"><Settings className="h-4 w-4" />إعدادات الإدارة</button>
-                {onReturnToLanding && <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-right text-[13px] font-semibold text-[#B23C42] hover:bg-[#FFF0F1] dark:text-[#FFB4B6] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>}
+              <div id="admin-account-menu" role="menu" aria-label="خيارات حساب الإدارة" className="absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[var(--cxa-ink)]">
+                <button type="button" role="menuitem" onClick={() => { setAdminRoute('settings'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] hover:bg-[var(--cxa-surface)] dark:hover:bg-white/10"><Settings className="h-4 w-4" />إعدادات الإدارة</button>
+                {onReturnToLanding && <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] font-semibold text-[var(--cxa-error-text)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>}
               </div>
             )}
           </div>
@@ -244,7 +245,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       {/* Navigation Links with smooth spring indicator */}
       <nav aria-label={mobileMenuOpen ? 'خيارات إضافية' : 'التنقل الرئيسي'} className="min-h-0 flex-1 overflow-y-auto px-3 py-4 space-y-1">
         {mobileMenuOpen && (
-          <p className="px-3.5 pb-2 text-[12px] font-bold text-[#787067] dark:text-[#B0A9A2]">المزيد</p>
+          <p className="px-3.5 pb-2 text-[12px] font-bold text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">المزيد</p>
         )}
         {role === 'member'
           ? (mobileMenuOpen ? memberNav.slice(5) : memberNav).map((item) => {
@@ -259,25 +260,25 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     setMobileMenuOpen(false);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative min-h-11 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition-colors text-right ${
+                  className={`relative min-h-11 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[var(--cxa-radius-sm)] text-[15px] font-medium transition-colors text-right ${
                     active
-                      ? 'text-[#2038E2] dark:text-[#FFFAF5] font-semibold'
-                      : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] hover:bg-[#FFE6D0]/45 dark:hover:bg-[#232323]'
+                      ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-white)] font-semibold'
+                      : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/45 dark:hover:bg-[var(--cxa-ink)]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="member-nav-indicator"
                       transition={LAMMAH_SPRING}
-                      className="absolute inset-0 rounded-xl bg-[#FFE6D0]/75 dark:bg-[#2038E2]/22 border border-[#2038E2]/25 dark:border-[#007BFF]/45"
+                      className="absolute inset-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/75 dark:bg-[var(--cxa-indigo)]/22 border border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/45"
                     />
                   )}
                   <span className="relative flex items-center gap-3 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         active
-                          ? 'text-[#2038E2] dark:text-[#007BFF]'
-                          : 'text-[#787067] dark:text-[#9E958C]'
+                          ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]'
+                          : 'text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]'
                       }`}
                     />
                     <span className="min-w-0 whitespace-normal break-words text-right leading-snug">{item.label}</span>
@@ -297,31 +298,31 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     setMobileMenuOpen(false);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative min-h-11 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition-colors text-right ${
+                  className={`relative min-h-11 w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[var(--cxa-radius-sm)] text-[15px] font-medium transition-colors text-right ${
                     active
-                      ? 'text-[#1A1A1A] dark:text-[#FFFAF5] font-semibold'
-                      : 'text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5] hover:bg-[#FFE6D0]/45 dark:hover:bg-[#232323]'
+                      ? 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] font-semibold'
+                      : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/45 dark:hover:bg-[var(--cxa-ink)]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="admin-nav-indicator"
                       transition={LAMMAH_SPRING}
-                      className="absolute inset-0 rounded-xl bg-[#FFE6D0]/80 dark:bg-[#FF5A00]/18 border border-[#FF5A00]/30 dark:border-[#FF5A00]/45"
+                      className="absolute inset-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/80 dark:bg-[var(--cxa-indigo)]/18 border border-[var(--cxa-amber-text)]/30 dark:border-[var(--cxa-amber-text)]/45"
                     />
                   )}
                   <span className="relative flex items-center gap-3 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         active
-                          ? 'text-[#FF5A00] dark:text-[#FF5A00]'
-                          : 'text-[#787067] dark:text-[#9E958C]'
+                          ? 'text-[var(--cxa-amber-text)] dark:text-[var(--cxa-amber-text)]'
+                          : 'text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]'
                       }`}
                     />
                     <span className="min-w-0 whitespace-normal break-words text-right leading-snug">{item.label}</span>
                   </span>
                   {item.badge !== undefined && (
-                    <span className="relative text-[13px] font-mono tabular-nums font-bold text-[#FFFAF5] bg-[#FF5A00] px-2 py-0.5 rounded-md shrink-0">
+                    <span className="relative text-[13px] font-mono tabular-nums font-bold text-[var(--cxa-white)] bg-[var(--cxa-indigo)] px-2 py-0.5 rounded-md shrink-0">
                       {item.badge}
                     </span>
                   )}
@@ -335,9 +336,9 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   );
 
   return (
-    <div className="min-h-screen flex lammah-workspace-bg text-[#1A1A1A] dark:text-[#FFFAF5] transition-colors">
+    <div className="min-h-screen flex lammah-workspace-bg text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] transition-colors">
       {/* Desktop Fixed Studio Sidebar */}
-      <aside className="hidden lg:block w-[264px] shrink-0 sticky top-0 h-screen border-l border-[#1A1A1A]/10 dark:border-[#FFE6D0]/10">
+      <aside className="hidden lg:block w-[264px] shrink-0 sticky top-0 h-screen border-l border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/10">
         {sidebarContent}
       </aside>
 
@@ -350,7 +351,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-[#1A1A1A]/65 backdrop-blur-xs"
+              className="fixed inset-0 bg-[var(--cxa-ink)]/65 backdrop-blur-xs"
               onClick={() => setMobileMenuOpen(false)}
             />
             <motion.aside
@@ -369,31 +370,32 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Contextual Top Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[#FFFAF5]/90 dark:bg-[#1A1A1A]/90 backdrop-blur-md border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
+        <header className="sticky top-0 z-30 h-16 bg-[var(--cxa-paper)]/90 dark:bg-[var(--cxa-ink)]/90 backdrop-blur-md border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="فتح القائمة الجانبية"
-              className="lg:hidden min-h-11 min-w-11 p-2 -mr-2 rounded-xl text-[#1A1A1A] dark:text-[#FFFAF5] hover:bg-[#FFE6D0]/60 dark:hover:bg-[#2B2B2B]"
+              className="lg:hidden min-h-11 min-w-11 p-2 -mr-2 rounded-[var(--cxa-radius-sm)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/60 dark:hover:bg-[var(--cxa-ink)]"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-[15px] min-w-0">
-              <span className="text-[#787067] dark:text-[#D8CFC6] hidden sm:inline whitespace-nowrap">
+              <span className="text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] hidden sm:inline whitespace-nowrap">
                 {role === 'member' ? 'بوابة العضو' : 'لوحة إدارة الجمعية'}
               </span>
-              <span className="text-[#1A1A1A]/25 dark:text-[#FFE6D0]/25 hidden sm:inline" aria-hidden="true">
+              <span className="text-[var(--cxa-ink-text)]/25 dark:text-[var(--cxa-gold)]/25 hidden sm:inline" aria-hidden="true">
                 /
               </span>
-              <h1 className="text-[15px] sm:text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5] truncate">
+              <h1 className="text-[15px] sm:text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] truncate">
                 {currentTitle}
               </h1>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <SunMoonThemeToggle theme={theme} onToggle={toggleTheme} />
+            <AssociationLogo className="!w-[120px] lg:hidden" />
+            <span className="hidden lg:inline text-xs font-medium text-[var(--cxa-slate)]">جمعية تجربة العميل · لمّاح</span>
 
 
           </div>
@@ -410,14 +412,14 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ duration: 0.22, ease: LAMMAH_EASE }}
-              className="fixed bottom-18 lg:bottom-5 left-4 right-4 sm:right-auto sm:left-5 z-50 max-w-md bg-[#1A1A1A] dark:bg-[#2B2B2B] text-[#FFFAF5] px-4 py-3.5 rounded-2xl shadow-xl border border-[#FFE6D0]/20 flex items-center gap-3"
+              className="fixed bottom-18 lg:bottom-5 left-4 right-4 sm:right-auto sm:left-5 z-50 max-w-md bg-[var(--cxa-ink)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-white)] px-4 py-3.5 rounded-[var(--cxa-radius-md)] shadow-xl border border-[var(--cxa-gold)]/20 flex items-center gap-3"
             >
               <CheckCircle2
                 className={`w-5 h-5 shrink-0 ${
                   toast.tone === 'error'
-                    ? 'text-[#FF5A00]'
+                    ? 'text-[var(--cxa-amber-text)]'
                     : toast.tone === 'info'
-                      ? 'text-[#007BFF]'
+                      ? 'text-[var(--cxa-indigo)]'
                       : 'text-emerald-400'
                 }`}
               />
@@ -426,7 +428,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                 type="button"
                 onClick={dismissToast}
                 aria-label="إغلاق الإشعار"
-                className="text-[#D8CFC6] hover:text-[#FFFAF5] p-1 shrink-0"
+                className="text-[var(--cxa-lavender)] hover:text-[var(--cxa-white)] p-1 shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -440,8 +442,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
         </main>
 
         {/* Quiet Demo Attribution Footer */}
-        <footer className="border-t border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10 bg-[#FFE6D0]/30 dark:bg-[#161616]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-28 lg:mb-0 transition-colors">
-          <div className="mx-auto max-w-[1220px] text-center text-[12px] leading-relaxed text-[#524B44] dark:text-[#D8CFC6]">
+        <footer className="border-t border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10 bg-[var(--cxa-mist)]/30 dark:bg-[var(--cxa-ink)]/80 px-4 sm:px-6 lg:px-8 py-4 mt-auto mb-28 lg:mb-0 transition-colors">
+          <div className="mx-auto max-w-[1220px] text-center text-[12px] leading-relaxed text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)]">
             لمّاح — نموذج أولي لجمعية تجربة العميل السعودية · البيانات المعروضة تجريبية لأغراض التقييم.
           </div>
         </footer>
@@ -449,13 +451,13 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
         {/* Five-item floating glass navigation (iOS-inspired). Account and extras remain in the menu. */}
         <nav
           aria-label="التنقل السريع للجوال"
-          className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-3 right-3 z-40 mx-auto grid h-[74px] max-w-[450px] grid-cols-5 items-stretch gap-1 overflow-hidden rounded-[27px] border border-white/85 bg-white/[0.78] p-1.5 shadow-[0_16px_46px_-16px_rgba(17,30,80,0.35),0_2px_12px_rgba(17,30,80,0.12)] backdrop-blur-[26px] backdrop-saturate-150 dark:border-white/20 dark:bg-[#1B2233]/[0.86] lg:hidden"
+          className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-3 right-3 z-40 mx-auto grid h-[74px] max-w-[450px] grid-cols-5 items-stretch gap-1 overflow-hidden rounded-[var(--cxa-radius-lg)] border border-white/85 bg-white/[0.78] p-1.5 shadow-[0_16px_46px_-16px_rgba(17,30,80,0.35),0_2px_12px_rgba(17,30,80,0.12)] backdrop-blur-[26px] backdrop-saturate-150 dark:border-white/20 dark:bg-[var(--cxa-ink)]/[0.86] lg:hidden"
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent dark:via-white/50" />
           {(role === 'member' ? mobileQuickMemberNav : mobileQuickAdminNav).map((item) => {
             const Icon = item.icon;
             const active = role === 'member' ? memberRoute === item.id : adminRoute === item.id;
-            const accent = role === 'member' ? 'text-[#2038E2] dark:text-[#C4D6FF]' : 'text-[#C35319] dark:text-[#FFD0B5]';
+            const accent = role === 'member' ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]' : 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]';
             return (
               <button
                 key={item.id}
@@ -466,8 +468,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                 }}
                 aria-current={active ? 'page' : undefined}
                 className={[
-                  'group relative flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-[19px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#2038E2]',
-                  active ? accent : 'text-[#667187] hover:text-[#283D82] dark:text-[#AEBAD1] dark:hover:text-white',
+                  'group relative flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-[var(--cxa-radius-lg)] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)]',
+                  active ? accent : 'text-[var(--cxa-indigo)] hover:text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] dark:hover:text-white',
                 ].join(' ')}
               >
                 {active && (
@@ -475,8 +477,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     layoutId={role === 'member' ? 'mobile-member-glass-indicator' : 'mobile-admin-glass-indicator'}
                     transition={LAMMAH_SPRING}
                     className={role === 'member'
-                      ? 'absolute inset-0 rounded-[19px] border border-[#2038E2]/15 bg-[#E9EEFF]/95 shadow-[0_3px_12px_rgba(32,56,226,0.10)] dark:border-[#7C9DFF]/20 dark:bg-[#35436D]/80'
-                      : 'absolute inset-0 rounded-[19px] border border-[#FF5A00]/15 bg-[#FFF0E4]/95 shadow-sm dark:border-[#FFAE70]/20 dark:bg-[#573A32]/75'}
+                      ? 'absolute inset-0 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-[var(--cxa-surface)]/95 shadow-[0_3px_12px_rgba(61,61,150,0.10)] dark:border-[var(--cxa-indigo)]/20 dark:bg-[var(--cxa-indigo)]/80'
+                      : 'absolute inset-0 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-amber-text)]/15 bg-[var(--cxa-surface)]/95 shadow-sm dark:border-[var(--cxa-line)]/20 dark:bg-[var(--cxa-error-soft)]/75'}
                   />
                 )}
                 <Icon className="relative h-5 w-5 shrink-0" />

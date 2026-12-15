@@ -26,27 +26,27 @@ const NOTE_META: Record<
   liked: {
     label: 'أعجبني',
     cardClass:
-      'bg-[#F0F7FF] dark:bg-[#1D2835] border-[#007BFF]/25 dark:border-[#007BFF]/35',
-    tapeClass: 'bg-[#007BFF]/45 dark:bg-[#007BFF]/55',
-    accentText: 'text-[#144CA8] dark:text-[#66B2FF]',
+      'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/35',
+    tapeClass: 'bg-[var(--cxa-indigo)]/45 dark:bg-[var(--cxa-indigo)]/55',
+    accentText: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]',
     icon: Heart,
     placeholder: 'شاركنا تجربة أو ورشة أو خدمة أعجبتك في الجمعية...',
   },
   suggest: {
     label: 'أقترح',
     cardClass:
-      'bg-[#FFF4EA] dark:bg-[#2B241E] border-[#E8C9AD] dark:border-[#FFE6D0]/22',
-    tapeClass: 'bg-[#2038E2]/45 dark:bg-[#2038E2]/60',
-    accentText: 'text-[#2038E2] dark:text-[#FFE6D0]',
+      'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-line)] dark:border-[var(--cxa-gold)]/22',
+    tapeClass: 'bg-[var(--cxa-indigo)]/45 dark:bg-[var(--cxa-indigo)]/60',
+    accentText: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-gold)]',
     icon: Lightbulb,
     placeholder: 'ما الفكرة أو الورشة أو التحسين الذي تقترحه للجمعية؟',
   },
   issue: {
     label: 'واجهتني مشكلة',
     cardClass:
-      'bg-[#FFF1EA] dark:bg-[#2D201A] border-[#FF5A00]/28 dark:border-[#FF5A00]/38',
-    tapeClass: 'bg-[#FF5A00]/55 dark:bg-[#FF5A00]/65',
-    accentText: 'text-[#C24100] dark:text-[#FF8A4C]',
+      'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-error-soft)] border-[var(--cxa-amber-text)]/28 dark:border-[var(--cxa-amber-text)]/38',
+    tapeClass: 'bg-[var(--cxa-indigo)]/55 dark:bg-[var(--cxa-indigo)]/65',
+    accentText: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]',
     icon: AlertTriangle,
     placeholder: 'صف التحدي أو نقطة الاحتكاك التي واجهتها لتعالجها الإدارة...',
   },
@@ -110,14 +110,14 @@ export function StickyNotesBoardPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#2038E2] dark:text-[#66B2FF]">
+          <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
             مساحة تعبير خاصة ومباشرة مع إدارة الجمعية
           </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-[#FFFAF5] mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
             مساحة أفكاري | الملاحظات اللاصقة
           </h2>
-          <p className="text-sm text-[#524B44] dark:text-[#D8CFC6] mt-1 flex items-center gap-1.5 flex-wrap">
-            <Lock className="w-3.5 h-3.5 text-[#787067] dark:text-[#9E958C] shrink-0" />
+          <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1 flex items-center gap-1.5 flex-wrap">
+            <Lock className="w-3.5 h-3.5 text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] shrink-0" />
             <span>
               مساحة تشبه ورق الأفكار الحقيقي؛ اسحب الدبوس لترتيب أوراقك على الكمبيوتر، وانقر مرتين لتعديلها.
             </span>
@@ -129,7 +129,7 @@ export function StickyNotesBoardPage() {
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => openNewComposer('suggest')}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm shadow-[#2038E2]/25 transition-all whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold shadow-sm shadow-[var(--cxa-indigo)]/25 transition-all whitespace-nowrap shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>إضافة ملاحظة جديدة</span>
@@ -139,14 +139,14 @@ export function StickyNotesBoardPage() {
       {/* Studio Whiteboard Frame with Integrated Toolbar */}
       <section
         aria-label="مساحة بطاقات الملاحظات"
-        className="lammah-card rounded-[26px] overflow-hidden"
+        className="lammah-card rounded-[var(--cxa-radius-lg)] overflow-hidden"
       >
         {/* Integrated Board Toolbar */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 bg-[#FFFDF9] dark:bg-[#1E1E1E] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div
             role="group"
             aria-label="تصفية ملاحظاتك حسب النوع"
-            className="flex items-center gap-1 p-1 bg-[#FFE6D0]/45 dark:bg-[#2B2B2B] border border-[#1A1A1A]/10 dark:border-[#FFE6D0]/15 rounded-xl w-fit max-w-full overflow-x-auto"
+            className="flex items-center gap-1 p-1 bg-[var(--cxa-mist)]/45 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/15 rounded-[var(--cxa-radius-sm)] w-fit max-w-full overflow-x-auto"
           >
             {(
               [
@@ -173,15 +173,15 @@ export function StickyNotesBoardPage() {
                   onClick={() => setFilterType(tab.id)}
                   className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'text-[#1A1A1A] dark:text-[#FFFAF5]'
-                      : 'text-[#524B44] dark:text-[#9E958C] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]'
+                      ? 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]'
+                      : 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-slate)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="sticky-filter-pill"
                       transition={LAMMAH_SPRING}
-                      className="absolute inset-0 rounded-lg bg-white dark:bg-[#232323] shadow-sm border border-[#1A1A1A]/8 dark:border-[#FFE6D0]/12"
+                      className="absolute inset-0 rounded-lg bg-white dark:bg-[var(--cxa-ink)] shadow-sm border border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/12"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -214,17 +214,17 @@ export function StickyNotesBoardPage() {
         <div className="lammah-paper-board min-h-[400px] p-5 sm:p-8 overflow-hidden">
           {visibleNotes.length === 0 ? (
             <div className="h-[320px] flex flex-col items-center justify-center text-center">
-              <p className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]">
+              <p className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 لوحتك جاهزة لأول بطاقة ملاحظة
               </p>
-              <p className="text-sm text-[#524B44] dark:text-[#9E958C] mt-1 max-w-md">
+              <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-slate)] mt-1 max-w-md">
                 أضف ما أعجبك في فعاليات الجمعية، أو اقترح موضوعًا جديدًا، أو بلّغ عن أي نقطة احتكاك
                 بسرعة.
               </p>
               <button
                 type="button"
                 onClick={() => openNewComposer('suggest')}
-                className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold shadow-sm transition-colors"
+                className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold shadow-sm transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>أضف أول ملاحظة</span>
@@ -261,19 +261,19 @@ export function StickyNotesBoardPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="sticky-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1A1A1A]/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--cxa-ink)]/70 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.25, ease: LAMMAH_EASE }}
-              className="bg-[#FFFAF5] dark:bg-[#232323] border border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 rounded-[24px] w-full max-w-lg overflow-hidden shadow-2xl"
+              className="bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/15 rounded-[var(--cxa-radius-lg)] w-full max-w-lg overflow-hidden shadow-2xl"
             >
-              <div className="px-6 py-4 border-b border-[#1A1A1A]/10 dark:border-[#FFE6D0]/12 flex items-center justify-between">
+              <div className="px-6 py-4 border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 flex items-center justify-between">
                 <h3
                   id="sticky-modal-title"
-                  className="text-base font-bold text-[#1A1A1A] dark:text-[#FFFAF5]"
+                  className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]"
                 >
                   {editingNote ? 'تعديل بطاقة الملاحظة' : 'إضافة ملاحظة جديدة'}
                 </h3>
@@ -282,7 +282,7 @@ export function StickyNotesBoardPage() {
 
               <form onSubmit={handleSaveNote} className="p-6 space-y-4">
                 <div>
-                  <span className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-2">
+                  <span className="block text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-2">
                     نوع الملاحظة
                   </span>
                   <div className="grid grid-cols-3 gap-2">
@@ -296,10 +296,10 @@ export function StickyNotesBoardPage() {
                           type="button"
                           onClick={() => setNoteType(t)}
                           aria-pressed={active}
-                          className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-semibold transition-all ${
+                          className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-[var(--cxa-radius-sm)] border text-xs font-semibold transition-all ${
                             active
-                              ? `${meta.cardClass} ${meta.accentText} ring-2 ring-[#2038E2]/30 dark:ring-[#007BFF]/35`
-                              : 'bg-white dark:bg-[#2B2B2B] border-[#1A1A1A]/12 dark:border-[#FFE6D0]/15 text-[#524B44] dark:text-[#D8CFC6] hover:bg-[#FFE6D0]/35 dark:hover:bg-[#323232]'
+                              ? `${meta.cardClass} ${meta.accentText} ring-2 ring-[var(--cxa-indigo)]/30 dark:ring-[var(--cxa-indigo)]/35`
+                              : 'bg-white dark:bg-[var(--cxa-ink)] border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/15 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:bg-[var(--cxa-mist)]/35 dark:hover:bg-[var(--cxa-ink)]'
                           }`}
                         >
                           <Icon className="w-4 h-4 shrink-0" />
@@ -313,7 +313,7 @@ export function StickyNotesBoardPage() {
                 <div>
                   <label
                     htmlFor="sticky-topic-input"
-                    className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1.5"
+                    className="block text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-1.5"
                   >
                     الموضوع أو الفعالية المرتبطة
                   </label>
@@ -323,14 +323,14 @@ export function StickyNotesBoardPage() {
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="مثال: الورش التطبيقية، التواصل المهني، تجربة البوابة..."
-                    className="w-full rounded-xl border border-[#1A1A1A]/15 dark:border-[#FFE6D0]/18 bg-white dark:bg-[#2B2B2B] px-3.5 py-2 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF]"
+                    className="w-full rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 bg-white dark:bg-[var(--cxa-ink)] px-3.5 py-2 text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] placeholder:text-[var(--cxa-slate)] dark:placeholder:text-[var(--cxa-slate)] focus:outline-none focus:ring-2 focus:ring-[var(--cxa-indigo)] dark:focus:ring-[var(--cxa-indigo)]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="sticky-content-input"
-                    className="block text-xs font-semibold text-[#524B44] dark:text-[#D8CFC6] mb-1.5"
+                    className="block text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-1.5"
                   >
                     نص الملاحظة
                   </label>
@@ -343,21 +343,21 @@ export function StickyNotesBoardPage() {
                       setContent(e.target.value);
                     }}
                     placeholder={NOTE_META[noteType].placeholder}
-                    className={`w-full rounded-xl border px-3.5 py-3 text-sm text-[#1A1A1A] dark:text-[#FFFAF5] placeholder:text-[#787067] dark:placeholder:text-[#9E958C] focus:outline-none focus:ring-2 focus:ring-[#2038E2] dark:focus:ring-[#007BFF] ${NOTE_META[noteType].cardClass}`}
+                    className={`w-full rounded-[var(--cxa-radius-sm)] border px-3.5 py-3 text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] placeholder:text-[var(--cxa-slate)] dark:placeholder:text-[var(--cxa-slate)] focus:outline-none focus:ring-2 focus:ring-[var(--cxa-indigo)] dark:focus:ring-[var(--cxa-indigo)] ${NOTE_META[noteType].cardClass}`}
                   />
                 </div>
 
                 {formError && (
                   <p
                     role="alert"
-                    className="text-xs text-[#C24100] dark:text-[#FF8A4C] bg-[#FFF1EA] dark:bg-[#FF5A00]/15 border border-[#FF5A00]/30 rounded-lg px-3 py-2"
+                    className="text-xs text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] bg-[var(--cxa-surface)] dark:bg-[var(--cxa-indigo)]/15 border border-[var(--cxa-amber-text)]/30 rounded-lg px-3 py-2"
                   >
                     {formError}
                   </p>
                 )}
 
                 <div className="flex items-center justify-between gap-3 pt-2">
-                  <span className="text-xs text-[#787067] dark:text-[#9E958C] flex items-center gap-1">
+                  <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] flex items-center gap-1">
                     <Lock className="w-3.5 h-3.5" />
                     <span>تُحفظ بشكل خاص للإدارة</span>
                   </span>
@@ -365,14 +365,14 @@ export function StickyNotesBoardPage() {
                     <button
                       type="button"
                       onClick={() => setComposerOpen(false)}
-                      className="px-4 py-2 text-sm font-medium text-[#524B44] dark:text-[#D8CFC6] hover:text-[#1A1A1A] dark:hover:text-[#FFFAF5]"
+                      className="px-4 py-2 text-sm font-medium text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)]"
                     >
                       إلغاء
                     </button>
                     <motion.button
                       type="submit"
                       whileTap={{ scale: 0.97 }}
-                      className="px-5 py-2 rounded-xl bg-[#2038E2] hover:bg-[#192EC2] text-[#FFFAF5] text-sm font-semibold transition-colors"
+                      className="px-5 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
                     >
                       {editingNote ? 'حفظ التعديل' : 'تثبيت على اللوحة'}
                     </motion.button>

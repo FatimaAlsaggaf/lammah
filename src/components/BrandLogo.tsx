@@ -26,21 +26,21 @@ export function BrandLogo({
         src={lammahLogoUrl}
         alt="شعار لمّاح"
         referrerPolicy="no-referrer"
-        className={`${iconDims} shrink-0 object-contain block select-none drop-shadow-[0_4px_8px_rgba(32,56,226,0.10)]`}
+        className={`${iconDims} shrink-0 object-contain block select-none `}
       />
 
       {!compact && (
         <div className="flex flex-col leading-none">
           <span
             className={`text-[25px] sm:text-[27px] font-bold tracking-tight whitespace-nowrap ${
-              onDark ? 'text-[#FFFAF5]' : 'text-[#1A1A1A] dark:text-[#FFFAF5]'
+              onDark ? 'text-[var(--cxa-white)]' : 'text-[var(--cxa-indigo)]'
             }`}
           >
             لمّاح
           </span>
           <span
             className={`text-[11px] font-medium whitespace-nowrap mt-0.5 ${
-              onDark ? 'text-[#FFE6D0]/85' : 'text-[#5C554E] dark:text-[#D6CEC6]'
+              onDark ? 'text-[var(--cxa-lavender)]' : 'text-[var(--cxa-slate)]'
             }`}
           >
             تجربة أعضاء الجمعية
