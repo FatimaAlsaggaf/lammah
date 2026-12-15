@@ -92,6 +92,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
   members: [
     {
       id: 'mem-1',
+      leaderboardOptIn: true, // Explicitly fictional demo ranking; live members must opt in.
       fullName: 'سارة العتيبي',
       jobTitle: 'أخصائية أولى تجربة عميل',
       organization: 'قطاع الخدمات المالية (تجريبي)',
@@ -106,6 +107,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
     },
     {
       id: 'mem-2',
+      leaderboardOptIn: true, // Explicitly fictional demo ranking; live members must opt in.
       fullName: 'عبدالله الغامدي',
       jobTitle: 'مدير تجربة المستفيد',
       organization: 'جهة خدمات رقمية (تجريبي)',
@@ -134,6 +136,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
     },
     {
       id: 'mem-4',
+      leaderboardOptIn: true, // Explicitly fictional demo ranking; live members must opt in.
       fullName: 'فهد الدوسري',
       jobTitle: 'مستشار تميز مؤسسي',
       organization: 'مكتب استشارات أعمال (تجريبي)',

@@ -70,6 +70,7 @@ interface LammahContextValue {
   setMemberRoute: (route: MemberRoute) => void;
   setAdminRoute: (route: AdminRoute) => void;
   setActiveMemberId: (memberId: string) => void;
+  setLeaderboardVisibility: (visible: boolean) => void;
   setOnboardingOpen: (open: boolean) => void;
   setFocusedOpportunityId: (id: string | null) => void;
   openOpportunityById: (opportunityId: string) => void;
@@ -215,6 +216,17 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     },
     [db, commitDb, showToast]
   );
+
+  const setLeaderboardVisibility = useCallback((visible: boolean) => {
+    const next = {
+      ...db,
+      members: db.members.map((member) =>
+        member.id === activeMember.id ? { ...member, leaderboardOptIn: visible } : member
+      ),
+    };
+    commitDb(next);
+    showToast(visible ? 'تمت الموافقة على إظهار اسمك في لوحة المتصدرين.' : 'لن يظهر اسمك في لوحة المتصدرين بعد الآن.', 'info');
+  }, [db, activeMember.id, commitDb, showToast]);
 
   const saveGoals = useCallback(
     (categories: GoalCategory[], customGoalText: string, topics: string[]) => {
@@ -413,6 +425,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       setMemberRoute,
       setAdminRoute,
       setActiveMemberId,
+      setLeaderboardVisibility,
       setOnboardingOpen,
       setFocusedOpportunityId,
       openOpportunityById,
@@ -451,6 +464,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       toast,
       setRole,
       setActiveMemberId,
+      setLeaderboardVisibility,
       openOpportunityById,
       askAgentWithPrompt,
       showToast,

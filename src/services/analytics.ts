@@ -16,6 +16,59 @@ export interface MemberBadgeTier {
   pointsRemaining: number;
 }
 
+
+// This display is derived from existing point transactions. No invented awards or rankings.
+export interface LeaderboardEntry {
+  memberId: string;
+  fullName: string;
+  points: number;
+  rank: number;
+}
+
+/** Legacy browser demos use fictional members. They are never real association identities. */
+const INITIAL_DEMO_LEADERBOARD_IDS = new Set(['mem-1', 'mem-2', 'mem-4']);
+
+export function isLeaderboardVisible(member: Member): boolean {
+  if (member.leaderboardOptIn !== undefined) return member.leaderboardOptIn;
+  return member.email.endsWith('@lammah.example') && INITIAL_DEMO_LEADERBOARD_IDS.has(member.id);
+}
+
+export function getParticipationLeaderboard(
+  db: LammahDatabase,
+  options: { lastDays?: number; now?: Date } = {}
+): LeaderboardEntry[] {
+  const now = options.now ?? new Date();
+  const start = options.lastDays && options.lastDays > 0
+    ? now.getTime() - options.lastDays * 24 * 60 * 60 * 1000
+    : null;
+  const pointTotals = new Map<string, number>();
+  for (const tx of db.pointsTransactions) {
+    if (!Number.isFinite(tx.points) || tx.points <= 0) continue;
+    if (start !== null) {
+      const date = Date.parse(tx.createdAt);
+      if (!Number.isFinite(date) || date < start || date > now.getTime()) continue;
+    }
+    pointTotals.set(tx.memberId, (pointTotals.get(tx.memberId) ?? 0) + tx.points);
+  }
+
+  const candidates = db.members
+    .filter((member) => isLeaderboardVisible(member) && (pointTotals.get(member.id) ?? 0) > 0)
+    .map((member) => ({
+      memberId: member.id,
+      fullName: member.fullName,
+      points: pointTotals.get(member.id) ?? 0,
+    }))
+    .sort((a, b) => b.points - a.points || a.fullName.localeCompare(b.fullName, 'ar') || a.memberId.localeCompare(b.memberId));
+
+  // Competition ranks: equal point totals share the same rank (1, 2, 2, 4).
+  return candidates.map((member, index) => ({
+    ...member,
+    rank: index > 0 && member.points === candidates[index - 1].points
+      ? candidates.findIndex((item) => item.points === member.points) + 1
+      : index + 1,
+  }));
+}
+
 export const BADGE_TIERS = [
   { level: 1, title: 'عضو مستكشف', minPoints: 0 },
   { level: 2, title: 'مشارك فاعل', minPoints: 25 },

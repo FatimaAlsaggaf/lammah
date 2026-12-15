@@ -4,6 +4,8 @@ import { INITIAL_DEMO_DATABASE } from '../data/seed';
 import {
   analyzeInterestAndUnmetNeeds,
   calculateMemberPoints,
+  getParticipationLeaderboard,
+  isLeaderboardVisible,
   computeAdminMetrics,
   getMemberBadgeTier,
   isRenewalEvaluationDue,
@@ -157,4 +159,42 @@ test('admin metrics compute dynamically from live data and renewal due window re
   );
   const updatedSara = db.members.find((m) => m.id === 'mem-1')!;
   assert.equal(updatedSara.onboardingCompleted, true);
+});
+
+
+test('leaderboard derives ranks from awarded points and preserves equal-point ties', () => {
+  const db = structuredClone(INITIAL_DEMO_DATABASE);
+  const ranking = getParticipationLeaderboard(db);
+  assert.deepEqual(ranking.map((m) => [m.memberId, m.points, m.rank]), [
+    ['mem-1', 25, 1],
+    ['mem-2', 20, 2],
+    ['mem-4', 20, 2],
+  ]);
+  // Changing registration status alone must not alter the ranking.
+  const afterRegistration = registerMemberForOpportunity(db, 'mem-3', 'opp-2', 'portal');
+  assert.deepEqual(getParticipationLeaderboard(afterRegistration.db), ranking);
+});
+
+test('leaderboard consent is opt-in for real accounts, revocable and does not leak hidden names', () => {
+  const db = structuredClone(INITIAL_DEMO_DATABASE);
+  const realMember = { ...db.members[0], id: 'real-1', email: 'member@example.com', fullName: 'اسم خاص', leaderboardOptIn: undefined };
+  db.members.push(realMember);
+  db.pointsTransactions.push({ id: 'real-points', memberId: 'real-1', ruleKey: 'event_attendance',
+    activityRefId: 'real-attendance', points: 99, reason: 'حضور معتمد', createdAt: '2026-11-20T10:00:00Z' });
+  assert.equal(isLeaderboardVisible(realMember), false);
+  assert.equal(getParticipationLeaderboard(db).some((m) => m.memberId === 'real-1'), false);
+  realMember.leaderboardOptIn = true;
+  assert.equal(getParticipationLeaderboard(db)[0].fullName, 'اسم خاص');
+  realMember.leaderboardOptIn = false;
+  assert.equal(getParticipationLeaderboard(db).some((m) => m.fullName === 'اسم خاص'), false);
+  db.members[0].leaderboardOptIn = false;
+  assert.equal(getParticipationLeaderboard(db).some((m) => m.memberId === 'mem-1'), false);
+});
+
+test('rolling 30-day leaderboard counts transaction dates, not the lifetime total', () => {
+  const db = structuredClone(INITIAL_DEMO_DATABASE);
+  const now = new Date('2026-12-15T12:00:00Z');
+  assert.deepEqual(getParticipationLeaderboard(db, { lastDays: 30, now }).map((m) => m.memberId),
+    ['mem-2', 'mem-4']);
+  assert.equal(getParticipationLeaderboard(db, { lastDays: 1, now }).length, 0);
 });

@@ -34,6 +34,8 @@ export interface Member {
   onboardingCompleted: boolean;
   interests: string[];
   isNewThisMonth: boolean;
+  /** Explicit consent to appear by name in the participation leaderboard. */
+  leaderboardOptIn?: boolean;
 }
 
 export type OpportunityCategory =
