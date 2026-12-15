@@ -334,51 +334,69 @@ export function LammahOrb({
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
   const reducedMotion = useReducedMotion();
-  const sizeMap = { sm: 36, md: 46, lg: 64, xl: 84 } as const;
-  const diameter = sizeMap[size];
-  const eyeWidth = Math.max(3.5, diameter * 0.08);
-  const eyeHeight = Math.max(6, diameter * 0.13);
+  const sizes = { sm: 36, md: 46, lg: 64, xl: 84 } as const;
+  const diameter = sizes[size];
+  const eyeWidth = Math.max(3.5, diameter * 0.078);
+  const eyeHeight = Math.max(6, diameter * 0.125);
   const gap = diameter * 0.15;
+  const thinking = state === 'thinking';
+
   return (
     <span
       role="img"
-      aria-label={state === 'thinking' ? 'لمّاح يحلّل طلبك' : state === 'success' ? 'لمّاح أكمل الإجراء' : 'مساعد لمّاح الذكي'}
+      aria-label={thinking ? 'لمّاح يحلّل طلبك' : state === 'success' ? 'لمّاح أكمل الإجراء' : 'مساعد لمّاح الذكي'}
       className="relative inline-flex shrink-0 items-center justify-center align-middle"
       style={{ width: diameter, height: diameter }}
     >
+      {/* Subtle breathing glow. Kept behind the orb to preserve legibility. */}
       <motion.span
         aria-hidden="true"
-        className="absolute inset-[-10%] rounded-full blur-md"
-        style={{ background: 'var(--cxa-indigo)', opacity: 0.18 }}
-        animate={reducedMotion ? undefined : { scale: state === 'thinking' ? [1, 1.22, 1] : [1, 1.07, 1] }}
-        transition={{ duration: state === 'thinking' ? 1.25 : 3.8, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-[-16%] rounded-full blur-lg"
+        style={{ background: 'var(--cxa-indigo)', opacity: 0.16 }}
+        animate={reducedMotion ? undefined : { scale: thinking ? [0.95, 1.3, 0.95] : [1, 1.16, 1], opacity: thinking ? [0.15, 0.28, 0.15] : [0.13, 0.2, 0.13] }}
+        transition={{ duration: thinking ? 1.6 : 3.5, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.span
         aria-hidden="true"
         className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full"
         style={{
-          background: 'radial-gradient(circle at 36% 24%, var(--cxa-lavender) 0%, var(--cxa-indigo) 54%, var(--cxa-ink) 100%)',
-          boxShadow: 'var(--cxa-e2), inset 0 0 0 1px rgba(255,255,255,.16)',
+          background: 'radial-gradient(circle at 34% 24%, color-mix(in srgb, var(--cxa-white) 75%, var(--cxa-lavender)) 0%, color-mix(in srgb, var(--cxa-lavender) 68%, var(--cxa-indigo)) 29%, var(--cxa-indigo) 76%, color-mix(in srgb, var(--cxa-indigo) 87%, var(--cxa-ink)) 100%)',
+          boxShadow: '0 9px 22px -10px rgba(61,61,150,.37), inset 0 1px 2px rgba(255,255,255,.32)',
         }}
-        animate={reducedMotion ? undefined : state === 'thinking' ? { scale: [1, 1.065, 1] } : state === 'success' ? { scale: [1, 1.08, 1] } : { y: [0, -1.5, 0] }}
-        transition={{ duration: state === 'thinking' ? 1.15 : 3.4, repeat: Infinity, ease: 'easeInOut' }}
+        animate={reducedMotion ? undefined : thinking
+          ? { y: [0, -3, 0], scale: [1, 1.055, 1], rotate: [0, -2, 0] }
+          : state === 'success'
+            ? { y: [0, -5, 0], scale: [1, 1.12, 1] }
+            : { y: [0, -3, 0, -1, 0], rotate: [0, -2, 0, 2, 0], scale: [1, 1.015, 1, 1.025, 1] }}
+        transition={{ duration: thinking ? 1.8 : state === 'success' ? 0.9 : 4.6, repeat: Infinity, ease: 'easeInOut' }}
       >
         <span
           aria-hidden="true"
-          className="absolute inset-0 rounded-full"
-          style={{ background: 'radial-gradient(ellipse at 29% 20%, rgba(255,255,255,.48), transparent 54%)' }}
+          className="pointer-events-none absolute inset-0 rounded-full"
+          style={{ background: 'radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.40), transparent 56%)' }}
         />
-        <span className="relative flex items-center justify-center" style={{ gap, transform: 'translateY(-7%)' }}>
+        <motion.span
+          className="relative flex items-center justify-center"
+          style={{ gap, transform: 'translateY(-5%)' }}
+          animate={reducedMotion ? undefined : { x: thinking ? [0, 1.2, 0, -1.2, 0] : [0, 0, 1, 0, -1, 0] }}
+          transition={{ duration: thinking ? 2.2 : 5.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
           {[0, 1].map((eye) => (
             <motion.span
               key={eye}
               className="block shrink-0 rounded-full bg-white"
-              style={{ width: eyeWidth, height: eyeHeight, boxShadow: '0 0 6px rgba(255,255,255,.38)' }}
-              animate={reducedMotion ? undefined : { scaleY: [1, 1, 1, 0.08, 1, 1] }}
-              transition={{ duration: state === 'thinking' ? 2.5 : 4.4, times: [0, 0.75, 0.87, 0.91, 0.96, 1], repeat: Infinity, delay: eye * 0.055 }}
+              style={{ width: eyeWidth, height: eyeHeight, boxShadow: '0 0 7px rgba(255,255,255,.45)', transformOrigin: 'center' }}
+              animate={reducedMotion ? undefined : { scaleY: [1, 1, 1, 0.09, 1, 1] }}
+              transition={{
+                duration: thinking ? 2.9 : 4.9,
+                times: [0, 0.73, 0.86, 0.89, 0.94, 1],
+                repeat: Infinity,
+                delay: eye * 0.035,
+                ease: 'easeInOut',
+              }}
             />
           ))}
-        </span>
+        </motion.span>
       </motion.span>
     </span>
   );

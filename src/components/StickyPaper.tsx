@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useDragControls } from 'motion/react';
+import { motion, useDragControls, useReducedMotion } from 'motion/react';
 import { AlertTriangle, GripVertical, Heart, Lightbulb, LockKeyhole, Pencil, Trash2 } from 'lucide-react';
 import type { StickyNote, StickyNoteType } from '../types/domain';
 import { LAMMAH_SPRING } from './motion/LammahMotion';
@@ -16,28 +16,24 @@ const PAPER: Record<StickyNoteType, {
   label: string;
   color: string;
   labelColor: string;
-  tape: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = {
   liked: {
     label: 'أعجبني',
-    color: 'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-line)] dark:border-[var(--cxa-line)]',
-    labelColor: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]',
-    tape: 'bg-[var(--cxa-surface)]/70',
+    color: 'lammah-note-liked',
+    labelColor: 'text-[var(--cxa-amber-text)]',
     icon: Heart,
   },
   suggest: {
     label: 'أقترح',
-    color: 'bg-[var(--cxa-mist)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-indigo)] dark:border-[var(--cxa-indigo)]',
-    labelColor: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]',
-    tape: 'bg-[var(--cxa-indigo)]/70',
+    color: 'lammah-note-suggest',
+    labelColor: 'text-[var(--cxa-indigo)]',
     icon: Lightbulb,
   },
   issue: {
     label: 'واجهتني مشكلة',
-    color: 'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-error-soft)] border-[var(--cxa-line)] dark:border-[var(--cxa-error-text)]',
-    labelColor: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-lavender)]',
-    tape: 'bg-[var(--cxa-surface)]/70',
+    color: 'lammah-note-issue',
+    labelColor: 'text-[var(--cxa-error-text)]',
     icon: AlertTriangle,
   },
 };
@@ -63,6 +59,7 @@ function readSavedPosition(key: string): NotePosition {
 
 export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyPaperProps) {
   const controls = useDragControls();
+  const reducedMotion = useReducedMotion();
   const [canDrag, setCanDrag] = useState(false);
   const storageKey = `lammah_note_position_${memberId}_${note.id}`;
   const [position, setPosition] = useState<NotePosition>(() =>
@@ -98,12 +95,12 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, scale: 0.94 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={reducedMotion ? false : { opacity: 0, scale: 0.92, rotate: tilt - 4 }}
+      animate={{ opacity: 1, scale: 1, rotate: tilt }}
       exit={{ opacity: 0, scale: 0.92 }}
-      whileHover={{ scale: 1.025, rotate: 0 }}
+      whileHover={reducedMotion ? undefined : { scale: 1.035, rotate: 0, y: position.y - 5 }}
       whileDrag={{ scale: 1.04, rotate: 0, zIndex: 12 }}
-      transition={LAMMAH_SPRING}
+      transition={{ ...LAMMAH_SPRING, delay: reducedMotion ? 0 : Math.min(index, 5) * 0.075 }}
       drag={canDrag}
       dragListener={false}
       dragControls={controls}
@@ -113,7 +110,7 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
       onDragEnd={handleDragEnd}
       onDoubleClick={onEdit}
       style={{ x: position.x, y: position.y, rotate: tilt }}
-      className={`lammah-paper-note ${paper.color} relative isolate flex h-full min-h-[250px] flex-col justify-between rounded-[var(--cxa-radius-sm)] border px-5 pb-4 pt-8 text-[var(--cxa-indigo)] dark:text-[var(--cxa-slate)]`}
+      className={`lammah-paper-note ${paper.color} relative isolate flex h-full min-h-[250px] flex-col justify-between rounded-[var(--cxa-radius-sm)] border px-5 pb-4 pt-8 text-[var(--cxa-ink-text)]`}
       aria-label={`ملاحظة ${paper.label}: ${note.topic || note.content.slice(0, 30)}`}
     >
       {index % 2 === 0 ? (
@@ -132,7 +129,7 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
           onPointerDown={(event) => { event.stopPropagation(); if (canDrag) controls.start(event); }}
           aria-label="اسحب اللاصق لترتيب الورقة"
           title={canDrag ? 'اسحب لترتيب الورقة' : 'ملاحظة مثبتة'}
-          className={`absolute -top-2 left-1/2 z-10 h-4 w-[72px] -translate-x-1/2 -rotate-3 cursor-grab rounded-[var(--cxa-radius-sm)] shadow-sm backdrop-blur-[2px] ${paper.tape}`}
+          className="lammah-note-tape absolute -top-2 left-1/2 z-10 h-4 w-[72px] -translate-x-1/2 -rotate-3 cursor-grab rounded-sm"
         />
       )}
 
