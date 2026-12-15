@@ -55,6 +55,7 @@ export function BrandIntroSplash() {
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
           />
           <div className="relative z-10 flex flex-col items-center gap-5 px-5 text-center">
+            <img src="/brand/cxa-logo-white.svg" alt="جمعية تجربة العميل" className="block w-[160px] h-auto object-contain" />
             <motion.div
               initial={reduced ? false : { opacity: 0, scale: 0.72, y: 26 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}

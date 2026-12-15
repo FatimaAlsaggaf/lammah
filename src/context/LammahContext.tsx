@@ -143,20 +143,8 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       return 'member';
     }
   });
-  const [hasManualThemePreference, setHasManualThemePreference] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const saved = window.localStorage.getItem('lammah_theme_mode');
-    return saved === 'dark' || saved === 'light';
-  });
-
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'light';
-    const saved = window.localStorage.getItem('lammah_theme_mode');
-    if (saved === 'dark' || saved === 'light') {
-      return saved;
-    }
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  // CXA's published digital guidelines currently specify a light-only interface.
+  const [theme] = useState<ThemeMode>('light');
   const [memberRoute, setMemberRoute] = useState<MemberRoute>('dashboard');
   const [adminRoute, setAdminRoute] = useState<AdminRoute>('overview');
   const [focusedOpportunityId, setFocusedOpportunityId] = useState<string | null>(null);
@@ -167,28 +155,11 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
   ]);
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-    }
-    if (typeof window !== 'undefined' && hasManualThemePreference) {
-      window.localStorage.setItem('lammah_theme_mode', theme);
-    }
-  }, [theme, hasManualThemePreference]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || hasManualThemePreference || !window.matchMedia) return;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = (event: MediaQueryListEvent) => {
-      setTheme(event.matches ? 'dark' : 'light');
-    };
-    mediaQuery.addEventListener('change', handleSystemChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemChange);
-  }, [hasManualThemePreference]);
-
-  const toggleTheme = useCallback(() => {
-    setHasManualThemePreference(true);
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    document.documentElement.classList.remove('dark');
+    window.localStorage.setItem('lammah_theme_mode', 'light');
   }, []);
+
+  const toggleTheme = useCallback(() => {}, []);
 
   const openOpportunityById = useCallback((opportunityId: string) => {
     setRoleState('member');

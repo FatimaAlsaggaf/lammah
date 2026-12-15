@@ -7,7 +7,7 @@ import {
 import type { ThemeMode } from '../context/LammahContext';
 import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
-import { SunMoonThemeToggle } from './SunMoonThemeToggle';
+import { AssociationLogo } from './AssociationLogo';
 
 interface LandingPageProps {
   theme: ThemeMode;
@@ -25,7 +25,7 @@ const stages = [
 ];
 
 export function LandingPage({
-  theme, onToggleTheme, memberId, memberName, onEnterMember, onEnterAdmin,
+  memberId, memberName, onEnterMember, onEnterAdmin,
 }: LandingPageProps) {
   const reducedMotion = useReducedMotion();
   // On the very first visit, let the existing splash leave before the ink starts.
@@ -39,10 +39,12 @@ export function LandingPage({
     <div dir="rtl" className="lammah-landing-gradient relative isolate min-h-[100dvh] overflow-x-clip text-[#1A1A1A] dark:text-[#FFFAF5]">
       <header className="sticky top-0 z-30 border-b border-white/50 bg-white/30 backdrop-blur-2xl dark:border-white/10 dark:bg-[#161820]/30">
         <div className="relative mx-auto flex h-[78px] w-full max-w-[1232px] items-center justify-between gap-3 px-4 sm:px-8">
-          <BrandLogo size="sm" />
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <SunMoonThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <div className="flex items-center gap-6 sm:gap-8 min-w-0">
+            <AssociationLogo />
+            <span aria-hidden="true" className="hidden sm:block h-8 w-px shrink-0 bg-[var(--cxa-line)]" />
+            <BrandLogo compact size="sm" />
           </div>
+          <span className="hidden sm:block text-sm font-medium text-[var(--cxa-slate)]">العضوية، رحلة قيمة</span>
         </div>
       </header>
 

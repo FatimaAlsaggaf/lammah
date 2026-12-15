@@ -25,7 +25,7 @@ import { type AdminRoute, type MemberRoute, useLammah } from '../context/LammahC
 import { LAMMAH_EASE, LAMMAH_SPRING } from './motion/LammahMotion';
 import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
-import { SunMoonThemeToggle } from './SunMoonThemeToggle';
+import { AssociationLogo } from './AssociationLogo';
 
 interface NavItem<T extends string> {
   id: T;
@@ -43,8 +43,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   const {
     db,
     role,
-    theme,
-    toggleTheme,
     setRole,
     memberRoute,
     setMemberRoute,
@@ -125,7 +123,10 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
     <div className="flex flex-col h-full bg-[#FFFDF9] dark:bg-[#161616] text-[#1A1A1A] dark:text-[#FFFAF5] select-none transition-colors">
       {/* Brand Header */}
       <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[#1A1A1A]/8 dark:border-[#FFE6D0]/10">
-        <BrandLogo />
+        <div className="flex items-center gap-3 min-w-0">
+          <AssociationLogo className="!w-[120px]" />
+          <BrandLogo compact size="sm" />
+        </div>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
@@ -393,7 +394,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <SunMoonThemeToggle theme={theme} onToggle={toggleTheme} />
+            <span className="hidden sm:inline text-xs font-medium text-[var(--cxa-slate)]">جمعية تجربة العميل · لمّاح</span>
 
 
           </div>
