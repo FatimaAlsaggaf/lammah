@@ -26,7 +26,7 @@ const NOTE_META: Record<
   liked: {
     label: 'أعجبني',
     cardClass:
-      'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/35',
+      'lammah-note-liked',
     tapeClass: 'bg-[var(--cxa-indigo)]/45 dark:bg-[var(--cxa-indigo)]/55',
     accentText: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]',
     icon: Heart,
@@ -35,7 +35,7 @@ const NOTE_META: Record<
   suggest: {
     label: 'أقترح',
     cardClass:
-      'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-line)] dark:border-[var(--cxa-gold)]/22',
+      'lammah-note-suggest',
     tapeClass: 'bg-[var(--cxa-indigo)]/45 dark:bg-[var(--cxa-indigo)]/60',
     accentText: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-gold)]',
     icon: Lightbulb,
@@ -44,7 +44,7 @@ const NOTE_META: Record<
   issue: {
     label: 'واجهتني مشكلة',
     cardClass:
-      'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-error-soft)] border-[var(--cxa-amber-text)]/28 dark:border-[var(--cxa-amber-text)]/38',
+      'lammah-note-issue',
     tapeClass: 'bg-[var(--cxa-indigo)]/55 dark:bg-[var(--cxa-indigo)]/65',
     accentText: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]',
     icon: AlertTriangle,
@@ -114,14 +114,9 @@ export function StickyNotesBoardPage() {
             مساحة تعبير خاصة ومباشرة مع إدارة الجمعية
           </p>
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
-            مساحة أفكاري | الملاحظات اللاصقة
+            لوحة أفكاري
           </h2>
-          <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1 flex items-center gap-1.5 flex-wrap">
-            <Lock className="w-3.5 h-3.5 text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] shrink-0" />
-            <span>
-              مساحة تشبه ورق الأفكار الحقيقي؛ اسحب الدبوس لترتيب أوراقك على الكمبيوتر، وانقر مرتين لتعديلها.
-            </span>
-          </p>
+          <p className="mt-1 text-sm text-[var(--cxa-slate)]">أفكارك وملاحظاتك، على ورق صغير يصنع أثرًا كبيرًا.</p>
         </div>
 
         <motion.button

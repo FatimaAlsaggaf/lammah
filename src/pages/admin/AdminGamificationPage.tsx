@@ -47,7 +47,7 @@ export function AdminGamificationPage() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />
             <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-              قائمة التسجيلات واعتماد الحضور التجريبي
+              قائمة التسجيلات واعتماد الحضور
             </h3>
           </div>
           <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
@@ -138,10 +138,10 @@ export function AdminGamificationPage() {
             <Sliders className="w-5 h-5 text-[var(--cxa-amber-text)]" />
             <div>
               <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                قواعد احتساب النقاط القابلة للتعديل (إعدادات DEMO)
+                إعدادات نقاط المشاركة
               </h3>
               <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5">
-                هذه القيم إعدادات عرض تجريبية للتقدير الرمزي وليست سياسة رسمية معتمدة من الجمعية.
+                يمكن للإدارة ضبط القيم، وتُعتمد سياسة النقاط قبل التطبيق الفعلي.
               </p>
             </div>
           </div>

@@ -134,17 +134,53 @@
   background-attachment: fixed;
 }
 .lammah-paper-board {
-  background-color: var(--cxa-surface);
-  background-image: radial-gradient(circle at 1px 1px, var(--cxa-line) 1px, transparent 1.3px);
-  background-size: 24px 24px;
+  background-color: color-mix(in srgb, var(--cxa-mist) 30%, var(--cxa-paper));
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--cxa-indigo) 18%, transparent) 1px, transparent 1.3px);
+  background-size: 25px 25px;
   border: 1px solid var(--cxa-line);
 }
+/* Tactile stationery: pastel paper, soft pencil rules, folded corner and translucent tape. */
 .lammah-paper-note {
-  box-shadow: var(--cxa-e2);
-  border-radius: var(--cxa-radius-sm);
+  border-radius: 3px 9px 7px 4px;
+  border: 1px solid var(--cxa-line);
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(61,61,150,.055) 34px, transparent 35px),
+    linear-gradient(155deg, rgba(255,255,255,.75), transparent 58%);
+  box-shadow: 0 15px 25px -15px rgba(35,34,78,.27), 0 5px 10px -6px rgba(35,34,78,.16);
+  transform-origin: center 10%;
   will-change: transform;
 }
-.lammah-paper-note::after { display: none; }
+.lammah-note-liked {
+  background-color: color-mix(in srgb, var(--cxa-warning-soft) 76%, white);
+  border-color: color-mix(in srgb, var(--cxa-amber) 23%, white);
+}
+.lammah-note-suggest {
+  background-color: color-mix(in srgb, var(--cxa-indigo-soft) 45%, white);
+  border-color: color-mix(in srgb, var(--cxa-indigo) 21%, white);
+}
+.lammah-note-issue {
+  background-color: color-mix(in srgb, var(--cxa-error-soft) 58%, white);
+  border-color: color-mix(in srgb, var(--cxa-error) 19%, white);
+}
+.lammah-paper-note::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  bottom: -1px;
+  height: 22px;
+  width: 22px;
+  pointer-events: none;
+  background: linear-gradient(45deg, var(--cxa-white) 0 49%, rgba(255,255,255,.2) 50% 53%, rgba(35,34,78,.08) 54% 100%);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  filter: drop-shadow(2px -2px 2px rgba(35,34,78,.10));
+}
+.lammah-note-tape {
+  background: rgba(255,255,255,.64);
+  border: 1px solid rgba(255,255,255,.45);
+  backdrop-filter: blur(1px);
+  box-shadow: 0 2px 5px rgba(35,34,78,.09);
+}
+
 .lammah-paper-pin {
   width: 20px;
   height: 20px;
@@ -181,4 +217,26 @@
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* A podium that grows like rising progress bars, not flat colored cards. */
+.lammah-podium-stage {
+  background: radial-gradient(ellipse 60% 40% at 50% 96%, color-mix(in srgb, var(--cxa-indigo) 8%, transparent), transparent 75%);
+}
+.lammah-podium-step {
+  border: 1px solid color-mix(in srgb, var(--cxa-indigo) 13%, white);
+  border-bottom: 0;
+  box-shadow: 0 -4px 20px rgba(61,61,150,.055), inset 0 2px 0 rgba(255,255,255,.65);
+}
+.lammah-podium-first {
+  background: linear-gradient(172deg, color-mix(in srgb, var(--cxa-gold) 70%, white), color-mix(in srgb, var(--cxa-amber) 25%, white));
+  color: var(--cxa-ink);
+}
+.lammah-podium-second {
+  background: linear-gradient(172deg, color-mix(in srgb, var(--cxa-lavender) 60%, white), var(--cxa-mist));
+  color: var(--cxa-indigo);
+}
+.lammah-podium-third {
+  background: linear-gradient(172deg, var(--cxa-warning-soft), color-mix(in srgb, var(--cxa-amber) 14%, white));
+  color: var(--cxa-amber-text);
 }

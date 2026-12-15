@@ -65,7 +65,7 @@ export function PointsGamificationPage() {
             <div className="flex items-center gap-3">
               <LammahOrb state="idle" size="sm" />
               <p className="text-xs font-semibold text-[var(--cxa-gold)]">
-                برنامج تقدير المشاركة الرمزي · {activeMember.membershipTier}
+                حصاد مشاركاتك
               </p>
             </div>
 
@@ -93,9 +93,8 @@ export function PointsGamificationPage() {
             </div>
 
             <p className="text-sm text-[var(--cxa-lavender)] leading-relaxed max-w-xl">
-              مستواك التقديري الحالي: <strong className="text-[var(--cxa-white)]">{currentTier.title}</strong>.
-              تعكس النقاط حضورك الفعلي المعتمد ومساهماتك التطوعية وملاحظاتك التطويرية، وهي للتقدير
-              الرمزي فقط ولا تمثل مكافآت مالية أو خصومات معتمدة.
+              مستواك الحالي: <strong className="text-[var(--cxa-white)]">{currentTier.title}</strong>.
+              كل مشاركة معتمدة تقرّبك من المستوى التالي.
             </p>
           </div>
 
@@ -127,7 +126,7 @@ export function PointsGamificationPage() {
                 <p className="text-xs text-[var(--cxa-lavender)] leading-relaxed tabular-nums">
                   {currentTier.nextTierPoints
                     ? `تحتاج ${currentTier.pointsRemaining} نقطة إضافية للوصول إلى ${currentTier.nextTierPoints} نقطة.`
-                    : 'تهانينا! حققت أعلى مستوى تقديري متاح في النموذج الأولي.'}
+                    : 'تهانينا! وصلت إلى أعلى مستوى.'}
                 </p>
               </div>
             </div>
@@ -148,11 +147,10 @@ export function PointsGamificationPage() {
             <Info className="w-5 h-5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0 mt-0.5" />
             <div>
               <h3 className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                لديك {pendingRegistrations.length} تسجيلات تجريبية بانتظار اعتماد الحضور
+                لديك {pendingRegistrations.length} تسجيلات بانتظار اعتماد الحضور
               </h3>
               <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1 leading-relaxed">
-                التسجيل في فعالية لا يمنح نقاطًا تلقائيًا. يمكنك الانتقال إلى حساب الإدارة التجريبي
-                واعتماد الحضور لمشاهدة تحديث رصيدك فورًا.
+                تُضاف نقاط الحضور بعد التحقق منه بواسطة الإدارة.
               </p>
             </div>
           </div>
@@ -175,7 +173,7 @@ export function PointsGamificationPage() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-              مسار مستويات وشارات التقدير الرمزية
+              مستويات التقدير
             </h3>
             <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] mt-0.5">
               يتدرّج تقدير مشاركتك تلقائيًا عبر 4 مستويات مع كل نشاط معتمد
@@ -281,7 +279,7 @@ export function PointsGamificationPage() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />
             <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-              قواعد النقاط التجريبية الحالية
+              كيف تكتسب النقاط؟
             </h3>
           </div>
           <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] leading-relaxed">

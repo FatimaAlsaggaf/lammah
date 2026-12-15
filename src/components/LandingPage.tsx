@@ -157,9 +157,7 @@ export function LandingPage({
         </motion.section>
       </main>
 
-      <footer className="relative border-t border-[var(--cxa-ink-text)]/[0.07] px-5 py-5 text-center text-[12px] leading-relaxed text-[var(--cxa-indigo)] dark:border-white/10 dark:text-[var(--cxa-lavender)]">
-        لمّاح · تجربة أولية ببيانات تجريبية
-      </footer>
+
     </div>
   );
 }
