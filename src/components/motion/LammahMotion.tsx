@@ -329,7 +329,7 @@ export function ArchitecturalGridPattern({
 /**
  * Lammah's agent avatar, adapted from the supplied 21st.dev Avatar component.
  * Keeps the original centered radial light, subtle dual grain, soft shadows and
- * 3.6-second blinking. Its palette comes from CXA's approved indigo family.
+ * 3.6-second blinking. Its gradient is an expressive extension of CXA indigo; official brand tokens and artwork are unchanged.
  * This is a display component; it doesn't change the agent's behavior.
  */
 export function LammahOrb({
@@ -365,7 +365,7 @@ export function LammahOrb({
       <motion.span
         aria-hidden="true"
         className="absolute inset-[-14%] rounded-full blur-md"
-        style={{ background: 'var(--cxa-indigo)', opacity: 0.12 }}
+        style={{ background: '#4F46E5', opacity: 0.16 }}
         animate={reducedMotion ? undefined : state === 'thinking'
           ? { scale: [1, 1.13, 1], opacity: [0.11, 0.2, 0.11] }
           : { scale: 1, opacity: 0.12 }}
@@ -377,8 +377,8 @@ export function LammahOrb({
         className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full"
         style={{
           // The original 21st.dev color stops are mapped to CXA indigo.
-          background: 'radial-gradient(circle at 50% 45%, var(--cxa-indigo-hover) 0%, #6868B9 40%, #AAAADD 68%, var(--cxa-mist) 100%)',
-          boxShadow: '0 0 4px 0 rgba(61,61,150,.35), 0 0 16px 6px rgba(61,61,150,.18), inset 0 0 0 1px rgba(255,255,255,.05)',
+          background: 'radial-gradient(circle at 50% 45%, #2F2AA8 0%, #4F46E5 38%, #8A84FF 68%, #EAE8FF 100%)',
+          boxShadow: '0 0 4px 0 rgba(79,70,229,.42), 0 0 18px 6px rgba(79,70,229,.22), inset 0 0 0 1px rgba(255,255,255,.08)',
         }}
         animate={reducedMotion ? undefined : state === 'thinking'
           ? { scale: [1, 1.025, 1] }

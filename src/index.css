@@ -249,3 +249,51 @@
   background: linear-gradient(172deg, var(--cxa-warning-soft), color-mix(in srgb, var(--cxa-amber) 14%, white));
   color: var(--cxa-amber-text);
 }
+
+
+/* More expressive CXA indigo navigation: the official #3D3D96 stays the anchor.
+   Indigo/blue/lilac are derived accents for navigation only, not replacement logos. */
+.lammah-sidebar {
+  background: linear-gradient(165deg, var(--cxa-white) 0%, #FAF9FF 54%, #F5F3FF 100%);
+}
+.lammah-sidebar-link {
+  --lammah-nav-color: #514AB7;
+  isolation: isolate;
+}
+.lammah-sidebar-link[data-nav-item="agent"],
+.lammah-sidebar-link[data-nav-item="proposals"] { --lammah-nav-color: #5749C7; }
+.lammah-sidebar-link[data-nav-item="opportunities"] { --lammah-nav-color: #4D66B4; }
+.lammah-sidebar-link[data-nav-item="points"],
+.lammah-sidebar-link[data-nav-item="gamification"] { --lammah-nav-color: #6854BA; }
+.lammah-sidebar-link[data-nav-item="notes"],
+.lammah-sidebar-link[data-nav-item="feedback"] { --lammah-nav-color: #575FBD; }
+.lammah-sidebar-link[data-nav-item="renewal"] { --lammah-nav-color: #5665A9; }
+.lammah-sidebar-link[data-nav-item="profile"],
+.lammah-sidebar-link[data-nav-item="settings"] { --lammah-nav-color: #6A56AB; }
+.lammah-sidebar-icon {
+  color: var(--lammah-nav-color);
+  background: color-mix(in srgb, var(--lammah-nav-color) 11%, white);
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.lammah-sidebar-link:hover .lammah-sidebar-icon {
+  background: color-mix(in srgb, var(--lammah-nav-color) 18%, white);
+  transform: translateY(-1px);
+}
+.lammah-sidebar-active-indicator {
+  background: linear-gradient(180deg, #4B46C8 0%, var(--cxa-indigo) 100%);
+  box-shadow: 0 9px 22px -12px rgba(61,61,150,.46);
+}
+.lammah-sidebar-link[aria-current="page"] .lammah-sidebar-icon {
+  color: var(--cxa-white);
+  background: rgba(255,255,255,.17);
+  transform: none;
+}
+.lammah-mobile-tab:not([aria-current="page"]) {
+  color: var(--cxa-indigo);
+}
+.lammah-mobile-tab:not([aria-current="page"]):hover {
+  color: #5749C7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lammah-sidebar-icon { transition: none; transform: none !important; }
+}

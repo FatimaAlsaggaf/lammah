@@ -64,6 +64,23 @@ try {
     await checkWidth(page, 'member onboarding ' + width);
     await page.getByRole('button', { name: 'إغلاق نافذة تحديد الأهداف' }).click();
     await checkWidth(page, 'member dashboard ' + width);
+    if (width >= 1024) {
+      const activeSidebarButton = page.getByRole('navigation', { name: 'التنقل الرئيسي' })
+        .getByRole('button', { name: 'الرئيسية' });
+      assert.equal(await activeSidebarButton.getAttribute('aria-current'), 'page');
+      const indicator = activeSidebarButton.locator('.lammah-sidebar-active-indicator');
+      const visual = await indicator.evaluate(el => getComputedStyle(el).backgroundImage);
+      assert(visual.includes('linear-gradient'), 'active sidebar should use a vivid indigo gradient');
+      const iconBackground = await activeSidebarButton.locator('.lammah-sidebar-icon')
+        .evaluate(el => getComputedStyle(el).backgroundColor);
+      assert.notEqual(iconBackground, 'rgba(0, 0, 0, 0)', 'active icon needs a visible visual container');
+      const agentNav = page.getByRole('navigation', { name: 'التنقل الرئيسي' })
+        .getByRole('button', { name: 'وكيل لمّاح الذكي' });
+      const inactiveIcon = await agentNav.locator('.lammah-sidebar-icon')
+        .evaluate(el => getComputedStyle(el).color);
+      assert.notEqual(inactiveIcon, 'rgb(99, 97, 110)', 'inactive icons must no longer be muted grey');
+    }
+
 
     if (width === 390) {
       // Other goals must be editable on the very step in which "هدف آخر" is chosen.
@@ -102,6 +119,8 @@ try {
         .evaluate(el => getComputedStyle(el).backgroundImage);
       assert(avatarSkin.includes('radial-gradient'),
         '21st.dev-style orb must keep the layered radial-gradient skin');
+      assert(avatarSkin.includes('79, 70, 229'),
+        'orb should have the vivid indigo highlight from the agreed palette');
       const animationsReduced = await avatar.locator('.lammah-avatar-eye').first()
         .evaluate(el => getComputedStyle(el).animationName);
       assert.equal(animationsReduced, 'none', 'reduced-motion setting must suppress blinking');
