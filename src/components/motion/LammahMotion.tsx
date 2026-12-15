@@ -321,6 +321,11 @@ export function ArchitecturalGridPattern({
 /**
  * Signature Lammah AI Orb — multi-layered luminous geometric presence with orbital ring.
  */
+/**
+ * Friendly two-eyed Lammah agent, adapted from the supplied avatar reference.
+ * Uses the association's design tokens, not its protected logo.
+ * The three states are decorative only; reduced-motion users see a static orb.
+ */
 export function LammahOrb({
   state = 'idle',
   size = 'md',
@@ -328,145 +333,54 @@ export function LammahOrb({
   state?: 'idle' | 'thinking' | 'success';
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
-  const prefersReduced = useReducedMotion();
-  const dims =
-    size === 'sm'
-      ? 'w-9 h-9'
-      : size === 'lg'
-        ? 'w-16 h-16'
-        : size === 'xl'
-          ? 'w-20 h-20'
-          : 'w-11 h-11';
-  const radiusClass =
-    size === 'sm' ? 'rounded-[var(--cxa-radius-sm)]' : size === 'md' ? 'rounded-[var(--cxa-radius-md)]' : 'rounded-[var(--cxa-radius-lg)]';
-  const innerRadius =
-    size === 'sm' ? 'rounded-[var(--cxa-radius-sm)]' : size === 'md' ? 'rounded-[var(--cxa-radius-md)]' : 'rounded-[var(--cxa-radius-lg)]';
-
+  const reducedMotion = useReducedMotion();
+  const sizeMap = { sm: 36, md: 46, lg: 64, xl: 84 } as const;
+  const diameter = sizeMap[size];
+  const eyeWidth = Math.max(3.5, diameter * 0.08);
+  const eyeHeight = Math.max(6, diameter * 0.13);
+  const gap = diameter * 0.15;
   return (
-    <div className={`relative inline-flex items-center justify-center shrink-0 ${dims}`}>
-      {/* Outer luminous field */}
+    <span
+      role="img"
+      aria-label={state === 'thinking' ? 'لمّاح يحلّل طلبك' : state === 'success' ? 'لمّاح أكمل الإجراء' : 'مساعد لمّاح الذكي'}
+      className="relative inline-flex shrink-0 items-center justify-center align-middle"
+      style={{ width: diameter, height: diameter }}
+    >
       <motion.span
         aria-hidden="true"
-        animate={
-          prefersReduced
-            ? {}
-            : state === 'thinking'
-              ? { scale: [1, 1.32, 1], opacity: [0.45, 0.85, 0.45] }
-              : { scale: [1, 1.12, 1], opacity: [0.28, 0.48, 0.28] }
-        }
-        transition={{
-          duration: state === 'thinking' ? 1.5 : 4.2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className={`absolute -inset-1.5 ${radiusClass} bg-gradient-to-tr from-[var(--cxa-indigo)]/45 via-[var(--cxa-indigo)]/40 to-[var(--cxa-indigo)]/35 blur-md`}
+        className="absolute inset-[-10%] rounded-full blur-md"
+        style={{ background: 'var(--cxa-indigo)', opacity: 0.18 }}
+        animate={reducedMotion ? undefined : { scale: state === 'thinking' ? [1, 1.22, 1] : [1, 1.07, 1] }}
+        transition={{ duration: state === 'thinking' ? 1.25 : 3.8, repeat: Infinity, ease: 'easeInOut' }}
       />
-
-      {/* Precision orbital ring (visible on lg/xl) */}
-      {(size === 'lg' || size === 'xl') && (
-        <motion.svg
-          viewBox="0 0 88 88"
-          fill="none"
-          aria-hidden="true"
-          animate={
-            prefersReduced
-              ? {}
-              : { rotate: 360 }
-          }
-          transition={{
-            duration: state === 'thinking' ? 6 : 22,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-          className="absolute -inset-2.5 w-[calc(100%+20px)] h-[calc(100%+20px)] pointer-events-none"
-        >
-          <circle
-            cx="44"
-            cy="44"
-            r="41"
-            stroke="url(#lammahOrbitGrad)"
-            strokeWidth="1.2"
-            strokeDasharray="18 10 6 10"
-            strokeOpacity="0.7"
-          />
-          <defs>
-            <linearGradient id="lammahOrbitGrad" x1="0" y1="0" x2="88" y2="88">
-              <stop offset="0%" stopColor="var(--cxa-indigo)" />
-              <stop offset="55%" stopColor="var(--cxa-indigo)" />
-              <stop offset="100%" stopColor="var(--cxa-amber-text)" />
-            </linearGradient>
-          </defs>
-        </motion.svg>
-      )}
-
-      {/* Faceted core vessel */}
-      <motion.div
-        animate={
-          prefersReduced
-            ? {}
-            : state === 'thinking'
-              ? { scale: [1, 1.05, 1] }
-              : { scale: 1 }
-        }
-        transition={
-          state === 'thinking'
-            ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
-            : { duration: 0.3 }
-        }
-        className={`relative ${dims} ${radiusClass} bg-gradient-to-br from-[var(--cxa-indigo)]/80 via-[var(--cxa-indigo)]/90 to-[var(--cxa-indigo)]/75 p-[1.5px] shadow-lg shadow-[var(--cxa-ink-text)]/35`}
+      <motion.span
+        aria-hidden="true"
+        className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full"
+        style={{
+          background: 'radial-gradient(circle at 36% 24%, var(--cxa-lavender) 0%, var(--cxa-indigo) 54%, var(--cxa-ink) 100%)',
+          boxShadow: 'var(--cxa-e2), inset 0 0 0 1px rgba(255,255,255,.16)',
+        }}
+        animate={reducedMotion ? undefined : state === 'thinking' ? { scale: [1, 1.065, 1] } : state === 'success' ? { scale: [1, 1.08, 1] } : { y: [0, -1.5, 0] }}
+        transition={{ duration: state === 'thinking' ? 1.15 : 3.4, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <div
-          className={`w-full h-full ${innerRadius} bg-gradient-to-b from-[var(--cxa-ink)] to-[var(--cxa-ink)] flex items-center justify-center relative overflow-hidden`}
-        >
-          <div
-            aria-hidden="true"
-            className="absolute -top-3 inset-x-0 h-6 bg-[var(--cxa-indigo)]/25 blur-md rounded-full"
-          />
-          <motion.svg
-            viewBox="0 0 28 28"
-            fill="none"
-            className="relative w-[56%] h-[56%]"
-            aria-hidden="true"
-            animate={
-              prefersReduced
-                ? {}
-                : state === 'thinking'
-                  ? { rotate: [0, 180, 360] }
-                  : { rotate: 0 }
-            }
-            transition={
-              state === 'thinking'
-                ? { duration: 3.6, repeat: Infinity, ease: 'easeInOut' }
-                : { duration: 0.4 }
-            }
-          >
-            <path
-              d="M14 2.5L19.4 11.2L14 25.5L8.6 11.2L14 2.5Z"
-              fill="url(#lammahOrbCore)"
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full"
+          style={{ background: 'radial-gradient(ellipse at 29% 20%, rgba(255,255,255,.48), transparent 54%)' }}
+        />
+        <span className="relative flex items-center justify-center" style={{ gap, transform: 'translateY(-7%)' }}>
+          {[0, 1].map((eye) => (
+            <motion.span
+              key={eye}
+              className="block shrink-0 rounded-full bg-white"
+              style={{ width: eyeWidth, height: eyeHeight, boxShadow: '0 0 6px rgba(255,255,255,.38)' }}
+              animate={reducedMotion ? undefined : { scaleY: [1, 1, 1, 0.08, 1, 1] }}
+              transition={{ duration: state === 'thinking' ? 2.5 : 4.4, times: [0, 0.75, 0.87, 0.91, 0.96, 1], repeat: Infinity, delay: eye * 0.055 }}
             />
-            <path
-              d="M14 7.8L16.8 12.1L14 19.4L11.2 12.1L14 7.8Z"
-              fill="var(--cxa-white)"
-              fillOpacity="0.96"
-            />
-            <defs>
-              <linearGradient
-                id="lammahOrbCore"
-                x1="8.6"
-                y1="2.5"
-                x2="19.4"
-                y2="25.5"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="var(--cxa-indigo)" />
-                <stop offset="0.55" stopColor="var(--cxa-indigo)" />
-                <stop offset="1" stopColor="var(--cxa-amber-text)" />
-              </linearGradient>
-            </defs>
-          </motion.svg>
-        </div>
-      </motion.div>
-    </div>
+          ))}
+        </span>
+      </motion.span>
+    </span>
   );
 }
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
-import { calculateMemberPoints, daysUntilRenewal, getMemberBadgeTier, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
+import { calculateMemberPoints, daysUntilRenewal, getMemberBadgeTier, getParticipationLeaderboard, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
 import { AnimatedCounter, LAMMAH_EASE, RadialRingProgress } from '../../components/motion/LammahMotion';
 
@@ -12,6 +12,7 @@ export function MemberDashboardPage() {
   const goals = db.memberGoals.filter((goal) => goal.memberId === activeMember.id);
   const points = calculateMemberPoints(db.pointsTransactions, activeMember.id);
   const tier = getMemberBadgeTier(points);
+  const leaderboardTop = getParticipationLeaderboard(db).slice(0, 3);
   const recommendations = recommendOpportunitiesForMember(db, activeMember.id, 3);
   const registrations = db.registrations.filter((entry) => entry.memberId === activeMember.id && entry.status === 'registered');
   const attendances = db.attendanceRecords.filter((entry) => entry.memberId === activeMember.id && entry.verified).length;
@@ -101,6 +102,32 @@ export function MemberDashboardPage() {
           <button type="button" onClick={() => setMemberRoute('renewal')} className="min-h-10 shrink-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-error-soft)] px-4 text-[13px] font-semibold text-white hover:bg-[var(--cxa-error-soft)]">تقييم التجديد</button>
         </section>
       )}
+
+      <section aria-label="لمحة عن لوحة المتصدرين" className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)] p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 className="flex items-center gap-2 text-base font-bold text-[var(--cxa-ink-text)]"><Award className="h-5 w-5 text-[var(--cxa-indigo)]" aria-hidden="true" /> المتصدرون في المشاركة</h3>
+            <p className="mt-1 text-xs text-[var(--cxa-slate)]">مراكز مستمدة من النقاط المكتسبة بموافقة أصحابها · نموذج تجريبي</p>
+          </div>
+          <button type="button" onClick={() => setMemberRoute('points')}
+            className="min-h-11 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-line)] px-4 text-sm font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
+            عرض لوحة المتصدرين
+          </button>
+        </div>
+        {leaderboardTop.length > 0 ? (
+          <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {leaderboardTop.map((entry) => (
+              <li key={entry.memberId} className="flex min-w-0 items-center gap-3 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-surface)] px-3 py-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--cxa-mist)] text-sm font-bold tabular-nums text-[var(--cxa-indigo)]">{entry.rank}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--cxa-ink-text)]">{entry.fullName}</span>
+                <span className="shrink-0 text-xs font-bold tabular-nums text-[var(--cxa-indigo)]">{entry.points} نقطة</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-4 text-sm text-[var(--cxa-slate)]">تظهر المراكز بعد اعتماد نقاط المشاركة وموافقة الأعضاء على الظهور.</p>
+        )}
+      </section>
 
       <section aria-labelledby="recommended-opportunities" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">

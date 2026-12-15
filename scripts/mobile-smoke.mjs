@@ -92,6 +92,20 @@ try {
       const nav = page.getByRole('navigation', { name: 'التنقل السريع للجوال' });
       await nav.waitFor();
       assert.equal(await nav.getByRole('button').count(), 5, 'expected exactly five glass tabs');
+      await nav.getByRole('button', { name: 'النقاط' }).click();
+      await page.getByRole('heading', { name: 'لوحة المتصدرين' }).waitFor();
+      await page.getByRole('img', { name: 'مساعد لمّاح الذكي' }).first().waitFor();
+      await checkWidth(page, 'leaderboard ' + width);
+      if (width === 390) {
+        const consent = page.getByRole('checkbox', { name: /أوافق على إظهار اسمي/ });
+        assert.equal(await consent.isChecked(), true, 'fictional demo participant is initially opted in');
+        await consent.uncheck();
+        assert.equal(await consent.isChecked(), false, 'member can withdraw public ranking consent');
+        await consent.check();
+        assert.equal(await consent.isChecked(), true, 'member can opt back in');
+        await page.getByRole('button', { name: 'آخر 30 يومًا' }).click();
+        await checkWidth(page, '30-day leaderboard ' + width);
+      }
       await nav.getByRole('button', { name: 'ملاحظات' }).click();
       await nav.getByRole('button', { name: 'الرئيسية' }).click();
       await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
