@@ -118,6 +118,10 @@
   border: 1px solid var(--cxa-ink);
   box-shadow: var(--cxa-e3);
 }
+/* Warm text details on dark hero panels use the approved gold-on-ink pair. */
+.lammah-hero-surface [class*="text-[var(--cxa-amber-text)]"] {
+  color: var(--cxa-gold);
+}
 .lammah-workspace-bg {
   background: var(--cxa-paper);
 }
