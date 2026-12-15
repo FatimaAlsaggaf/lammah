@@ -93,7 +93,7 @@ function readPortalEntry(): boolean {
 
 function LammahExperience() {
   const {
-    theme, toggleTheme, role, activeMember, setRole, setMemberRoute,
+    role, activeMember, setRole, setMemberRoute,
     setAdminRoute, setOnboardingOpen,
   } = useLammah();
   const [entered, setEntered] = useState(readPortalEntry);
@@ -131,8 +131,6 @@ function LammahExperience() {
         </LayoutShell>
       ) : (
         <LandingPage
-          theme={theme}
-          onToggleTheme={toggleTheme}
           memberId={activeMember.id}
           memberName={activeMember.fullName}
           onEnterMember={() => enter('member')}

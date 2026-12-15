@@ -55,12 +55,9 @@ export interface ToastNotice {
   message: string;
 }
 
-export type ThemeMode = 'light' | 'dark';
-
 interface LammahContextValue {
   db: LammahDatabase;
   role: UserRole;
-  theme: ThemeMode;
   memberRoute: MemberRoute;
   adminRoute: AdminRoute;
   activeMember: Member;
@@ -70,7 +67,6 @@ interface LammahContextValue {
   chatMessages: AgentChatMessage[];
   toast: ToastNotice | null;
   setRole: (role: UserRole) => void;
-  toggleTheme: () => void;
   setMemberRoute: (route: MemberRoute) => void;
   setAdminRoute: (route: AdminRoute) => void;
   setActiveMemberId: (memberId: string) => void;
@@ -144,7 +140,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     }
   });
   // CXA's published digital guidelines currently specify a light-only interface.
-  const [theme] = useState<ThemeMode>('light');
   const [memberRoute, setMemberRoute] = useState<MemberRoute>('dashboard');
   const [adminRoute, setAdminRoute] = useState<AdminRoute>('overview');
   const [focusedOpportunityId, setFocusedOpportunityId] = useState<string | null>(null);
@@ -158,8 +153,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.remove('dark');
     window.localStorage.setItem('lammah_theme_mode', 'light');
   }, []);
-
-  const toggleTheme = useCallback(() => {}, []);
 
   const openOpportunityById = useCallback((opportunityId: string) => {
     setRoleState('member');
@@ -408,7 +401,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     () => ({
       db,
       role,
-      theme,
       memberRoute,
       adminRoute,
       activeMember,
@@ -418,7 +410,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       chatMessages,
       toast,
       setRole,
-      toggleTheme,
       setMemberRoute,
       setAdminRoute,
       setActiveMemberId,
@@ -450,7 +441,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     [
       db,
       role,
-      theme,
       memberRoute,
       adminRoute,
       activeMember,
@@ -460,7 +450,6 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       chatMessages,
       toast,
       setRole,
-      toggleTheme,
       setActiveMemberId,
       openOpportunityById,
       askAgentWithPrompt,

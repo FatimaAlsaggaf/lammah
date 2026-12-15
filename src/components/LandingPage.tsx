@@ -4,14 +4,11 @@ import {
   ArrowLeft, CalendarCheck2, CheckCircle2, Compass,
   Lightbulb, ShieldCheck, Target,
 } from 'lucide-react';
-import type { ThemeMode } from '../context/LammahContext';
 import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
 import { AssociationLogo } from './AssociationLogo';
 
 interface LandingPageProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   memberId: string;
   memberName: string;
   onEnterMember: () => void;
