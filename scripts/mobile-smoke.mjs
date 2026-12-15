@@ -96,6 +96,10 @@ try {
       await page.getByRole('heading', { name: 'لوحة المتصدرين' }).waitFor();
       await page.getByRole('img', { name: 'مساعد لمّاح الذكي' }).first().waitFor();
       await checkWidth(page, 'leaderboard ' + width);
+      assert.equal(await page.locator('.lammah-podium-step').count(), 3,
+        'leaderboard podium should present 3 valid participants');
+      const podiumRanks = await page.locator('.lammah-podium-step [aria-label^="المركز"]').allTextContents();
+      assert.deepEqual(podiumRanks, ['2', '1', '2'], 'equal totals should show tied second places');
       if (width === 390) {
         const consent = page.getByRole('checkbox', { name: /أوافق على إظهار اسمي/ });
         assert.equal(await consent.isChecked(), true, 'fictional demo participant is initially opted in');
@@ -107,6 +111,12 @@ try {
         await checkWidth(page, '30-day leaderboard ' + width);
       }
       await nav.getByRole('button', { name: 'ملاحظات' }).click();
+      await page.getByRole('heading', { name: 'لوحة أفكاري' }).waitFor();
+      assert((await page.locator('.lammah-paper-note').count()) > 0, 'saved notes should render as paper');
+      const paperBackground = await page.locator('.lammah-paper-note').first()
+        .evaluate(el => getComputedStyle(el).backgroundColor);
+      assert.notEqual(paperBackground, 'rgba(0, 0, 0, 0)', 'notes should have a real paper color');
+      await checkWidth(page, 'sticky note canvas ' + width);
       await nav.getByRole('button', { name: 'الرئيسية' }).click();
       await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
       const extras = page.getByRole('navigation', { name: 'خيارات إضافية' });
