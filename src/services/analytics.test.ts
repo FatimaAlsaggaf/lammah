@@ -177,7 +177,7 @@ test('leaderboard derives ranks from awarded points and preserves equal-point ti
 
 test('leaderboard consent is opt-in for real accounts, revocable and does not leak hidden names', () => {
   const db = structuredClone(INITIAL_DEMO_DATABASE);
-  const realMember = { ...db.members[0], id: 'real-1', email: 'member@example.com', fullName: 'اسم خاص', leaderboardOptIn: undefined };
+  const realMember: (typeof db.members)[number] = { ...db.members[0], id: 'real-1', email: 'member@example.com', fullName: 'اسم خاص', leaderboardOptIn: undefined };
   db.members.push(realMember);
   db.pointsTransactions.push({ id: 'real-points', memberId: 'real-1', ruleKey: 'event_attendance',
     activityRefId: 'real-attendance', points: 99, reason: 'حضور معتمد', createdAt: '2026-11-20T10:00:00Z' });
