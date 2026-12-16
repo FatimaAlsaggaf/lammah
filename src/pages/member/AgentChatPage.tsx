@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { sendAgentChatMessage } from '../../services/agentClient';
+import { OFFICIAL_MEMBERSHIP_SOURCE } from '../../services/associationKnowledge';
 import type { AgentChatMessage } from '../../types/domain';
 import {
   ArchitecturalGridPattern,
@@ -264,8 +265,8 @@ export function AgentChatPage() {
                 كيف أساعدك في رحلتك اليوم، {firstName}؟
               </h2>
               <p className="text-sm sm:text-base text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] max-w-xl mx-auto leading-relaxed">
-                أحلّل أهدافك، أرشّح لك الفعاليات المتوافقة معها، أجهّز تسجيلك بعد موافقتك الصريحة،
-                وأرفع الاحتياجات المشتركة غير المغطاة كمقترحات تراجعها إدارة الجمعية.
+                أفهم أهدافك وأرشّح لك الفرص المناسبة، وأجيب عن أسئلتك حول عضويات الجمعية
+                من مصادر موثّقة، وأساعدك في تحويل احتياجاتك إلى مقترحات للإدارة.
               </p>
             </div>
           </div>
@@ -299,6 +300,17 @@ export function AgentChatPage() {
                 </motion.button>
               );
             })}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" disabled={loading}
+              onClick={() => handleSend('وش الفرق بين عضوية منتسب وعضوية سفير في الجمعية؟ اذكر المزايا والرسوم المنشورة مع المصدر.')}
+              className="min-h-10 rounded-full border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/55 px-4 text-xs font-semibold text-[var(--cxa-indigo)] transition-colors hover:bg-[var(--cxa-mist)]">
+              وش الفرق بين منتسب وسفير؟
+            </button>
+            <a href={OFFICIAL_MEMBERSHIP_SOURCE} target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center rounded-full px-3 text-xs text-[var(--cxa-slate)] underline underline-offset-4 hover:text-[var(--cxa-indigo)]">
+              العضويات في موقع الجمعية ↗
+            </a>
           </div>
         </div>
 
