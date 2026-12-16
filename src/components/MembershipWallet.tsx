@@ -65,6 +65,7 @@ export function MembershipWallet({ member }: { member: Member }) {
                 data-open={open ? 'true' : 'false'}
                 data-current={owned ? 'true' : 'false'}
                 className="lammah-wallet-card absolute overflow-hidden"
+                dir="rtl"
                 style={{ top, backgroundColor: COLORS[item.slug], zIndex: open ? 60 : index + 3, right: '6%', width: '88%' }}
                 initial={false}
                 animate={{ y: open ? -top + 5 : 0, rotate: open ? 0 : (index - 1) * 0.35, scale: open ? 1.01 : 1 }}

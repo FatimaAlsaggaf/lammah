@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Award,
   Bot,
@@ -54,6 +54,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
     dismissToast,
   } = useLammah();
 
+  const reducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [memberPickerOpen, setMemberPickerOpen] = useState(false);
   const memberPickerRef = useRef<HTMLDivElement | null>(null);
@@ -252,8 +253,11 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               const Icon = item.icon;
               const active = memberRoute === item.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
+                  whileHover={reducedMotion ? undefined : { x: -2 }}
+                  whileTap={reducedMotion ? undefined : { scale: 0.985 }}
+                  transition={{ type: 'spring', stiffness: 390, damping: 30 }}
                   type="button"
                   onClick={() => {
                     setMemberRoute(item.id);
@@ -280,15 +284,18 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                     </span>
                     <span className="min-w-0 whitespace-normal break-words text-right leading-snug">{item.label}</span>
                   </span>
-                </button>
+                </motion.button>
               );
             })
           : (mobileMenuOpen ? adminNav.slice(5) : adminNav).map((item) => {
               const Icon = item.icon;
               const active = adminRoute === item.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
+                  whileHover={reducedMotion ? undefined : { x: -2 }}
+                  whileTap={reducedMotion ? undefined : { scale: 0.985 }}
+                  transition={{ type: 'spring', stiffness: 390, damping: 30 }}
                   type="button"
                   onClick={() => {
                     setAdminRoute(item.id);
@@ -320,7 +327,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                       {item.badge}
                     </span>
                   )}
-                </button>
+                </motion.button>
               );
             })}
       </nav>
@@ -389,7 +396,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
 
           <div className="flex items-center gap-2.5 shrink-0">
             <AssociationLogo className="!w-[120px] lg:hidden" />
-            <span className="hidden lg:inline text-xs font-medium text-[var(--cxa-slate)]">لمّاح · تجربة العضوية</span>
+
 
 
           </div>
