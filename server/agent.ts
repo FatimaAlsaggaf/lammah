@@ -251,6 +251,26 @@ ${officialEvidence || 'لا توجد أدلة مطابقة في المكتبة �
   const recommendedOpportunityIds = new Set<string>();
   let pendingAction: AgentPendingAction | undefined;
 
+  // Ground official membership/support questions before generation. This is
+  // a real deterministic tool execution (not merely prompt text): it ensures
+  // source retrieval is traceable even when Gemini answers without a tool call.
+  // Keep member-goal/workshop requests on the existing agent workflow.
+  const membershipIntent = /عضوي|منتسب|سفير|داعم|ترقي|تفعيل|بطاق|سداد|اشتراك|رسوم|دفع|الدفع|تواصل.*جمعي|جمعي.*تواصل|العضويات/.test(params.message);
+  if (membershipIntent) {
+    const knowledgeOutcome = executeLammahTool('lookupAssociationKnowledge',
+      { query: params.message }, {
+        db: workingDb,
+        activeMemberId: params.activeMemberId,
+        actorRole: params.actorRole,
+      });
+    workingDb = knowledgeOutcome.updatedDb;
+    executedTools.push({
+      name: 'lookupAssociationKnowledge',
+      labelAr: knowledgeOutcome.labelAr,
+      summary: knowledgeOutcome.summary,
+    });
+  }
+
   // Allow enough iterations to finish the tool chain and produce a grounded reply:
   // getMemberGoals -> searchOpportunities -> analyzeUnmetNeeds -> createInitiativeProposal -> final answer
   let finalReply = '';

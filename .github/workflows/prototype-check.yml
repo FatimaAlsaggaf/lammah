@@ -29,6 +29,9 @@ jobs:
         run: npm install --legacy-peer-deps --no-audit --no-fund
       - name: Check types, logic, API and build
         run: npm run check
+      - name: Verify production Gemini responses use official knowledge
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, 'Verify CXA agent')
+        run: node --import tsx scripts/live-official-agent-check.mjs
       - name: Set up browser checks
         run: |
           npm install --no-save --legacy-peer-deps --no-audit --no-fund playwright

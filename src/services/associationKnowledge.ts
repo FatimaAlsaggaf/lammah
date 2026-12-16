@@ -301,6 +301,7 @@ export function normalizeAssociationText(value: string): string {
 export function searchAssociationKnowledge(query:string,limit=4): AssociationArticle[] {
   const tokens = normalizeAssociationText(query).split(' ').filter(x=>x.length>1&&!STOP.has(x))
     .map(x=>x.startsWith('ال')&&x.length>4?x.slice(2):x);
+  if(/استرداد|استرجاع|الغاء|refund|refunds|reimbursement|ضريبة|استعاده الرسوم|استعاده الاشتراك/.test(normalizeAssociationText(query))) return [];
   if(!tokens.length)return [];
   return ASSOCIATION_KNOWLEDGE.map(a=>{
     const tags=a.tags.map(x=>normalizeAssociationText(x)).map(x=>x.startsWith('ال')&&x.length>4?x.slice(2):x);
