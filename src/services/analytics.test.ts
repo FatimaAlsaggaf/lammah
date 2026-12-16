@@ -18,6 +18,8 @@ import {
   saveMemberOnboardingAndGoals,
 } from './repository';
 import { executeLammahTool } from './agentTools';
+import { OFFICIAL_MEMBERSHIP_PLANS, lookupAssociationKnowledge, searchAssociationKnowledge } from './associationKnowledge';
+import { migrateDemoMemberTiers } from './repository';
 
 test('member points and badge tier progress calculate accurately', () => {
   const db = structuredClone(INITIAL_DEMO_DATABASE);
@@ -197,4 +199,35 @@ test('rolling 30-day leaderboard counts transaction dates, not the lifetime tota
   assert.deepEqual(getParticipationLeaderboard(db, { lastDays: 30, now }).map((m) => m.memberId),
     ['mem-2', 'mem-4']);
   assert.equal(getParticipationLeaderboard(db, { lastDays: 1, now }).length, 0);
+});
+
+test('CXA member plans use official website fees, and stored demo tiers are migrated', () => {
+  assert.deepEqual(OFFICIAL_MEMBERSHIP_PLANS.map(p=>[p.name,p.priceSar]),[
+    ['منتسب',250],['سفير',750],['داعم',100000],
+  ]);
+  const db = structuredClone(INITIAL_DEMO_DATABASE);
+  assert.equal(db.members.length,10);
+  assert.ok(db.members.every(m=>['منتسب','سفير','داعم'].includes(m.membershipTier)));
+  db.members[0].membershipTier = 'عضوية احترافية (تجريبي)' as typeof db.members[0]['membershipTier'];
+  assert.equal(migrateDemoMemberTiers(db).members[0].membershipTier,'سفير');
+});
+test('CXA official knowledge returns attributed facts and abstains from unsupported questions', () => {
+  const found=lookupAssociationKnowledge('كم سعر عضوية السفير؟');
+  assert.equal(found.found,true);
+  assert.ok(found.articles.some(x=>x.answer.includes('750')&&x.sourceUrl.includes('cxa.sa')));
+  assert.ok(searchAssociationKnowledge('كيف أرقي من منتسب إلى سفير؟').some(x=>x.id==='upgrade'));
+  assert.ok(searchAssociationKnowledge('البريد للتواصل مع الجمعية').some(x=>x.id==='contact'));
+  const unknown=lookupAssociationKnowledge('نتيجة مباراة برشلونة امس');
+  assert.equal(unknown.found,false);
+  assert.match(unknown.guidance,/pr@cxa.sa/);
+});
+test('agent gives source-linked knowledge, and member cannot retrieve all feedback', () => {
+  const db=structuredClone(INITIAL_DEMO_DATABASE);
+  const result=executeLammahTool('lookupAssociationKnowledge',{query:'ما رسوم عضوية المنتسب؟'},
+    {db,activeMemberId:'mem-1',actorRole:'member'});
+  assert.ok((result.result as {articles?:{sourceUrl:string}[]}).articles?.some(x=>x.sourceUrl.includes('cxa.sa')));
+  assert.equal(result.updatedDb.agentActionLogs[0].toolName,'lookupAssociationKnowledge');
+  const denied=executeLammahTool('summarizeMemberFeedback',{},
+    {db,activeMemberId:'mem-1',actorRole:'member'});
+  assert.ok(denied.result.error);
 });

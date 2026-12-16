@@ -19,6 +19,18 @@ import type {
 import { hasDuplicatePointsTransaction, verifyAttendanceAndAwardPoints } from './analytics';
 
 const STORAGE_KEY = 'lammah_cx_demo_db_v1';
+function normalizedDemoTier(input: unknown): 'منتسب' | 'سفير' | 'داعم' {
+  if (input === 'سفير' || input === 'داعم') return input;
+  if (input === 'عضوية احترافية (تجريبي)') return 'سفير';
+  return 'منتسب';
+}
+/** Migrates only browser-local fictional demo records; not official CXA memberships. */
+export function migrateDemoMemberTiers(db: LammahDatabase): LammahDatabase {
+  return { ...db, members: db.members.map(member=>({
+    ...member, membershipTier: normalizedDemoTier(member.membershipTier),
+  })) };
+}
+
 
 /**
  * Abstract repository contract designed so a future SupabaseRepository
@@ -46,7 +58,9 @@ export class LocalStorageRepository implements ILammahRepository {
       if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.members)) {
         return structuredClone(INITIAL_DEMO_DATABASE);
       }
-      return parsed;
+      const migrated = migrateDemoMemberTiers(parsed);
+      window.localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
+      return migrated;
     } catch {
       return structuredClone(INITIAL_DEMO_DATABASE);
     }
