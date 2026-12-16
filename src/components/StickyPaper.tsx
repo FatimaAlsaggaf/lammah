@@ -21,7 +21,7 @@ const PAPER: Record<StickyNoteType, {
   liked: {
     label: 'أعجبني',
     color: 'lammah-note-liked',
-    labelColor: 'text-[var(--cxa-amber-text)]',
+    labelColor: 'text-[#6655A3]',
     icon: Heart,
   },
   suggest: {
@@ -33,7 +33,7 @@ const PAPER: Record<StickyNoteType, {
   issue: {
     label: 'واجهتني مشكلة',
     color: 'lammah-note-issue',
-    labelColor: 'text-[var(--cxa-error-text)]',
+    labelColor: 'text-[#A34875]',
     icon: AlertTriangle,
   },
 };

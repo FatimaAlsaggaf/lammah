@@ -56,6 +56,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
 
   const reducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [memberPickerOpen, setMemberPickerOpen] = useState(false);
   const memberPickerRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -339,9 +340,20 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   return (
     <div className="min-h-screen flex lammah-workspace-bg text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] transition-colors">
       {/* Desktop Fixed Studio Sidebar */}
-      <aside className="hidden lg:block w-[264px] shrink-0 sticky top-0 h-screen border-l border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/10">
-        {sidebarContent}
-      </aside>
+      <AnimatePresence initial={false}>
+        {desktopSidebarOpen && (
+          <motion.aside
+            key="desktop-sidebar"
+            initial={reducedMotion ? false : { width: 0, opacity: 0 }}
+            animate={{ width: 264, opacity: 1 }}
+            exit={reducedMotion ? { width: 0, opacity: 0, transition: { duration: 0 } } : { width: 0, opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.27, ease: LAMMAH_EASE }}
+            className="hidden lg:block shrink-0 sticky top-0 h-screen overflow-hidden border-l border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/10"
+          >
+            <div className="w-[264px] h-full">{sidebarContent}</div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
 
       {/* Mobile Animated Drawer */}
       <AnimatePresence>
@@ -375,9 +387,16 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => {
+                if (window.matchMedia('(min-width: 1024px)').matches) {
+                  setDesktopSidebarOpen(value => !value);
+                } else {
+                  setMobileMenuOpen(true);
+                }
+              }}
               aria-label="فتح القائمة الجانبية"
-              className="lg:hidden min-h-11 min-w-11 p-2 -mr-2 rounded-[var(--cxa-radius-sm)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/60 dark:hover:bg-[var(--cxa-ink)]"
+              aria-expanded={desktopSidebarOpen}
+              className="min-h-11 min-w-11 p-2 -mr-2 rounded-[var(--cxa-radius-sm)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] hover:bg-[var(--cxa-mist)]/60 dark:hover:bg-[var(--cxa-ink)]"
             >
               <Menu className="w-5 h-5" />
             </button>
