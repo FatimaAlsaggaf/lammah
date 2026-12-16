@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target } from 'lucide-react';
+import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target, UserRound } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { calculateMemberPoints, daysUntilRenewal, getMemberBadgeTier, getParticipationLeaderboard, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
@@ -22,6 +22,7 @@ export function MemberDashboardPage() {
   const daysLeft = daysUntilRenewal(activeMember.renewalDate);
   const firstName = activeMember.fullName.split(' ')[0] ?? activeMember.fullName;
   const activePlan = OFFICIAL_MEMBERSHIP_PLANS.find(plan => plan.name === activeMember.membershipTier);
+  const focusGoal = goals.find(goal => goal.status === 'in_progress') ?? goals.find(goal => goal.status === 'active') ?? goals[0];
 
   const ask = (event: React.FormEvent) => {
     event.preventDefault();
@@ -63,30 +64,49 @@ export function MemberDashboardPage() {
       </motion.section>
 
       <section aria-labelledby="current-membership-title"
-        className="lammah-card flex flex-col gap-4 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-line)] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div className="flex min-w-0 items-start gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--cxa-radius-md)] bg-[var(--cxa-indigo-soft)] text-[var(--cxa-indigo)]">
-            <Award className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold text-[var(--cxa-slate)]">عضويتك في الجمعية</p>
-            <h3 id="current-membership-title" className="mt-1 text-lg font-bold text-[var(--cxa-indigo)]">
-              {activeMember.fullName} · {activeMember.membershipTier}
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--cxa-slate)]">
-              {activePlan ? activePlan.perks.slice(0, 2).join(' · ') : 'تفاصيل العضوية'}
-            </p>
-          </div>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-3 sm:justify-end">
-          <div className="text-xs text-[var(--cxa-slate)]">
-            <span className="block">تاريخ التجديد المسجل</span>
-            <strong className="mt-1 block font-semibold tabular-nums text-[var(--cxa-ink-text)]">{activeMember.renewalDate}</strong>
+        className="lammah-card relative overflow-hidden rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-white p-5 sm:p-6">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-20 h-48 w-48 rounded-full bg-[var(--cxa-indigo-soft)]/60 blur-3xl" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-slate)]">
+            <UserRound className="h-4 w-4 text-[var(--cxa-indigo)]" aria-hidden="true" />
+            <span>حسابك النشط</span>
+            <span className="rounded-full bg-[var(--cxa-mist)] px-2.5 py-1 text-[11px] text-[var(--cxa-indigo)]">حساب عرض</span>
           </div>
           <button type="button" onClick={() => setMemberRoute('profile')}
-            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/40 px-4 text-sm font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/45 px-4 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
             ملفي ومزايا عضويتي <ArrowLeft className="h-4 w-4" />
           </button>
+        </div>
+        <div className="relative mt-3 grid gap-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:gap-5">
+          <div className="min-w-0">
+            <h3 id="current-membership-title" className="truncate text-xl font-extrabold text-[var(--cxa-ink-text)]">{activeMember.fullName}</h3>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cxa-indigo)] px-3 py-1.5 text-xs font-bold text-white">
+                <Award className="h-3.5 w-3.5" aria-hidden="true" /> عضوية {activeMember.membershipTier}
+              </span>
+              {activePlan && <span className="text-xs text-[var(--cxa-slate)]">الفئة المسجلة في حساب العرض</span>}
+            </div>
+            {activePlan && (
+              <p className="mt-3 text-xs leading-relaxed text-[var(--cxa-slate)]">
+                من مزايا الفئة: {activePlan.perks.slice(0, 2).join(' · ')}
+              </p>
+            )}
+          </div>
+          <div className="flex flex-col justify-center gap-3 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-mist)]/45 p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-indigo)]">
+              <Target className="h-4 w-4" aria-hidden="true" /> هدفك الحالي
+            </div>
+            <p className="text-sm font-bold leading-relaxed text-[var(--cxa-ink-text)]">
+              {focusGoal?.customDescription || focusGoal?.title || 'لم تحددي هدفًا بعد'}
+            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--cxa-slate)]">
+              <span>تاريخ التجديد المسجل: <strong className="tabular-nums text-[var(--cxa-ink-text)]">{activeMember.renewalDate}</strong></span>
+              <button type="button" onClick={() => setOnboardingOpen(true)}
+                className="min-h-9 font-semibold text-[var(--cxa-indigo)] underline underline-offset-4">
+                {focusGoal ? 'تعديل الهدف' : 'إضافة هدف'}
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

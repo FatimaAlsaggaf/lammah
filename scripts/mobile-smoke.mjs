@@ -64,7 +64,9 @@ try {
     await checkWidth(page, 'member onboarding ' + width);
     await page.getByRole('button', { name: 'إغلاق نافذة تحديد الأهداف' }).click();
     await checkWidth(page, 'member dashboard ' + width);
-    await page.getByRole('heading', { name: /سارة العتيبي · سفير/ }).waitFor();
+    await page.getByRole('heading', { name: 'سارة العتيبي' }).waitFor();
+    await page.getByText('عضوية سفير', { exact: true }).first().waitFor();
+    await page.getByText('هدفك الحالي', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'ملفي ومزايا عضويتي' }).waitFor();
     if (width >= 1024) {
       const sidebarBrand = page.locator('.lammah-sidebar').first();
@@ -194,7 +196,10 @@ try {
         await page.getByRole('navigation', { name: 'التنقل الرئيسي' })
           .getByRole('button', { name: /مقترحات الوكيل/ }).click();
       }
-      await page.getByRole('heading', { name: 'مقترحات المبادرات والورش الجديدة' }).waitFor();
+      await page.getByRole('heading', { name: 'مقترحات المبادرات' }).waitFor();
+      await page.getByText('اكتشاف الاحتياج', { exact: true }).waitFor();
+      await page.getByText('مراجعة الإدارة', { exact: true }).waitFor();
+      await page.getByText('نشر المبادرة', { exact: true }).waitFor();
       const reviewNotes = page.locator('details').filter({ has: page.locator('#review-note-prop-seed-1') }).first();
       await reviewNotes.locator('summary').click();
       const field = reviewNotes.getByRole('textbox', { name: /ملاحظة داخلية للقرار/ });
