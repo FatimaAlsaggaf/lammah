@@ -195,7 +195,7 @@ try {
           .getByRole('button', { name: /مقترحات الوكيل/ }).click();
       }
       await page.getByRole('heading', { name: 'مقترحات المبادرات والورش الجديدة' }).waitFor();
-      const reviewNotes = page.locator('details').filter({ hasText: 'إضافة ملاحظة للإدارة' }).first();
+      const reviewNotes = page.locator('details').filter({ has: page.locator('#review-note-prop-seed-1') }).first();
       await reviewNotes.locator('summary').click();
       const field = reviewNotes.getByRole('textbox', { name: /ملاحظة داخلية للقرار/ });
       await field.fill('مراجعة الجدول الزمني مع فريق الفعاليات.');
