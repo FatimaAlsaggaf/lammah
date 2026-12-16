@@ -409,7 +409,10 @@ export function approveAndPublishProposalAsOpportunity(
   }
 ): { db: LammahDatabase; opportunity: Opportunity | null } {
   const proposal = db.initiativeProposals.find((p) => p.id === proposalId);
-  if (!proposal) return { db, opportunity: null };
+  // Never publish a rejected proposal or publish an approved proposal twice.
+  if (!proposal || proposal.status === 'rejected' || proposal.status === 'approved') {
+    return { db, opportunity: null };
+  }
 
   const newOppId = `opp-pub-${Date.now()}`;
   const newOpportunity: Opportunity = {

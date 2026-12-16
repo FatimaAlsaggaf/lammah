@@ -481,6 +481,16 @@ export function AdminProposalsPage() {
                           تم اعتماد هذا المقترح ونشره كفعالية متاحة للأعضاء ضمن قائمة الفرص.
                         </span>
                       </p>
+                    ) : proposal.status === 'rejected' ? (
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-xs font-medium text-[var(--cxa-slate)]">
+                          المقترح مرفوض ولا يمكن نشره قبل إعادة فتحه للمراجعة.
+                        </span>
+                        <button type="button" onClick={() => setProposalStatus(proposal.id, 'under_review')}
+                          className="min-h-10 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-indigo)]/25 px-4 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
+                          إعادة فتح للمراجعة
+                        </button>
+                      </div>
                     ) : (
                       <div className="flex flex-wrap items-center gap-2.5">
                         <motion.button
