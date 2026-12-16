@@ -28,7 +28,7 @@ export interface Member {
   organization: string;
   city: string;
   email: string;
-  membershipTier: 'عضوية احترافية (تجريبي)' | 'عضوية منتسب (تجريبي)' | 'عضوية طالب (تجريبي)';
+  membershipTier: 'منتسب' | 'سفير' | 'داعم';
   joinedAt: string;
   renewalDate: string;
   onboardingCompleted: boolean;

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { CalendarDays, CheckCircle2, Edit3, Mail, MapPin, Target, User } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
+import { OFFICIAL_MEMBERSHIP_PLANS, OFFICIAL_MEMBERSHIP_SOURCE } from '../../services/associationKnowledge';
 import { calculateMemberPoints, getMemberBadgeTier } from '../../services/analytics';
 import {
   AnimatedCounter,
@@ -80,6 +81,35 @@ export function MemberProfilePage() {
           </div>
         </div>
       </motion.section>
+
+      <section className="lammah-card rounded-[var(--cxa-radius-md)] p-5 sm:p-6" aria-label="فئات عضوية الجمعية">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-base font-bold text-[var(--cxa-ink-text)]">فئات العضوية في الجمعية</h3>
+            <p className="mt-1 text-xs text-[var(--cxa-slate)]">الأسعار المنشورة رسميًا، ويتم تأكيدها عند تقديم الطلب.</p>
+          </div>
+          <a href={OFFICIAL_MEMBERSHIP_SOURCE} target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] px-4 text-xs font-bold text-white hover:opacity-90">
+            صفحة العضويات الرسمية ↗
+          </a>
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {OFFICIAL_MEMBERSHIP_PLANS.map(plan => (
+            <div key={plan.slug} className="rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-[var(--cxa-surface)]/40 p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-[var(--cxa-indigo)]">{plan.name}</span>
+                {activeMember.membershipTier === plan.name && (
+                  <span className="rounded-full bg-[var(--cxa-mist)] px-2 py-0.5 text-[10px] font-semibold text-[var(--cxa-indigo)]">حساب العرض</span>
+                )}
+              </div>
+              <p className="mt-3 text-lg font-bold tabular-nums text-[var(--cxa-ink-text)]">
+                {plan.priceSar.toLocaleString('ar-SA')} <span className="text-xs font-medium text-[var(--cxa-slate)]">ر.س / سنة</span>
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--cxa-slate)]">{plan.perks.slice(0, 2).join(' · ')}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <StaggerGrid className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Goals & Interests */}

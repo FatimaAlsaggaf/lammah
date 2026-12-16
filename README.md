@@ -117,3 +117,20 @@ npm run check
 - تتساوى المراكز إذا تساوى الرصيد، ويمكن عرض الإجمالي أو نقاط آخر 30 يومًا من تواريخ العمليات المسجلة.
 - عرض اسم العضو مشروط بموافقته القابلة للسحب. أسماء نموذج العرض افتراضية، وأي حساب فعلي لا يُعرض افتراضيًا.
 - التكريم حاليًا **مقترح معنوي**، ويتطلب اعتماد الجمعية لقواعده وأهليته قبل إطلاقه على بيانات حقيقية.
+
+
+## CXA member information and trusted assistant answers
+
+The agent now has a **source-linked public knowledge lookup** for membership plans, published prices, membership cards, upgrades, annual renewal, activation, events overview, and support. Questions without supporting evidence are referred to **pr@cxa.sa**, not answered with invented account status or payment information.
+
+- [Current official memberships](https://cxa.sa/membership) — verified on 16 Dec 2026: منتسب 250 SAR/year, سفير 750 SAR/year, داعم 100,000 SAR/year. A historical association PDF mentions 700 SAR for سفير, so real fees must be confirmed at application time.
+- [Association FAQs provided to participants](https://drive.google.com/file/d/1BD-2oisr7hu0C3MUiqCgqQbac7fPDj8S/view) — processes for joining, upgrading, activation, support and the membership card.
+- [CXA official site](https://cxa.sa/) — public information; internal events and member profile data remain fictional in the current prototype.
+
+Official public reference information lives in \`src/services/associationKnowledge.ts\`; the agent can call \`lookupAssociationKnowledge\`. It uses a small deterministic curated retrieval layer. **This is not a trained vector-search RAG system or a real integration to CXA membership systems.**
+
+## Moving to a shared database
+
+See \`docs/SUPABASE_SETUP.md\` and \`docs/supabase-schema-proposal.sql\`. A standalone Supabase project is required before implementing centralized identities and records. The existing Supabase free organization has reached its two-project limit, so this project intentionally does not touch the existing Wasla databases.
+
+Real member records must never be sent into the current client-controlled demo API; replace it with validated Auth, server-derived permissions and RLS first.
