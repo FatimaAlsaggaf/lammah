@@ -4,6 +4,7 @@ import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target 
 import { useLammah } from '../../context/LammahContext';
 import { calculateMemberPoints, daysUntilRenewal, getMemberBadgeTier, getParticipationLeaderboard, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
+import { OFFICIAL_MEMBERSHIP_PLANS } from '../../services/associationKnowledge';
 import { AnimatedCounter, LAMMAH_EASE, RadialRingProgress } from '../../components/motion/LammahMotion';
 
 export function MemberDashboardPage() {
@@ -20,6 +21,7 @@ export function MemberDashboardPage() {
   const renewalSubmitted = db.renewalFeedbacks.some((entry) => entry.memberId === activeMember.id);
   const daysLeft = daysUntilRenewal(activeMember.renewalDate);
   const firstName = activeMember.fullName.split(' ')[0] ?? activeMember.fullName;
+  const activePlan = OFFICIAL_MEMBERSHIP_PLANS.find(plan => plan.name === activeMember.membershipTier);
 
   const ask = (event: React.FormEvent) => {
     event.preventDefault();
@@ -60,12 +62,40 @@ export function MemberDashboardPage() {
         </button>
       </motion.section>
 
+      <section aria-labelledby="current-membership-title"
+        className="lammah-card flex flex-col gap-4 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-line)] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex min-w-0 items-start gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--cxa-radius-md)] bg-[var(--cxa-indigo-soft)] text-[var(--cxa-indigo)]">
+            <Award className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[var(--cxa-slate)]">عضويتك في الجمعية</p>
+            <h3 id="current-membership-title" className="mt-1 text-lg font-bold text-[var(--cxa-indigo)]">
+              {activeMember.fullName} · {activeMember.membershipTier}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--cxa-slate)]">
+              {activePlan ? activePlan.perks.slice(0, 2).join(' · ') : 'تفاصيل العضوية'}
+            </p>
+          </div>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-3 sm:justify-end">
+          <div className="text-xs text-[var(--cxa-slate)]">
+            <span className="block">تاريخ التجديد المسجل</span>
+            <strong className="mt-1 block font-semibold tabular-nums text-[var(--cxa-ink-text)]">{activeMember.renewalDate}</strong>
+          </div>
+          <button type="button" onClick={() => setMemberRoute('profile')}
+            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/40 px-4 text-sm font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
+            ملفي ومزايا عضويتي <ArrowLeft className="h-4 w-4" />
+          </button>
+        </div>
+      </section>
+
       <section aria-label="ملخص تقدم العضو" className="rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-line)] bg-white/85 p-5 shadow-[0_9px_35px_-30px_rgba(29,40,74,.3)] dark:border-white/10 dark:bg-[var(--cxa-ink)] sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
           <div className="flex min-w-0 items-center gap-3.5 lg:w-[32%]">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--cxa-radius-md)] bg-[var(--cxa-surface)] text-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] dark:text-[var(--cxa-lavender)]"><Award className="h-5 w-5" /></span>
             <div className="min-w-0">
-              <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">مستواك الحالي (تجريبي)</p>
+              <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">مستوى مشاركتك</p>
               <p className="truncate text-base font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-white)]">{tier.title}</p>
               <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
                 {tier.nextTierPoints ? 'متبقي ' + tier.pointsRemaining + ' نقطة للمستوى التالي' : 'وصلت لأعلى مستوى تقديري'}

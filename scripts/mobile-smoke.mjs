@@ -64,6 +64,15 @@ try {
     await checkWidth(page, 'member onboarding ' + width);
     await page.getByRole('button', { name: 'إغلاق نافذة تحديد الأهداف' }).click();
     await checkWidth(page, 'member dashboard ' + width);
+    await page.getByRole('heading', { name: /سارة العتيبي · سفير/ }).waitFor();
+    await page.getByRole('button', { name: 'ملفي ومزايا عضويتي' }).waitFor();
+    if (width >= 1024) {
+      const sidebarBrand = page.locator('.lammah-sidebar').first();
+      assert.equal(await sidebarBrand.getByRole('img', { name: 'شعار لمّاح' }).count(), 0,
+        'association logo is dominant in sidebar');
+      await sidebarBrand.getByRole('img', { name: 'جمعية تجربة العميل' }).waitFor();
+    }
+
     if (width >= 1024) {
       const activeSidebarButton = page.getByRole('navigation', { name: 'التنقل الرئيسي' })
         .getByRole('button', { name: 'الرئيسية' });

@@ -124,8 +124,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       {/* Brand Header */}
       <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10">
         <div className="flex items-center gap-3 min-w-0">
-          <AssociationLogo className="!w-[120px]" />
-          <BrandLogo compact size="sm" />
+          <AssociationLogo className="!w-[136px]" />
+          <span className="border-r border-[var(--cxa-line)] pr-3 text-sm font-extrabold text-[var(--cxa-indigo)]">لمّاح</span>
         </div>
         <button
           type="button"
@@ -185,7 +185,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               <MemberAvatar memberId={activeMember.id} size="sm" />
               <span id="member-picker-value" className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{activeMember.fullName}</span>
-                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">{activeMember.city} · عضو تجريبي</span>
+                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">عضوية {activeMember.membershipTier} · حساب تجريبي</span>
               </span>
               <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--cxa-indigo)] transition-transform duration-200 ${memberPickerOpen ? 'rotate-180' : ''}`} />
             </button>
@@ -389,7 +389,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
 
           <div className="flex items-center gap-2.5 shrink-0">
             <AssociationLogo className="!w-[120px] lg:hidden" />
-            <span className="hidden lg:inline text-xs font-medium text-[var(--cxa-slate)]">جمعية تجربة العميل · لمّاح</span>
+            <span className="hidden lg:inline text-xs font-medium text-[var(--cxa-slate)]">لمّاح · تجربة العضوية</span>
 
 
           </div>
