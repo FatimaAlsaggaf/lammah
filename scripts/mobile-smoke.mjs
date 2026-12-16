@@ -68,6 +68,27 @@ try {
     await page.getByText('عضوية سفير', { exact: true }).first().waitFor();
     await page.getByText('هدفك الحالي', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'ملفي ومزايا عضويتي' }).waitFor();
+    await page.getByRole('button', { name: 'ملفي ومزايا عضويتي' }).click();
+    await page.getByRole('heading', { name: 'محفظة العضوية' }).waitFor();
+    const wallet = page.getByRole('group', { name: 'محفظة بطاقات العضوية' });
+    assert.equal(await wallet.locator('[data-wallet-card]').count(), 3, 'three real CXA membership categories');
+    assert.equal(await wallet.locator('[data-wallet-card][data-current="true"]').count(), 1, 'exactly one active demo tier');
+    const activeWalletCard = wallet.getByRole('button', { name: 'عرض تفاصيل عضوية سفير' });
+    await activeWalletCard.click();
+    assert.equal(await activeWalletCard.getAttribute('aria-expanded'), 'true', 'tap should pull active membership card');
+    await page.getByText('بطاقة حسابك النشط', { exact: true }).waitFor();
+    await wallet.getByRole('button', { name: 'إعادة البطاقة إلى المحفظة' }).click({ position: { x: 20, y: 180 } });
+    assert.equal(await activeWalletCard.getAttribute('aria-expanded'), 'false', 'wallet pocket tucks card back');
+    await wallet.getByRole('button', { name: 'عرض تفاصيل عضوية منتسب' }).click();
+    await page.getByText('فئة متاحة للاطلاع، وليست مفعّلة في حسابك').waitFor();
+    await checkWidth(page, 'membership wallet ' + width);
+    if (width < 1024) {
+      await page.getByRole('navigation', { name: 'التنقل السريع للجوال' })
+        .getByRole('button', { name: 'الرئيسية' }).click();
+    } else {
+      await page.getByRole('navigation', { name: 'التنقل الرئيسي' })
+        .getByRole('button', { name: 'الرئيسية' }).click();
+    }
     if (width >= 1024) {
       const sidebarBrand = page.locator('.lammah-sidebar').first();
       assert.equal(await sidebarBrand.getByRole('img', { name: 'شعار لمّاح' }).count(), 0,
@@ -90,6 +111,11 @@ try {
       const inactiveIcon = await agentNav.locator('.lammah-sidebar-icon')
         .evaluate(el => getComputedStyle(el).color);
       assert.notEqual(inactiveIcon, 'rgb(99, 97, 110)', 'inactive icons must no longer be muted grey');
+      await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
+      await page.getByRole('navigation', { name: 'التنقل الرئيسي' }).waitFor({ state: 'hidden' });
+      await checkWidth(page, 'collapsed desktop sidebar ' + width);
+      await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
+      await page.getByRole('navigation', { name: 'التنقل الرئيسي' }).waitFor({ state: 'visible' });
     }
 
 
@@ -156,6 +182,10 @@ try {
       const paperBackground = await page.locator('.lammah-paper-note').first()
         .evaluate(el => getComputedStyle(el).backgroundColor);
       assert.notEqual(paperBackground, 'rgba(0, 0, 0, 0)', 'notes should have a real paper color');
+      const noteTexture = await page.locator('.lammah-paper-note').first()
+        .evaluate(el => getComputedStyle(el).backgroundImage);
+      assert(noteTexture.includes('repeating-linear-gradient'),
+        'paper notes should keep ruled-paper texture');
       await checkWidth(page, 'sticky note canvas ' + width);
       await nav.getByRole('button', { name: 'الرئيسية' }).click();
       await page.getByRole('button', { name: 'فتح القائمة الجانبية' }).click();
