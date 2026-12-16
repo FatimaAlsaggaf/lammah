@@ -513,8 +513,7 @@ export function AdminProposalsPage() {
                           </button>
                         )}
 
-                        {proposal.status !== 'rejected' && (
-                          <button
+                        <button
                             type="button"
                             onClick={() => setProposalStatus(proposal.id, 'rejected')}
                             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-amber-text)]/30 bg-[var(--cxa-surface)] dark:bg-[var(--cxa-indigo)]/15 text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] text-xs font-semibold hover:bg-[var(--cxa-indigo)]/15 dark:hover:bg-[var(--cxa-indigo)]/25"
@@ -522,7 +521,6 @@ export function AdminProposalsPage() {
                             <XCircle className="w-3.5 h-3.5" />
                             <span>رفض المقترح</span>
                           </button>
-                        )}
                       </div>
                     )}
                   </div>
