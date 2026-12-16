@@ -13,6 +13,7 @@ import {
 } from './analytics';
 import {
   approveAndPublishProposalAsOpportunity,
+  updateProposalDecision,
   confirmRegistrationAttendance,
   registerMemberForOpportunity,
   saveMemberOnboardingAndGoals,
@@ -230,4 +231,28 @@ test('agent gives source-linked knowledge, and member cannot retrieve all feedba
   const denied=executeLammahTool('summarizeMemberFeedback',{},
     {db,activeMemberId:'mem-1',actorRole:'member'});
   assert.ok(denied.result.error);
+});
+
+test('rejected proposals cannot publish, and published proposals cannot duplicate opportunities', () => {
+  const db = structuredClone(INITIAL_DEMO_DATABASE);
+  const id = 'prop-seed-1';
+  const details = {
+    title: 'مختبر تجربة المريض',
+    shortDescription: 'فعالية مهنية قيد المراجعة.',
+    category: 'ورشة عمل' as const,
+    date: '2027-01-15',
+    time: '06:00 مساء',
+    location: 'الرياض',
+    attendanceMode: 'حضوري' as const,
+    capacity: 30,
+  };
+  const rejected = updateProposalDecision(db,id,'rejected','تم رفض الموعد المقترح.');
+  assert.equal(approveAndPublishProposalAsOpportunity(rejected,id,details).opportunity,null);
+  const reopened = updateProposalDecision(rejected,id,'under_review','ستتم مراجعة الموعد.');
+  const published = approveAndPublishProposalAsOpportunity(reopened,id,details);
+  assert.ok(published.opportunity);
+  assert.equal(published.db.initiativeProposals.find(p=>p.id===id)?.status,'approved');
+  const duplicate = approveAndPublishProposalAsOpportunity(published.db,id,details);
+  assert.equal(duplicate.opportunity,null);
+  assert.equal(duplicate.db.opportunities.length,published.db.opportunities.length);
 });

@@ -8,6 +8,8 @@ import {
   Sparkles,
   Users,
   XCircle,
+  ArrowLeft,
+  ClipboardCheck,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { analyzeInterestAndUnmetNeeds } from '../../services/analytics';
@@ -27,6 +29,39 @@ import {
   ThinkingSkeleton,
 } from '../../components/motion/LammahMotion';
 
+type DiscoverySummary = { members: number; gaps: number; added: number; pending: number };
+function ProposalReviewNotes({ proposal, onSave }: {
+  proposal: InitiativeProposal;
+  onSave: (id: string, status: ProposalStatus, notes: string) => void;
+}) {
+  const [notes, setNotes] = useState(proposal.adminNotes ?? '');
+  const [saved, setSaved] = useState(false);
+  return (
+    <details className="rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-[var(--cxa-paper)]/70 px-4 py-3">
+      <summary className="min-h-9 cursor-pointer text-sm font-semibold text-[var(--cxa-indigo)]">
+        {proposal.adminNotes ? 'مراجعة ملاحظة الإدارة' : 'إضافة ملاحظة للإدارة'}
+      </summary>
+      <div className="pt-2">
+        <label className="block text-xs font-medium text-[var(--cxa-slate)]" htmlFor={`review-note-${proposal.id}`}>
+          ملاحظة داخلية للقرار — لا تُرسل للعضو
+        </label>
+        <textarea id={`review-note-${proposal.id}`} rows={2} value={notes}
+          onChange={event => { setNotes(event.target.value); setSaved(false); }}
+          placeholder="مثال: مراجعة الجدول الزمني مع فريق الفعاليات..."
+          className="mt-2 w-full rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-line)] bg-white p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)]" />
+        <div className="mt-2 flex items-center gap-3">
+          <button type="button" disabled={!notes.trim() || notes.trim() === (proposal.adminNotes ?? '').trim()}
+            onClick={() => { onSave(proposal.id, proposal.status === 'new' ? 'under_review' : proposal.status, notes.trim()); setSaved(true); }}
+            className="min-h-10 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] px-4 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">
+            حفظ الملاحظة
+          </button>
+          {saved && <span role="status" className="text-xs font-medium text-[var(--cxa-indigo)]">حُفظت</span>}
+        </div>
+      </div>
+    </details>
+  );
+}
+
 const STATUS_LABELS: Record<ProposalStatus, { text: string; tone: string }> = {
   new: { text: 'جديد', tone: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]' },
   under_review: { text: 'قيد المراجعة', tone: 'text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)]' },
@@ -40,7 +75,7 @@ export function AdminProposalsPage() {
   const [statusFilter, setStatusFilter] = useState<'all' | ProposalStatus>('all');
   const [discovering, setDiscovering] = useState(false);
   const [discoveryError, setDiscoveryError] = useState<string | null>(null);
-  const [discoveryNote, setDiscoveryNote] = useState<string | null>(null);
+  const [discoverySummary, setDiscoverySummary] = useState<DiscoverySummary | null>(null);
 
   // Modal state for reviewing, editing details, and publishing an approved proposal
   const [publishingProposal, setPublishingProposal] = useState<InitiativeProposal | null>(null);
@@ -99,12 +134,20 @@ export function AdminProposalsPage() {
   const handleRunAiDiscovery = async () => {
     setDiscovering(true);
     setDiscoveryError(null);
-    setDiscoveryNote(null);
+    setDiscoverySummary(null);
     try {
       const res = await requestAdminUnmetNeedsDiscovery(db);
+      if (!res.executedTools?.some(tool => tool.name === 'analyzeUnmetNeeds')) {
+        throw new Error('لم يُكمل الوكيل خطوة تحليل الاحتياجات؛ أعيدي تشغيل الفحص.');
+      }
+      const previous = new Set(db.initiativeProposals.map(proposal => proposal.id));
+      const added = res.updatedDb.initiativeProposals.filter(proposal => !previous.has(proposal.id)).length;
+      const gaps = analyzeInterestAndUnmetNeeds(res.updatedDb).filter(cluster => cluster.isUnmetGap).length;
+      const pending = res.updatedDb.initiativeProposals.filter(proposal =>
+        proposal.status === 'new' || proposal.status === 'under_review').length;
       commitDb(res.updatedDb);
-      setDiscoveryNote(res.reply);
-      showToast('أكمل وكيل لمّاح فحص الاحتياجات غير الملباة وتحديث المقترحات.');
+      setDiscoverySummary({ members: res.updatedDb.members.length, gaps, added, pending });
+      showToast(added ? 'اكتمل التحليل وأضيفت مقترحات للمراجعة.' : 'اكتمل التحليل دون تكرار المقترحات.');
     } catch (err) {
       setDiscoveryError(
         err instanceof Error ? err.message : 'تعذر تشغيل التحليل الذكي حاليًا.'
@@ -135,8 +178,7 @@ export function AdminProposalsPage() {
                 مقترحات المبادرات والورش الجديدة
               </h2>
               <p className="text-xs sm:text-sm text-[var(--cxa-lavender)] mt-1.5 leading-relaxed">
-                يحوّل لمّاح الاهتمامات المتكررة غير المغطاة إلى ملفات قرار واضحة. لا يُنشر أي مقترح
-                للأعضاء إلا بعد مراجعة الإدارة وتحديد موعده ومقره.
+                يرصد الوكيل الاهتمامات المشتركة ويجهّز المقترحات، ثم تراجعها الإدارة وتتخذ قرار النشر.
               </p>
             </div>
           </div>
@@ -175,17 +217,52 @@ export function AdminProposalsPage() {
         </div>
       )}
 
-      {discoveryNote && (
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="lammah-card rounded-[var(--cxa-radius-md)] p-5 border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/35 bg-[var(--cxa-mist)]/45 dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-sm space-y-1.5"
-        >
-          <p className="text-xs font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
-            نتيجة تحليل وكيل لمّاح:
-          </p>
-          <p className="leading-relaxed whitespace-pre-line">{discoveryNote}</p>
-        </motion.div>
+      {discoverySummary && (
+        <motion.section aria-label="نتيجة فحص الاحتياجات" role="status"
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+          className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/20 bg-white shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--cxa-line)] bg-[var(--cxa-mist)]/45 px-5 py-4 sm:px-6">
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-6 w-6 text-[var(--cxa-indigo)]" />
+              <div>
+                <h3 className="text-base font-bold text-[var(--cxa-indigo)]">اكتمل فحص الاحتياجات</h3>
+                <p className="text-xs text-[var(--cxa-slate)]">نتائج محسوبة من سجلات النموذج</p>
+              </div>
+            </div>
+            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[var(--cxa-indigo)]">الوكيل يحلّل · الإدارة تقرّر</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 px-4 py-5 sm:gap-4 sm:px-6">
+            {[
+              { label: 'عضو شمله التحليل', value: discoverySummary.members },
+              { label: 'احتياج غير ملبّى', value: discoverySummary.gaps },
+              { label: 'مقترح جديد', value: discoverySummary.added },
+            ].map(item => (
+              <div key={item.label} className="rounded-[var(--cxa-radius-md)] bg-[var(--cxa-paper)] p-3 text-center">
+                <p className="text-2xl font-extrabold tabular-nums text-[var(--cxa-indigo)]">{item.value}</p>
+                <p className="mt-1 text-[11px] font-medium text-[var(--cxa-slate)] sm:text-xs">{item.label}</p>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cxa-line)] px-5 py-4 sm:px-6">
+            <p className="max-w-xl text-sm leading-relaxed text-[var(--cxa-ink-text)]">
+              {discoverySummary.added > 0
+                ? 'جهز الوكيل مقترحات جديدة. دور الإدارة الآن مراجعتها واتخاذ القرار.'
+                : discoverySummary.pending > 0
+                  ? 'لم يُنشأ مقترح مكرر. توجد مقترحات سابقة بانتظار قرار الإدارة.'
+                  : 'لا توجد مقترحات جديدة تحتاج الاعتماد حاليًا.'}
+            </p>
+            {discoverySummary.pending > 0 && (
+              <button type="button"
+                onClick={() => {
+                  setStatusFilter(discoverySummary.added > 0 ? 'new' : 'under_review');
+                  document.getElementById('proposal-review-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] px-4 text-sm font-semibold text-white hover:opacity-90">
+                <ClipboardCheck className="h-4 w-4" /> مراجعة المقترحات <ArrowLeft className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </motion.section>
       )}
 
       {/* Compact Unmet Gaps Strip */}
@@ -226,6 +303,7 @@ export function AdminProposalsPage() {
       <div
         role="group"
         aria-label="تصفية المقترحات حسب الحالة"
+        id="proposal-review-list"
         className="flex items-center gap-1 p-1 bg-[var(--cxa-mist)]/50 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/14 rounded-[var(--cxa-radius-sm)] w-fit max-w-full overflow-x-auto"
       >
         {(
@@ -386,6 +464,14 @@ export function AdminProposalsPage() {
                     </div>
                   </div>
 
+                  {(proposal.status === 'new' || proposal.status === 'under_review') && (
+                    <div className="px-6 pb-5">
+                      <ProposalReviewNotes proposal={proposal} onSave={setProposalStatus} />
+                    </div>
+                  )}
+                  {proposal.adminNotes && proposal.status !== 'new' && proposal.status !== 'under_review' && (
+                    <p className="px-6 pb-4 text-xs text-[var(--cxa-slate)]">ملاحظة الإدارة: {proposal.adminNotes}</p>
+                  )}
                   {/* Decision Footer */}
                   <div className="px-6 py-4 bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 flex flex-wrap items-center justify-between gap-3">
                     {proposal.status === 'approved' ? (
@@ -395,6 +481,16 @@ export function AdminProposalsPage() {
                           تم اعتماد هذا المقترح ونشره كفعالية متاحة للأعضاء ضمن قائمة الفرص.
                         </span>
                       </p>
+                    ) : proposal.status === 'rejected' ? (
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-xs font-medium text-[var(--cxa-slate)]">
+                          المقترح مرفوض ولا يمكن نشره قبل إعادة فتحه للمراجعة.
+                        </span>
+                        <button type="button" onClick={() => setProposalStatus(proposal.id, 'under_review')}
+                          className="min-h-10 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-indigo)]/25 px-4 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
+                          إعادة فتح للمراجعة
+                        </button>
+                      </div>
                     ) : (
                       <div className="flex flex-wrap items-center gap-2.5">
                         <motion.button
@@ -417,8 +513,7 @@ export function AdminProposalsPage() {
                           </button>
                         )}
 
-                        {proposal.status !== 'rejected' && (
-                          <button
+                        <button
                             type="button"
                             onClick={() => setProposalStatus(proposal.id, 'rejected')}
                             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-amber-text)]/30 bg-[var(--cxa-surface)] dark:bg-[var(--cxa-indigo)]/15 text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] text-xs font-semibold hover:bg-[var(--cxa-indigo)]/15 dark:hover:bg-[var(--cxa-indigo)]/25"
@@ -426,7 +521,6 @@ export function AdminProposalsPage() {
                             <XCircle className="w-3.5 h-3.5" />
                             <span>رفض المقترح</span>
                           </button>
-                        )}
                       </div>
                     )}
                   </div>

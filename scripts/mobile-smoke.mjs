@@ -64,6 +64,15 @@ try {
     await checkWidth(page, 'member onboarding ' + width);
     await page.getByRole('button', { name: 'إغلاق نافذة تحديد الأهداف' }).click();
     await checkWidth(page, 'member dashboard ' + width);
+    await page.getByRole('heading', { name: /سارة العتيبي · سفير/ }).waitFor();
+    await page.getByRole('button', { name: 'ملفي ومزايا عضويتي' }).waitFor();
+    if (width >= 1024) {
+      const sidebarBrand = page.locator('.lammah-sidebar').first();
+      assert.equal(await sidebarBrand.getByRole('img', { name: 'شعار لمّاح' }).count(), 0,
+        'association logo is dominant in sidebar');
+      await sidebarBrand.getByRole('img', { name: 'جمعية تجربة العميل' }).waitFor();
+    }
+
     if (width >= 1024) {
       const activeSidebarButton = page.getByRole('navigation', { name: 'التنقل الرئيسي' })
         .getByRole('button', { name: 'الرئيسية' });
@@ -174,6 +183,31 @@ try {
       await page.getByRole('menuitem', { name: 'تسجيل الخروج' }).click();
       await page.getByRole('button', { name: 'استكشاف لوحة إدارة الجمعية' }).click();
       await checkWidth(page, 'desktop admin dashboard ' + width);
+    }
+
+    // Administration decides; agent analysis does not await a text reply.
+    if (width === 390 || width === 1440) {
+      if (width < 1024) {
+        await page.getByRole('navigation', { name: 'التنقل السريع للجوال' })
+          .getByRole('button', { name: 'المقترحات' }).click();
+      } else {
+        await page.getByRole('navigation', { name: 'التنقل الرئيسي' })
+          .getByRole('button', { name: /مقترحات الوكيل/ }).click();
+      }
+      await page.getByRole('heading', { name: 'مقترحات المبادرات والورش الجديدة' }).waitFor();
+      const reviewNotes = page.locator('details').filter({ has: page.locator('#review-note-prop-seed-1') }).first();
+      await reviewNotes.locator('summary').click();
+      const field = reviewNotes.getByRole('textbox', { name: /ملاحظة داخلية للقرار/ });
+      await field.fill('مراجعة الجدول الزمني مع فريق الفعاليات.');
+      await reviewNotes.getByRole('button', { name: 'حفظ الملاحظة' }).click();
+      await reviewNotes.getByText('حُفظت').waitFor();
+      const review = await page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('lammah_cx_demo_db_v1') || '{}');
+        return saved.initiativeProposals?.find(p => p.id === 'prop-seed-1');
+      });
+      assert.equal(review.adminNotes, 'مراجعة الجدول الزمني مع فريق الفعاليات.');
+      assert.equal(review.status, 'under_review', 'writing an admin note must not publish the proposal');
+      await checkWidth(page, 'admin proposal review ' + width);
     }
 
     assert.equal(jsErrors.length, 0, 'JavaScript page errors at ' + width + ': ' + jsErrors.join('; '));
