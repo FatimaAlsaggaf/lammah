@@ -100,6 +100,15 @@ export function AdminProposalsPage() {
   }, [db.initiativeProposals, statusFilter]);
 
   const totalMembers = Math.max(1, db.members.length);
+  const nextReviewStatus: 'new' | 'under_review' = db.initiativeProposals.some(
+    proposal => proposal.status === 'new'
+  ) ? 'new' : 'under_review';
+  const navigateToReviews = () => {
+    setStatusFilter(nextReviewStatus);
+    document.getElementById('proposal-review-list')?.scrollIntoView({
+      behavior: 'smooth', block: 'start'
+    });
+  };
 
   const openPublishModal = (proposal: InitiativeProposal) => {
     setPublishingProposal(proposal);
@@ -171,14 +180,14 @@ export function AdminProposalsPage() {
           <div className="flex items-start gap-4 max-w-2xl">
             <LammahOrb state={discovering ? 'thinking' : 'idle'} size="md" />
             <div>
-              <p className="text-xs font-semibold text-[var(--cxa-gold)]">
-                اكتشاف الفجوات بالذكاء الاصطناعي · حوكمة الاعتماد قبل النشر
+              <p className="text-xs font-semibold text-[var(--cxa-lavender)]">
+                من صوت العضو إلى مبادرة قابلة للتنفيذ
               </p>
               <h2 className="text-xl sm:text-2xl font-bold mt-1">
-                مقترحات المبادرات والورش الجديدة
+                مقترحات المبادرات
               </h2>
               <p className="text-xs sm:text-sm text-[var(--cxa-lavender)] mt-1.5 leading-relaxed">
-                يرصد الوكيل الاهتمامات المشتركة ويجهّز المقترحات، ثم تراجعها الإدارة وتتخذ قرار النشر.
+                لمّاح يكتشف الاحتياجات المشتركة ويقترح المبادرات؛ القرار النهائي بيد إدارة الجمعية.
               </p>
             </div>
           </div>
@@ -197,14 +206,32 @@ export function AdminProposalsPage() {
               <Sparkles className="w-4 h-4" />
             )}
             <span>
-              {discovering ? 'جاري التحليل عبر Gemini...' : 'اكتشاف احتياجات جديدة بـ لمّاح'}
+              {discovering ? 'جاري التحليل عبر Gemini...' : 'تحليل احتياجات الأعضاء'}
             </span>
           </motion.button>
         </div>
       </motion.section>
 
+      <section aria-label="كيف تعمل مقترحات الوكيل" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {[
+          { step: '01', label: 'اكتشاف الاحتياج', detail: 'يحلّل لمّاح الاهتمامات ويرصد الفجوات' },
+          { step: '02', label: 'مراجعة الإدارة', detail: 'قرار بالموافقة أو التعديل أو الرفض' },
+          { step: '03', label: 'نشر المبادرة', detail: 'بعد الاعتماد فقط تظهر ضمن الفرص' },
+        ].map((step) => (
+          <div key={step.step} className="flex items-start gap-3 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white px-4 py-3">
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo-soft)] text-xs font-extrabold tabular-nums text-[var(--cxa-indigo)]">
+              {step.step}
+            </span>
+            <span className="min-w-0">
+              <strong className="block text-sm text-[var(--cxa-ink-text)]">{step.label}</strong>
+              <span className="mt-0.5 block text-xs leading-relaxed text-[var(--cxa-slate)]">{step.detail}</span>
+            </span>
+          </div>
+        ))}
+      </section>
+
       {discovering && (
-        <ThinkingSkeleton label="وكيل لمّاح يحلل اهتمامات الأعضاء ويرصد الفجوات غير المغطاة..." />
+        <ThinkingSkeleton label="لمّاح يحلّل اهتمامات الأعضاء ويتحقق من وجود مقترحات سابقة..." />
       )}
 
       {discoveryError && (
@@ -229,7 +256,7 @@ export function AdminProposalsPage() {
                 <p className="text-xs text-[var(--cxa-slate)]">نتائج محسوبة من سجلات النموذج</p>
               </div>
             </div>
-            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[var(--cxa-indigo)]">الوكيل يحلّل · الإدارة تقرّر</span>
+            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[var(--cxa-indigo)]">القرار بيد الإدارة</span>
           </div>
           <div className="grid grid-cols-3 gap-2 px-4 py-5 sm:gap-4 sm:px-6">
             {[
@@ -246,17 +273,14 @@ export function AdminProposalsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cxa-line)] px-5 py-4 sm:px-6">
             <p className="max-w-xl text-sm leading-relaxed text-[var(--cxa-ink-text)]">
               {discoverySummary.added > 0
-                ? 'جهز الوكيل مقترحات جديدة. دور الإدارة الآن مراجعتها واتخاذ القرار.'
+                ? 'تم إنشاء مقترحات جديدة؛ راجعي تفاصيلها ثم اختاري الإجراء المناسب.'
                 : discoverySummary.pending > 0
-                  ? 'لم يُنشأ مقترح مكرر. توجد مقترحات سابقة بانتظار قرار الإدارة.'
-                  : 'لا توجد مقترحات جديدة تحتاج الاعتماد حاليًا.'}
+                  ? 'لا توجد مقترحات جديدة؛ المقترحات الحالية تحتاج قرار الإدارة.'
+                  : 'اكتمل التحليل؛ لا توجد مقترحات تنتظر قرارًا حاليًا.'}
             </p>
             {discoverySummary.pending > 0 && (
               <button type="button"
-                onClick={() => {
-                  setStatusFilter(discoverySummary.added > 0 ? 'new' : 'under_review');
-                  document.getElementById('proposal-review-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
+                onClick={navigateToReviews}
                 className="inline-flex min-h-11 items-center gap-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] px-4 text-sm font-semibold text-white hover:opacity-90">
                 <ClipboardCheck className="h-4 w-4" /> مراجعة المقترحات <ArrowLeft className="h-4 w-4" />
               </button>
@@ -270,7 +294,7 @@ export function AdminProposalsPage() {
         <section className="lammah-card rounded-[var(--cxa-radius-md)] p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-              فجوات الاهتمام غير الملباة حاليًا ({unmetNeeds.length})
+              احتياجات تنتظر مبادرة ({unmetNeeds.length})
             </h3>
             <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
               0 فعاليات منشورة تغطي هذه المجالات
@@ -280,7 +304,7 @@ export function AdminProposalsPage() {
             {unmetNeeds.map((gap) => (
               <div
                 key={gap.topic}
-                className="p-3.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-surface)] dark:bg-[var(--cxa-error-soft)] border border-[var(--cxa-amber-text)]/25 dark:border-[var(--cxa-amber-text)]/35 flex items-center justify-between gap-3"
+                className="flex items-center justify-between gap-3 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-indigo)]/15 bg-[var(--cxa-mist)]/35 p-4"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] truncate">
@@ -291,7 +315,7 @@ export function AdminProposalsPage() {
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] whitespace-nowrap shrink-0">
-                  {gap.existingProposalId ? 'له مقترح أدناه' : 'بحاجة لمقترح'}
+                  {gap.existingProposalId ? 'له مقترح للمراجعة' : 'لم يُقترح بعد'}
                 </span>
               </div>
             ))}

@@ -125,7 +125,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10">
         <div className="flex items-center gap-3 min-w-0">
           <AssociationLogo className="!w-[136px]" />
-          <span className="border-r border-[var(--cxa-line)] pr-3 text-sm font-extrabold text-[var(--cxa-indigo)]">لمّاح</span>
+          <span className="border-r border-[var(--cxa-line)] pr-3 text-xs font-bold tracking-wide text-[var(--cxa-indigo)]">لمّاح</span>
         </div>
         <button
           type="button"
@@ -185,7 +185,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               <MemberAvatar memberId={activeMember.id} size="sm" />
               <span id="member-picker-value" className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{activeMember.fullName}</span>
-                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">عضوية {activeMember.membershipTier} · حساب تجريبي</span>
+                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">عضوية {activeMember.membershipTier} · حساب عرض</span>
               </span>
               <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--cxa-indigo)] transition-transform duration-200 ${memberPickerOpen ? 'rotate-180' : ''}`} />
             </button>
@@ -212,7 +212,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                       <MemberAvatar memberId={m.id} size="sm" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-semibold">{m.fullName}</span>
-                        <span className="block truncate text-[11px] opacity-70">{m.city} · {m.jobTitle}</span>
+                        <span className="block truncate text-[11px] opacity-70">{m.membershipTier} · {m.city}</span>
                       </span>
                       {selected && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
                     </button>
