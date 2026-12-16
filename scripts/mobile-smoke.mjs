@@ -185,6 +185,31 @@ try {
       await checkWidth(page, 'desktop admin dashboard ' + width);
     }
 
+    // Administration decides; agent analysis does not await a text reply.
+    if (width === 390 || width === 1440) {
+      if (width < 1024) {
+        await page.getByRole('navigation', { name: 'التنقل السريع للجوال' })
+          .getByRole('button', { name: 'المقترحات' }).click();
+      } else {
+        await page.getByRole('navigation', { name: 'التنقل الرئيسي' })
+          .getByRole('button', { name: /مقترحات الوكيل/ }).click();
+      }
+      await page.getByRole('heading', { name: 'مقترحات المبادرات والورش الجديدة' }).waitFor();
+      const reviewNotes = page.locator('details').filter({ hasText: 'إضافة ملاحظة للإدارة' }).first();
+      await reviewNotes.locator('summary').click();
+      const field = reviewNotes.getByRole('textbox', { name: /ملاحظة داخلية للقرار/ });
+      await field.fill('مراجعة الجدول الزمني مع فريق الفعاليات.');
+      await reviewNotes.getByRole('button', { name: 'حفظ الملاحظة' }).click();
+      await reviewNotes.getByText('حُفظت').waitFor();
+      const review = await page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem('lammah_cx_demo_db_v1') || '{}');
+        return saved.initiativeProposals?.find(p => p.id === 'prop-seed-1');
+      });
+      assert.equal(review.adminNotes, 'مراجعة الجدول الزمني مع فريق الفعاليات.');
+      assert.equal(review.status, 'under_review', 'writing an admin note must not publish the proposal');
+      await checkWidth(page, 'admin proposal review ' + width);
+    }
+
     assert.equal(jsErrors.length, 0, 'JavaScript page errors at ' + width + ': ' + jsErrors.join('; '));
     console.log('PASS viewport ' + width + 'px: landing, demo login, navigation, admin');
     await page.close();
