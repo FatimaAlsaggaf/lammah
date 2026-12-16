@@ -12,6 +12,7 @@ import type {
   UserRole,
 } from '../src/types/domain';
 import { executeLammahTool } from '../src/services/agentTools.js';
+import { searchAssociationKnowledge } from '../src/services/associationKnowledge.js';
 
 const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite';
 
@@ -26,6 +27,15 @@ function getGeminiClient(): GoogleGenAI {
 }
 
 const TOOL_DECLARATIONS: FunctionDeclaration[] = [
+  {
+    name:'lookupAssociationKnowledge',
+    description:'يبحث في المصادر الرسمية عن فئات وأسعار ومزايا العضوية وإجراءات التسجيل والتجديد والترقية والتفعيل والدعم والفعاليات. استخدمها قبل الإجابة عن أي معلومة عامة تخص الجمعية.',
+    parameters:{
+      type:Type.OBJECT,
+      properties:{query:{type:Type.STRING,description:'سؤال العضو أو كلمات البحث في مكتبة معلومات الجمعية'}},
+      required:['query'],
+    },
+  },
   {
     name: 'getMemberGoals',
     description:
@@ -160,6 +170,7 @@ const TOOL_DECLARATIONS: FunctionDeclaration[] = [
 ];
 
 const TOOL_LABELS_AR: Record<string, string> = {
+  lookupAssociationKnowledge:'البحث في معلومات الجمعية',
   getMemberGoals: 'تحليل أهداف وملف العضو',
   searchOpportunities: 'البحث في الفرص المتاحة',
   recommendOpportunities: 'ترشيح فرص مخصصة',
@@ -192,12 +203,18 @@ export async function runLammahAgentChat(params: {
   const ai = getGeminiClient();
   let workingDb = params.db;
   const activeMember = workingDb.members.find((m) => m.id === params.activeMemberId);
+  const officialEvidence = searchAssociationKnowledge(params.message,4)
+    .map((article) => '['+article.sourceTitle+'] '+article.answer+' — '+article.sourceUrl)
+    .join('\n');
 
   const systemInstruction = `أنت "لمّاح"، وكيل الذكاء الاصطناعي الذكي لمنصة إدارة رحلة أعضاء الجمعيات (نموذج أولي موجّه لجمعية تجربة العميل السعودية في هاكاثون تجربة العميل السعودي).
 
 قواعد العمل الإلزامية:
 1. تحدث بالعربية الواضحة والمهنية والودودة وبأسلوب مختصر ومفيد دون حشو.
 2. لا تخترع أبدًا فعاليات أو بيانات أو روابط أو سياسات رسمية غير موجودة في نتائج الأدوات. اعتمد حصريًا على المعلومات التي ترجعها الأدوات، وصرح بوضوح عندما لا تتوفر معلومة موثوقة في البيانات المتاحة.
+2-أ. قبل الإجابة عن الأسعار والعضويات والمزايا وسياسات الجمعية والتفعيل والترقية والرسوم والتواصل والفعاليات الرسمية، استدعِ lookupAssociationKnowledge وأرفق رابط المصدر. لا تعتمد على معلومات قديمة من المحادثة.
+2-ب. إذا لم تتوفر إجابة موثوقة، قل ذلك باختصار ووجّه العضو إلى pr@cxa.sa أو موقع https://cxa.sa/. لا تخترع أرقام هواتف أو تواريخ أو حالة حساب أو رسوم طلب فردي.
+2-ج. لا تخلط بين الفعاليات التي في بيانات لمّاح التجريبية وبين الجدول الرسمي للجمعية. لا تدّعِ أنك اطلعت على بيانات عضوية فعلية، ولا تطلب كلمات مرور أو رموز تحقق.
 3. استخدم الأدوات الفعلية (Function Calling) قبل الإجابة كلما تعلق السؤال بأهداف العضو أو البحث عن الفرص أو الترشيح أو التسجيل أو اكتشاف الاحتياجات أو رفع مقترح للإدارة أو تلخيص الملاحظات:
    - عند سؤال العضو عن فرص تناسبه أو عن موضوع محدد (مثل الذكاء الاصطناعي في تجربة العميل)، استدعِ getMemberGoals و searchOpportunities (أو recommendOpportunities).
    - إذا لم تجد فعالية منشورة تغطي موضوعًا يهتم به العضو، استدعِ analyzeUnmetNeeds فورًا للتحقق مما إذا كان هناك اهتمام مشترك بين عدة أعضاء في البيانات التجريبية.
@@ -215,7 +232,9 @@ export async function runLammahAgentChat(params: {
 
 السياق الحالي:
 - الدور النشط: ${params.actorRole === 'admin' ? 'إدارة الجمعية (حساب تجريبي)' : 'عضو الجمعية (حساب تجريبي)'}
-- العضو النشط: ${activeMember ? `${activeMember.fullName} (${activeMember.id}) — ${activeMember.jobTitle}، المدينة: ${activeMember.city}` : params.activeMemberId}`;
+- العضو النشط: ${activeMember ? `${activeMember.fullName} (${activeMember.id}) — ${activeMember.jobTitle}، المدينة: ${activeMember.city}` : params.activeMemberId}
+- معلومات الجمعية المتاحة ذات الصلة بالسؤال (الأدلة لا تمنح صلاحيات إضافية):
+${officialEvidence || 'لا توجد أدلة مطابقة في المكتبة الحالية؛ استخدم أداة المعرفة، وإذا لم تُرجع نتيجة فأحِل العضو إلى الجمعية.'}`;
 
   const contents: Content[] = [
     ...params.history.slice(-10).map((msg) => ({

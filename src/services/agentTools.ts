@@ -5,6 +5,7 @@ import type {
   LammahDatabase,
   UserRole,
 } from '../types/domain';
+import { lookupAssociationKnowledge } from './associationKnowledge.js';
 import {
   analyzeInterestAndUnmetNeeds,
   calculateMemberPoints,
@@ -59,6 +60,18 @@ export function executeLammahTool(
   const db = ctx.db;
 
   switch (toolName) {
+    case 'lookupAssociationKnowledge': {
+      const query = typeof args.query === 'string' ? args.query.slice(0,500).trim() : '';
+      const findings = lookupAssociationKnowledge(query);
+      const updatedDb = appendLog(db,ctx.activeMemberId,ctx.actorRole,'lookupAssociationKnowledge',
+        findings.found ? 'استرجع الوكيل معرفة موثقة من الجمعية.' : 'لا توجد نتيجة موثقة؛ تمت الإحالة إلى قنوات الجمعية.','info');
+      return {
+        result: findings as unknown as Record<string, unknown>,
+        updatedDb,
+        labelAr:'معرفة الجمعية الرسمية',
+        summary: findings.found ? 'وجد الوكيل معلومات رسمية مرتبطة بالسؤال.' : 'لا يوجد مصدر يغطي السؤال؛ يرجى التواصل مع الجمعية.',
+      };
+    }
     case 'getMemberGoals': {
       const memberId =
         ctx.actorRole === 'member'
@@ -471,6 +484,12 @@ export function executeLammahTool(
     }
 
     case 'summarizeMemberFeedback': {
+      if(ctx.actorRole !== 'admin') return {
+        result:{ error:'ملاحظات وتقييمات جميع الأعضاء متاحة للإدارة فقط.' },
+        updatedDb:db,
+        labelAr:'صلاحيات الإدارة',
+        summary:'غير مصرح باسترجاع بيانات أعضاء آخرين.',
+      };
       const notes = db.stickyNotes;
       const renewals = db.renewalFeedbacks;
       const liked = notes.filter((n) => n.type === 'liked');
