@@ -1,6 +1,6 @@
 import { displayDate, displayDateTime } from '../../services/displayDate';
 import { relatedAttendanceCount } from '../../services/eventWorkflows';
-import { MemberAvatar } from '../../components/MemberAvatar';
+import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target, UserRound } from 'lucide-react';
@@ -11,14 +11,11 @@ import { OFFICIAL_MEMBERSHIP_PLANS } from '../../services/associationKnowledge';
 import { AnimatedCounter, LAMMAH_EASE, RadialRingProgress } from '../../components/motion/LammahMotion';
 
 export function MemberDashboardPage() {
-  const { db, activeMember, setMemberRoute, setOnboardingOpen, openOpportunityById, askAgentWithPrompt } = useLammah();
+  const { db, activeMember, setMemberRoute, setOnboardingOpen, openOpportunityById, askAgentWithPrompt, setLeaderboardVisibility } = useLammah();
   const [quickAsk, setQuickAsk] = useState('');
   const goals = db.memberGoals.filter((goal) => goal.memberId === activeMember.id);
   const points = calculateMemberPoints(db.pointsTransactions, activeMember.id);
   const tier = getMemberBadgeTier(points);
-  const ranking = getParticipationLeaderboard(db);
-  const leaderboardTop = ranking.slice(0, 3);
-  const ownRank = ranking.find(entry=>entry.memberId===activeMember.id);
   const recommendations = recommendOpportunitiesForMember(db, activeMember.id, 3);
   const registrations = db.registrations.filter((entry) => entry.memberId === activeMember.id && entry.status === 'registered');
   const attendances = db.attendanceRecords.filter((entry) => entry.memberId === activeMember.id && entry.verified).length;
@@ -67,17 +64,6 @@ export function MemberDashboardPage() {
           استكشف الفرص والفعاليات <ArrowLeft className="h-4 w-4" />
         </button>
       </motion.section>
-
-      <section aria-label="المتصدرون في المشاركة" className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)] p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2 text-base font-bold text-[var(--cxa-indigo)]"><Award className="h-5 w-5"/> المتصدرون</h3>
-          <button type="button" onClick={()=>setMemberRoute('points')} className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[var(--cxa-indigo)]">عرض الترتيب <ArrowLeft className="h-4 w-4"/></button>
-        </div>
-        {leaderboardTop.length?<ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-        {leaderboardTop.map((entry,i)=><motion.li key={entry.memberId} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:.25,delay:i*.08}} className={'relative flex items-center gap-2.5 rounded-xl border px-3 py-3 '+(entry.rank===1?'border-[#C6A17C]/45 bg-[#F8F2EC]':'border-[var(--cxa-line)] bg-[var(--cxa-paper)]')}><MemberAvatar memberId={entry.memberId} size="sm"/><div className="flex-1 min-w-0"><p className="truncate text-sm font-bold">{entry.fullName}</p><p className="text-xs text-[var(--cxa-slate)]">{entry.points.toLocaleString('en-US')} نقطة</p></div><span className={'grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold '+(entry.rank===1?'bg-[#A66E45] text-white':'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]')}>{entry.rank}</span></motion.li>)}
-        </ol>:<p className="mt-3 text-sm text-[var(--cxa-slate)]">ابدأ مشاركتك لتظهر في لوحة المتصدرين عند اختيارك.</p>}
-        {ownRank&&<p className="mt-3 text-xs font-semibold text-[var(--cxa-indigo)]">مركزك الحالي: {ownRank.rank} من {ranking.length} مشارك</p>}
-      </section>
 
       <section aria-labelledby="current-membership-title"
         className="lammah-card relative overflow-hidden rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-white p-5 sm:p-6">
@@ -166,6 +152,8 @@ export function MemberDashboardPage() {
           <button type="button" onClick={() => setMemberRoute('renewal')} className="min-h-10 shrink-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-error-soft)] px-4 text-[13px] font-semibold text-white hover:bg-[var(--cxa-error-soft)]">تقييم التجديد</button>
         </section>
       )}
+
+      <ParticipationLeaderboard db={db} activeMemberId={activeMember.id} onVisibilityChange={setLeaderboardVisibility} />
 
       <section aria-labelledby="recommended-opportunities" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">

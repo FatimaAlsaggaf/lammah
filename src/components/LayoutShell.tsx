@@ -40,7 +40,7 @@ export function LammahLogoMark({ light = false }: { light?: boolean }) {
   return <BrandLogo onDark={light} />;
 }
 
-function AgentNavIcon({className=''}:{className?:string}){return <span className={'inline-flex items-center justify-center '+className}><span className="flex h-5 w-5 items-center justify-center [&>span]:!h-5 [&>span]:!w-5"><LammahOrb size="sm"/></span></span>}
+function AgentNavIcon({className=''}:{className?:string}){return <span className={'inline-flex items-center justify-center '+className}><LammahOrb size="xs"/></span>}
 
 export function LayoutShell({ children, onReturnToLanding }: { children: React.ReactNode; onReturnToLanding?: () => void }) {
   const {

@@ -332,120 +332,14 @@ export function ArchitecturalGridPattern({
  * 3.6-second blinking. Its gradient is an expressive extension of CXA indigo; official brand tokens and artwork are unchanged.
  * This is a display component; it doesn't change the agent's behavior.
  */
-export function LammahOrb({
-  state = 'idle',
-  size = 'md',
-}: {
-  state?: 'idle' | 'thinking' | 'success';
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-}) {
-  const reducedMotion = useReducedMotion();
-  const uid = useId().replace(/\W/g, '');
-  const noiseId = `lammah-avatar-noise-${uid}`;
-  const grainId = `lammah-avatar-grain-${uid}`;
-  const dimensions = {
-    sm: { orb: 36, eyeWidth: 4, eyeHeight: 6, eyeGap: 7, eyeLift: -2 },
-    md: { orb: 46, eyeWidth: 6, eyeHeight: 10, eyeGap: 10, eyeLift: -2 },
-    lg: { orb: 64, eyeWidth: 8, eyeHeight: 12, eyeGap: 14, eyeLift: -4 },
-    xl: { orb: 84, eyeWidth: 10, eyeHeight: 15, eyeGap: 18, eyeLift: -4 },
-  } as const;
-  const d = dimensions[size];
-
-  return (
-    <motion.span
-      role="img"
-      aria-label={state === 'thinking' ? 'لمّاح يحلّل طلبك' : state === 'success' ? 'لمّاح أكمل الإجراء' : 'مساعد لمّاح الذكي'}
-      data-lammah-agent-avatar
-      data-agent-state={state}
-      className="relative inline-flex shrink-0 items-center justify-center align-middle"
-      style={{ width: d.orb, height: d.orb }}
-      whileHover={reducedMotion ? undefined : { scale: 1.12 }}
-      whileTap={reducedMotion ? undefined : { scaleX: 1.12, scaleY: .90 }}
-      transition={{ type: 'tween', duration: 0.8, ease: [0.34, 1.56, 0.64, 1] }}
-    >
-      <motion.span
-        aria-hidden="true"
-        className="absolute inset-[-14%] rounded-full blur-md"
-        style={{ background: '#4F46E5', opacity: 0.16 }}
-        animate={reducedMotion ? undefined : state === 'thinking'
-          ? { scale: [1, 1.13, 1], opacity: [0.11, 0.2, 0.11] }
-          : { scale: [1, 1.08, 1], opacity: [0.10,0.17,0.10] }}
-        transition={{ duration: 1.8, ease: 'easeInOut', repeat: Infinity }}
-      />
-
-      <motion.span
-        aria-hidden="true"
-        className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full"
-        style={{
-          // The original 21st.dev color stops are mapped to CXA indigo.
-          background: 'radial-gradient(circle at 50% 45%, #2F2AA8 0%, #4F46E5 38%, #8A84FF 68%, #EAE8FF 100%)',
-          boxShadow: '0 0 4px 0 rgba(79,70,229,.42), 0 0 18px 6px rgba(79,70,229,.22), inset 0 0 0 1px rgba(255,255,255,.08)',
-        }}
-        animate={reducedMotion ? undefined : state === 'thinking'
-          ? { scale: [1, 1.025, 1] }
-          : state === 'success'
-            ? { scale: [1, 1.09, 1] }
-            : { y: [0,-1.8,0], scale: [1,1.015,1] }}
-        transition={{ duration: state === 'thinking' ? 1.8 : state === 'success' ? 0.7 : 3.6, ease: 'easeInOut', repeat: state === 'thinking' ? Infinity : 0 }}
-      >
-        {/* Same two low-opacity, unique SVG turbulence textures as the reference. */}
-        <svg
-          className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
-          width="100%" height="100%" aria-hidden="true"
-        >
-          <defs>
-            <filter id={noiseId} x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch" />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-          </defs>
-          <rect width="100%" height="100%" filter={`url(#${noiseId})`} />
-        </svg>
-        <svg
-          className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
-          width="100%" height="100%" aria-hidden="true"
-        >
-          <defs>
-            <filter id={grainId} x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" stitchTiles="stitch" />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-          </defs>
-          <rect width="100%" height="100%" filter={`url(#${grainId})`} />
-        </svg>
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at 30% 24%, rgba(255,255,255,.75) 0%, rgba(255,255,255,.1) 50%, transparent 70%)' }}
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 blur-[1px]"
-          style={{ background: 'radial-gradient(circle at 62% 68%, rgba(0,0,0,.18) 0%, transparent 55%)' }}
-        />
-
-        <span
-          aria-hidden="true"
-          className="relative z-10 flex items-center justify-center"
-          style={{ gap: d.eyeGap, transform: `translateY(${d.eyeLift}px)` }}
-        >
-          {[0, 1].map((eye) => (
-            <span
-              key={eye}
-              className="lammah-avatar-eye block shrink-0 rounded-full"
-              style={{
-                width: d.eyeWidth,
-                height: d.eyeHeight,
-                background: 'linear-gradient(135deg, var(--cxa-white) 0%, var(--cxa-mist) 100%)',
-                animation: reducedMotion ? 'none' : `lammah-avatar-blink 3.6s ease-in-out ${eye * 60}ms infinite`,
-              }}
-            />
-          ))}
-        </span>
-      </motion.span>
-    </motion.span>
-  );
+export function LammahOrb({state='idle',size='md'}:{state?:'idle'|'thinking'|'success';size?:'xs'|'sm'|'md'|'lg'|'xl'}){
+ const reduce=useReducedMotion();const d={xs:23,sm:36,md:48,lg:68,xl:96}[size];const small=size==='xs';
+ return <motion.span role="img" aria-label={state==='thinking'?'لمّاح يفكر':'مساعد لمّاح'} data-lammah-agent-avatar data-agent-state={state} className="relative inline-flex shrink-0 items-center justify-center align-middle" style={{width:d,height:d}} whileHover={reduce?undefined:{scale:1.08}} whileTap={reduce?undefined:{scale:.95}}>
+ {!small&&<motion.span aria-hidden className="absolute inset-[-5%] rounded-full bg-[#8A80DC]/20 blur-lg" animate={reduce?undefined:{scale:state==='thinking'?[.95,1.18,.95]:[.98,1.07,.98]}} transition={{duration:2.8,repeat:Infinity,ease:'easeInOut'}}/>}
+ <motion.span aria-hidden className="relative flex h-full w-full items-center justify-center rounded-full overflow-hidden" style={{background:'radial-gradient(ellipse at 29% 22%, #EEE9FF 0%, #A99BEA 20%, #7568CE 45%, #5548AE 72%, #453B94 100%)',boxShadow:small?'inset 0 0 0 1px #ABA0E8':'inset 0 1px 3px #FFFFFF88,0 5px 12px #6556AF35'}} animate={reduce||small?undefined:state==='thinking'?{y:[0,-3,0],scale:[1,1.04,1]}:state==='success'?{scale:[1,1.08,1]}:{y:[0,-1.8,0]}} transition={{duration:state==='thinking'?1.6:3.4,repeat:state==='success'?0:Infinity,ease:'easeInOut'}}>
+ <span className="absolute inset-0 rounded-full pointer-events-none" style={{background:'radial-gradient(ellipse at 35% 18%,#FFFFFF55 0%,transparent 42%)'}}/>
+ <span className="relative flex items-center justify-center" style={{gap:d*.23,transform:'translateY(-1px)'}}>{[0,1].map(i=><motion.span key={i} className="block shrink-0 rounded-full" style={{width:d*.105,height:d*.17,background:'#FFFDFF',boxShadow:'0 0 2px #FFFFFF77'}} animate={reduce||small?undefined:{scaleY:[1,1,.12,1,1]}} transition={{duration:4.2,times:[0,.79,.83,.88,1],repeat:Infinity}}/>)}</span>
+ </motion.span></motion.span>
 }
 
 /**

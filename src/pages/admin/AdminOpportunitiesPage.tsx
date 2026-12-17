@@ -1,3 +1,4 @@
+import {PortalSelect,PortalDate} from '../../components/PortalControls';
 import { SocialPublishingPanel, GuestAdminPanel } from '../../components/EventWorkflowPanels';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -210,7 +211,7 @@ export function AdminOpportunitiesPage() {
                     >
                       التصنيف
                     </label>
-                    <select
+                    <PortalSelect
                       id="new-opp-cat"
                       value={category}
                       onChange={(e) => setCategory(e.target.value as OpportunityCategory)}
@@ -222,7 +223,7 @@ export function AdminOpportunitiesPage() {
                       <option value="تواصل مهني">تواصل مهني</option>
                       <option value="إرشاد وتطوير">إرشاد وتطوير</option>
                       <option value="فرصة مهنية">فرصة مهنية</option>
-                    </select>
+                    </PortalSelect>
                   </div>
 
                   <div>
@@ -232,7 +233,7 @@ export function AdminOpportunitiesPage() {
                     >
                       طريقة الحضور
                     </label>
-                    <select
+                    <PortalSelect
                       id="new-opp-mode"
                       value={attendanceMode}
                       onChange={(e) => setAttendanceMode(e.target.value as AttendanceMode)}
@@ -241,7 +242,7 @@ export function AdminOpportunitiesPage() {
                       <option value="هجين">هجين</option>
                       <option value="حضوري">حضوري</option>
                       <option value="عن بُعد">عن بُعد</option>
-                    </select>
+                    </PortalSelect>
                   </div>
 
                   <div>
@@ -251,7 +252,7 @@ export function AdminOpportunitiesPage() {
                     >
                       المجال المرتبط
                     </label>
-                    <select
+                    <PortalSelect
                       id="new-opp-topic"
                       value={selectedTag}
                       onChange={(e) => setSelectedTag(e.target.value)}
@@ -262,7 +263,7 @@ export function AdminOpportunitiesPage() {
                           {t}
                         </option>
                       ))}
-                    </select>
+                    </PortalSelect>
                   </div>
 
                   <div>
@@ -272,7 +273,7 @@ export function AdminOpportunitiesPage() {
                     >
                       التاريخ
                     </label>
-                    <input
+                    <PortalDate
                       id="new-opp-date"
                       type="date"
                       required

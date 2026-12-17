@@ -76,3 +76,11 @@ test('public reply formatting preserves headings and hides internal and malforme
  assert.equal(ui.membership,true);assert.equal(ui.contact,true);
  assert.doesNotMatch(ui.text,/https?:|mailto:|pr@cxa\.sa/);
 });
+
+test('assistant identity and membership date variants are useful direct responses',()=>{
+ const db=structuredClone(INITIAL_DEMO_DATABASE);
+ for(const q of ['مين أنت؟','متى تنتهي بطاقة عضويتي؟','متى ينتهي انتسابي؟']){
+  const r=directAnswer(db,db.activeMemberId,q);
+  assert.ok(r,q);assert.doesNotMatch(r.reply,/تجريبي|لا يمثل حالة عضوية رسمية/);
+ }
+});

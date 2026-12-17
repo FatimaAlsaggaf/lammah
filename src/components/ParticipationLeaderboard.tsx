@@ -28,7 +28,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
   const visible = member ? isLeaderboardVisible(member) : false;
   const ownRank = ranking.find((entry) => entry.memberId === activeMemberId);
   const podium = [ranking[1], ranking[0], ranking[2]].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-  const heights = { 1: 152, 2: 108, 3: 92 } as const;
+  const heights = { 1: 118, 2: 82, 3: 64 } as const;
 
   return (
     <section aria-labelledby="participation-leaderboard-heading" className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)]">
@@ -65,7 +65,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
         </div>
       ) : (
         <>
-          <div className="lammah-podium-stage mx-auto flex max-w-[580px] items-end justify-center gap-2 px-3 pb-0 pt-10 sm:gap-4 sm:px-8 sm:pt-12" aria-label="المراكز الثلاثة الأولى">
+          <div className="lammah-podium-stage mx-auto flex max-w-[580px] items-end justify-center gap-2 px-3 pb-0 pt-7 sm:gap-4 sm:px-8 sm:pt-8" aria-label="المراكز الثلاثة الأولى">
             {podium.map((entry) => {
               const originalIndex = ranking.indexOf(entry);
               const slot = originalIndex === 0 ? 1 : originalIndex === 1 ? 0 : 2;
@@ -118,9 +118,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
                   </li>
                 ))}
               </ol>
-            ) : (
-              <p className="text-center text-xs text-[var(--cxa-slate)]">ستظهر أسماء أكثر مع زيادة المشاركات.</p>
-            )}
+            ) : null}
             {ownRank && (
               <p className="mt-3 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)] px-4 py-3 text-sm font-semibold text-[var(--cxa-indigo)]" role="status">
                 ترتيبك الحالي بين المشاركين الموافقين: المركز {ownRank.rank} · {ownRank.points} نقطة

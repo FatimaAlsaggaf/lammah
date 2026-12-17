@@ -1,6 +1,6 @@
 import { OFFICIAL_MEMBERSHIP_PLANS,OFFICIAL_MEMBERSHIP_SOURCE,normalizeAssociationText,searchAssociationKnowledge,ASSOCIATION_KNOWLEDGE } from '../src/services/associationKnowledge.js';
 import { displayDate } from '../src/services/displayDate.js';
-import { calculateMemberPoints,recommendOpportunitiesForMember } from '../src/services/analytics.js';
+import { calculateMemberPoints,recommendOpportunitiesForMember,daysUntilRenewal } from '../src/services/analytics.js';
 import type { LammahDatabase } from '../src/types/domain';
 import type { AgentChatResponse } from './agent';
 /** Exact, narrowly scoped read-only paths avoid model tokens and hallucinated account actions. */
@@ -8,6 +8,8 @@ export function directAnswer(db:LammahDatabase,memberId:string,message:string):A
  const q=normalizeAssociationText(message).replace(/^(السلام عليكم|مرحبا|اهلا)\s*/,'');
  const m=db.members.find(x=>x.id===memberId);if(!m)return null;
  const answer=(reply:string,name:string,labelAr:string,recommendedOpportunityIds?:string[]):AgentChatResponse=>({reply,updatedDb:db,executedTools:[{name,labelAr,summary:'استرجاع مباشر دون طلب إلى النموذج.'}],recommendedOpportunityIds});
+ const first=m.fullName.split(' ')[0];
+ if(/^(?:مين انت|من انت|وش انت|ايش انت|عرفني عليك|عرف بنفسك|من هو لماح|وش لماح|ايش لماح|وش تقدر تسوي|كيف تساعدني|ماذا تستطيع ان تفعل)$/.test(q))return answer('أهلًا '+first+'! أنا **لمّاح**، مساعدك في رحلة عضويتك مع جمعية تجربة العميل.\n\n• أرشّح لك فعاليات تناسب أهدافك واهتماماتك.\n• أساعدك في متابعة نقاطك ومزايا عضويتك.\n• أجهّز طلبات التسجيل وأوصل احتياجاتك للإدارة.\n\nوش تحب نستكشف اليوم؟','assistantGuide','دليل لمّاح');
  const official='\n\n[عرض العضويات](https://cxa.sa/membership)';
  const support='\n\n[موقع الجمعية](https://cxa.sa/)\n[راسل الجمعية](mailto:pr@cxa.sa)';
  if(/^(?:(?:وش|ايش|ما|ماهو|ما هو) )?(?:الفرق|فرق|مقارنه|قارن) بين (?:عضويه )?(?:منتسب|سفير) (?:و ?)(?:عضويه )?(?:سفير|منتسب)(?: في الجمعيه)?$/.test(q)){
@@ -25,7 +27,11 @@ export function directAnswer(db:LammahDatabase,memberId:string,message:string):A
  if(/^(كيف (?:احمل|انزل) بطاقه العضويه|كيف احمل بطاقتي)$/.test(q))return answer('بطاقة العضوية متاحة من حسابك في موقع الجمعية. اختر تحميل البطاقة كصورة، وجرّب الكمبيوتر إذا واجهت صعوبة من الجوال.'+official,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
  if(/استرداد|استرجاع|استعاده الرسوم|refund/.test(q)&&/عضوي|رسوم|اشتراك|سداد|دفع/.test(q))return answer('لا تتوفر لدي سياسة مؤكدة للاسترداد. فريق الجمعية يقدر يساعدك في معرفة الإجراء المناسب لحالتك.'+support,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
  if(/^(كم (عدد )?نقاطي|رصيد نقاطي|نقاطي|كم نقطه عندي|كم رصيدي)$/.test(q))return answer('رصيد مشاركتك: '+calculateMemberPoints(db.pointsTransactions,m.id)+' نقطة.','readPoints','قراءة سجل النقاط');
- if(/^(متي (ينتهي|انتهاء|موعد) اشتراكي|متي تجديد عضويتي|متي تنتهي عضويتي|تاريخ تجديد عضويتي|موعد تجديد عضويتي)$/.test(q))return answer('موعد تجديد عضويتك المسجل في لمّاح هو **'+displayDate(m.renewalDate)+'**. يمكنك مراجعة تفاصيل عضويتك من ملفك الشخصي.','readMembership','قراءة العضوية');
+ if(/^(?:(?:متي|متى|وش|ما) (?:ينتهي|تنتهي|ينتهي تاريخ|انتهاء|موعد|تجديد|تاريخ انتهاء|تاريخ تجديد|تاريخ) (?:بطاقه )?(?:اشتراكي|عضويتي|انتسابي|عضويه|العضويه|البطاقه)|تاريخ تجديد عضويتي|موعد تجديد عضويتي|متي تجديد عضويتي)$/.test(q)){
+ const left=daysUntilRenewal(m.renewalDate);
+ const timing=left>0?'متبقي على الموعد '+left+' يومًا.':left===0?'موعد التجديد اليوم.':'موعد التجديد المسجل قد مضى.';
+ return answer('أهلًا '+first+'، موعد تجديد عضويتك المسجل هو **'+displayDate(m.renewalDate)+'**.\n\n'+timing+' يمكنك مراجعة مزايا عضويتك من الملف والأهداف، ومشاركتنا تقييم تجربتك من صفحة تقييم التجديد.','readMembership','قراءة العضوية');
+ }
  if(/^(ما اهدافي|وش اهدافي|ايش اهدافي|اهدافي|اعرض اهدافي)$/.test(q)){const goals=db.memberGoals.filter(g=>g.memberId===m.id);return answer(goals.length?'أهدافك المسجلة:\n'+goals.map(g=>'• '+g.title).join('\n'):'لم تسجل أهدافًا بعد. يمكنك إضافتها من الملف والأهداف.','getMemberGoals','قراءة الأهداف');}
  if(/^(ما|وش|ايش|كم|اعرض|ابي اعرف|اريد معرفه)\s+((هي |سعر |اسعار |رسوم |انواع |فئات |تكلفه )+)?(العضويات|العضويه|عضويه (سفير|منتسب|داعم)|اشتراك (سفير|منتسب|داعم)|عضويات الجمعيه)( السنويه| سنويا| في الجمعيه)?$/.test(q)||/^(اسعار العضويات|رسوم العضويه|انواع العضويه|فئات العضويه|كم سعر عضويه (سفير|منتسب|داعم))$/.test(q)){
  const names=OFFICIAL_MEMBERSHIP_PLANS.filter(p=>q.endsWith(normalizeAssociationText(p.name))||q.includes('عضويه '+normalizeAssociationText(p.name))||q.includes('اشتراك '+normalizeAssociationText(p.name)));const plans=names.length?names:OFFICIAL_MEMBERSHIP_PLANS;

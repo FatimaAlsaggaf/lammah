@@ -1,3 +1,4 @@
+import {PortalSelect,PortalDate} from '../../components/PortalControls';
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -629,7 +630,7 @@ export function AdminProposalsPage() {
                     >
                       التصنيف
                     </label>
-                    <select
+                    <PortalSelect
                       id="pub-category"
                       value={pubCategory}
                       onChange={(e) => setPubCategory(e.target.value as OpportunityCategory)}
@@ -640,7 +641,7 @@ export function AdminProposalsPage() {
                       <option value="تطوع مهني">تطوع مهني</option>
                       <option value="تواصل مهني">تواصل مهني</option>
                       <option value="إرشاد وتطوير">إرشاد وتطوير</option>
-                    </select>
+                    </PortalSelect>
                   </div>
 
                   <div>
@@ -650,7 +651,7 @@ export function AdminProposalsPage() {
                     >
                       طريقة الحضور
                     </label>
-                    <select
+                    <PortalSelect
                       id="pub-mode"
                       value={pubMode}
                       onChange={(e) => setPubMode(e.target.value as AttendanceMode)}
@@ -659,7 +660,7 @@ export function AdminProposalsPage() {
                       <option value="هجين">هجين</option>
                       <option value="حضوري">حضوري</option>
                       <option value="عن بُعد">عن بُعد</option>
-                    </select>
+                    </PortalSelect>
                   </div>
 
                   <div>
@@ -669,7 +670,7 @@ export function AdminProposalsPage() {
                     >
                       التاريخ
                     </label>
-                    <input
+                    <PortalDate
                       id="pub-date"
                       type="date"
                       required
