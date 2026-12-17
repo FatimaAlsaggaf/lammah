@@ -28,18 +28,18 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
   const visible = member ? isLeaderboardVisible(member) : false;
   const ownRank = ranking.find((entry) => entry.memberId === activeMemberId);
   const podium = [ranking[1], ranking[0], ranking[2]].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-  const heights = { 1: 118, 2: 82, 3: 64 } as const;
+  const heights = { 1: 142, 2: 101, 3: 76 } as const;
 
   return (
-    <section aria-labelledby="participation-leaderboard-heading" className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)]">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--cxa-line)] bg-[var(--cxa-mist)]/55 px-5 py-5 sm:px-7">
+    <section aria-labelledby="participation-leaderboard-heading" className="lammah-insight-card lammah-leaderboard overflow-hidden rounded-[24px]">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--cxa-line)] bg-[#F6F1E8] px-5 py-5 sm:px-7">
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2 text-[var(--cxa-indigo)]">
             <Trophy size={18} aria-hidden="true" />
             <h2 id="participation-leaderboard-heading" className="text-lg font-bold">لوحة المتصدرين</h2>
           </div>
           <p className="text-sm text-[var(--cxa-slate)] leading-relaxed">
-            كل مشاركة تترك أثرًا.
+            
           </p>
         </div>
         <div className="flex items-center gap-1 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-line)] bg-white p-1" role="group" aria-label="فترة لوحة المتصدرين">
@@ -65,7 +65,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
         </div>
       ) : (
         <>
-          <div className="lammah-podium-stage mx-auto flex max-w-[580px] items-end justify-center gap-2 px-3 pb-0 pt-7 sm:gap-4 sm:px-8 sm:pt-8" aria-label="المراكز الثلاثة الأولى">
+          <div className="lammah-podium-stage mx-auto flex max-w-[580px] items-end justify-center gap-3 px-4 pb-4 pt-9 sm:gap-6 sm:px-8 sm:pt-10" aria-label="المراكز الثلاثة الأولى">
             {podium.map((entry) => {
               const originalIndex = ranking.indexOf(entry);
               const slot = originalIndex === 0 ? 1 : originalIndex === 1 ? 0 : 2;
@@ -79,7 +79,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
                     initial={reducedMotion ? false : { opacity: 0, y: 16, scale: .91 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ type: 'spring', stiffness: 230, damping: 21, delay: delay + 0.36 }}
-                    className="relative mb-2"
+                    className={winner?"relative mb-2 lammah-winner-avatar":"relative mb-2"}
                   >
                     <MemberAvatar memberId={entry.memberId} size={winner ? 'lg' : 'md'} className="!rounded-full !ring-[3px] !ring-white" />
                     {winner && <Crown aria-hidden="true" className="absolute -left-2 -top-2 h-6 w-6 -rotate-12 rounded-full bg-white p-1 text-[#A66E45] shadow-sm" />}
@@ -93,11 +93,11 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
                   >{entry.fullName}</motion.p>
                   <p className="mt-1 text-center text-xs font-semibold tabular-nums text-[var(--cxa-slate)]">{entry.points.toLocaleString('ar-SA')} نقطة</p>
                   <motion.div
-                    className={`lammah-podium-step ${podiumTone} mt-3 flex w-full flex-col items-center justify-start rounded-t-[var(--cxa-radius-md)] px-2 pt-3`}
+                    className={`lammah-podium-step ${podiumTone} mt-3 flex w-full flex-col items-center justify-start rounded-t-[var(--cxa-radius-md)] px-2 pt-4`}
                     style={{ height, transformOrigin: '50% 100%' }}
-                    initial={reducedMotion ? false : { scaleY: 0.06, opacity: 0.4 }}
+                    initial={reducedMotion ? false : { scaleY: 0.05, opacity: 0 }}
                     animate={{ scaleY: 1, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 100, damping: 19, delay, mass: 1.2 }}
+                    transition={{ type: 'spring', stiffness: 78, damping: 14, delay:delay+.1, mass: 1.1 }}
                   >
                     <span className="text-xl font-extrabold tabular-nums" aria-label={`المركز ${entry.rank}`}>{entry.rank}</span>
                   </motion.div>

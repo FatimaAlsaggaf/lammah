@@ -42,14 +42,14 @@ export function MemberDashboardPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.36, ease: LAMMAH_EASE }}
-        className="lammah-hero-surface relative isolate overflow-hidden rounded-[24px] p-5 sm:p-8 lg:p-10"
+        className="lammah-member-hero relative isolate overflow-hidden rounded-[24px] p-5 sm:p-8 lg:p-10"
       >
-        <BrandLight/><div className="relative">
-        <p className="text-[12px] font-semibold text-[var(--cxa-lavender)]">بوابة عضو الجمعية</p>
-        <h2 className="mt-3 max-w-3xl text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.45] tracking-tight text-white">
+        <BrandLight light/><div className="relative">
+        <p className="text-[12px] font-semibold text-[var(--cxa-indigo)]">بوابة عضو الجمعية</p>
+        <h2 className="mt-3 max-w-3xl text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.45] tracking-tight text-[var(--cxa-ink)]">
           أهلًا {firstName}، وش الخطوة الجاية في رحلتك؟
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-[1.9] text-white/85 sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm leading-[1.9] text-[var(--cxa-slate)] sm:text-base">
           فرص تناسب أهدافك، ومساعد ذكي يفهم ما تبحث عنه.
         </p>
         <form onSubmit={ask} className="mt-6 flex max-w-2xl flex-col gap-2 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white p-1.5 shadow-sm focus-within:border-[var(--cxa-indigo)] dark:border-white/15 dark:bg-[var(--cxa-ink)] sm:flex-row">
@@ -60,14 +60,14 @@ export function MemberDashboardPage() {
             <Send className="h-4 w-4" /> اسأل لمّاح
           </button>
         </form>
-        <button type="button" onClick={() => setMemberRoute('opportunities')} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[13px] font-semibold text-white">
+        <button type="button" onClick={() => setMemberRoute('opportunities')} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[13px] font-semibold text-[var(--cxa-indigo)]">
           استكشف الفرص والفعاليات <ArrowLeft className="h-4 w-4" />
         </button>
         </div>
       </motion.section>
 
       <section aria-labelledby="current-membership-title"
-        className="lammah-card relative overflow-hidden rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-white p-5 sm:p-6">
+        className="lammah-insight-card relative overflow-hidden rounded-[24px] p-5 sm:p-6">
         <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-20 h-48 w-48 rounded-full bg-[var(--cxa-indigo-soft)]/60 blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-slate)]">
@@ -83,7 +83,7 @@ export function MemberDashboardPage() {
           <div className="min-w-0">
             <h3 id="current-membership-title" className="truncate text-xl font-extrabold text-[var(--cxa-ink-text)]">{activeMember.fullName}</h3>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cxa-indigo)] px-3 py-1.5 text-xs font-bold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7D9BE] px-3 py-1.5 text-xs font-bold text-[#644719]">
                 <Award className="h-3.5 w-3.5" aria-hidden="true" /> عضوية {activeMember.membershipTier}
               </span>
             </div>
@@ -93,7 +93,7 @@ export function MemberDashboardPage() {
               </p>
             )}
           </div>
-          <div className="flex flex-col justify-center gap-3 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-mist)]/45 p-4">
+          <div className="flex flex-col justify-center gap-3 rounded-[var(--cxa-radius-md)] bg-[#F4EFE6] p-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-indigo)]">
               <Target className="h-4 w-4" aria-hidden="true" /> هدفك الحالي
             </div>
@@ -111,7 +111,7 @@ export function MemberDashboardPage() {
         </div>
       </section>
 
-      <section aria-label="ملخص تقدم العضو" className="rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-line)] bg-white/85 p-5 shadow-[0_9px_35px_-30px_rgba(29,40,74,.3)] dark:border-white/10 dark:bg-[var(--cxa-ink)] sm:p-6">
+      <section aria-label="ملخص تقدم العضو" className="lammah-insight-card rounded-[24px] p-5 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
           <div className="flex min-w-0 items-center gap-3.5 lg:w-[32%]">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--cxa-radius-md)] bg-[var(--cxa-surface)] text-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] dark:text-[var(--cxa-lavender)]"><Award className="h-5 w-5" /></span>
@@ -130,9 +130,9 @@ export function MemberDashboardPage() {
               { label: 'تسجيلات فعّالة', value: registrations.length },
               { label: 'حضور معتمد', value: attendances },
             ].map((stat) => (
-              <div key={stat.label} className="border-r border-[var(--cxa-line)] pr-4 first:border-r-0 first:pr-0 dark:border-white/10">
-                <p className="text-[23px] font-bold tabular-nums text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]"><AnimatedCounter value={stat.value} /></p>
-                <p className="mt-1 text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">{stat.label}</p>
+              <div key={stat.label} className="lammah-member-stat rounded-xl p-3">
+                <p className="text-[23px] font-bold tabular-nums text-[var(--cxa-ink)]"><AnimatedCounter value={stat.value} /></p>
+                <p className="mt-1 text-[12px] text-[var(--cxa-slate)]">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -140,18 +140,10 @@ export function MemberDashboardPage() {
       </section>
 
       {renewalDue && !renewalSubmitted && (
-        <section className="flex flex-col justify-between gap-3 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-[var(--cxa-surface)] px-5 py-4 dark:border-[var(--cxa-error-text)] dark:bg-[var(--cxa-ink)] sm:flex-row sm:items-center">
-          <div className="flex items-start gap-3">
-            <ClipboardCheck className="mt-1 h-5 w-5 shrink-0 text-[var(--cxa-amber-text)]" />
-            <div>
-              <h3 className="text-sm font-bold text-[var(--cxa-error-text)] dark:text-[var(--cxa-gold)]">
-                اقترب موعد تجديد عضويتك {daysLeft > 0 ? '(بعد ' + daysLeft + ' يومًا)' : ''}
-              </h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-[var(--cxa-amber-text)] dark:text-[var(--cxa-amber-text)]">شارك تقييمك لتساعد الجمعية على تحسين تجربتك القادمة.</p>
-            </div>
-          </div>
-          <button type="button" onClick={() => setMemberRoute('renewal')} className="min-h-10 shrink-0 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-error-soft)] px-4 text-[13px] font-semibold text-white hover:bg-[var(--cxa-error-soft)]">تقييم التجديد</button>
-        </section>
+        <motion.section initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} className="lammah-renewal-card flex flex-col justify-between gap-4 rounded-[22px] px-5 py-5 sm:flex-row sm:items-center">
+ <div className="flex items-center gap-4 min-w-0"><span className="lammah-renewal-icon grid h-14 w-14 shrink-0 place-items-center rounded-2xl"><CalendarDays className="h-6 w-6"/></span><div className="min-w-0"><p className="text-xs font-semibold text-[#765727]">تجديد العضوية · {displayDate(activeMember.renewalDate)}</p><h3 className="mt-1 text-base font-bold text-[#49361B]">{daysLeft>0?'متبقي '+daysLeft+' يومًا على التجديد':daysLeft===0?'موعد تجديد عضويتك اليوم':'حان موعد مراجعة تجديد عضويتك'}</h3><p className="mt-1 text-xs leading-relaxed text-[#765727]">شاركنا تقييم تجربتك لنطوّر مشاركتك القادمة.</p></div></div>
+ <button type="button" onClick={()=>setMemberRoute('renewal')} className="lammah-gold-button min-h-11 shrink-0 rounded-xl px-5 text-sm font-bold flex items-center justify-center gap-2">تقييم التجديد <ArrowLeft className="h-4 w-4"/></button>
+ </motion.section>
       )}
 
       <ParticipationLeaderboard db={db} activeMemberId={activeMember.id} onVisibilityChange={setLeaderboardVisibility} />

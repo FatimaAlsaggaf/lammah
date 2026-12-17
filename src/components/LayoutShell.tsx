@@ -484,7 +484,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                   else setAdminRoute(item.id as AdminRoute);
                 }}
                 aria-current={active ? 'page' : undefined}
-                className={[
+                data-nav-item={item.id}
+              className={[
                   'lammah-mobile-tab group relative flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-[var(--cxa-radius-lg)] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)]',
                   active ? accent : 'text-[var(--cxa-indigo)] hover:text-[var(--cxa-indigo-hover)]',
                 ].join(' ')}

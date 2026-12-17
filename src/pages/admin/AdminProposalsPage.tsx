@@ -174,20 +174,20 @@ export function AdminProposalsPage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.34, ease: LAMMAH_EASE }}
-        className="lammah-hero-surface rounded-[var(--cxa-radius-lg)] relative overflow-hidden text-[var(--cxa-white)] p-6 sm:p-7 shadow-lg shadow-[var(--cxa-ink-text)]/15"
+        className="lammah-proposal-hero rounded-[24px] relative overflow-hidden p-5 sm:p-7"
       >
-        <BrandLight />
+        <BrandLight light />
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
             <LammahOrb state={discovering ? 'thinking' : 'idle'} size="md" />
             <div>
-              <p className="text-xs font-semibold text-[var(--cxa-lavender)]">
+              <p className="text-xs font-semibold text-[#765727]">
                 من صوت العضو إلى مبادرة قابلة للتنفيذ
               </p>
               <h2 className="text-xl sm:text-2xl font-bold mt-1">
                 مقترحات المبادرات
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--cxa-lavender)] mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--cxa-slate)] mt-1.5 leading-relaxed">
                 اكتشف ما يحتاجه الأعضاء وحوّله إلى مبادرات.
               </p>
             </div>
@@ -199,15 +199,15 @@ export function AdminProposalsPage() {
             whileTap={{ scale: 0.98 }}
             onClick={handleRunAiDiscovery}
             disabled={discovering}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold disabled:opacity-60 shadow-md shadow-[var(--cxa-ink-text)]/30 transition-all whitespace-nowrap shrink-0"
+            className="lammah-analysis-button inline-flex min-h-12 items-center justify-center gap-3 px-5 py-2.5 rounded-2xl text-sm font-bold disabled:opacity-60 shrink-0"
           >
             {discovering ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Sparkles className="w-4 h-4" />
+              <span className="lammah-analysis-icon"><Lightbulb className="w-5 h-5" /></span>
             )}
             <span>
-              {discovering ? 'جاري تحليل الاحتياجات...' : 'تحليل الاحتياجات'}
+              {discovering ? 'جاري التحليل…' : 'تحليل الاحتياجات'}
             </span>
           </motion.button>
         </div>
