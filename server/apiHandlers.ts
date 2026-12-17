@@ -1,3 +1,4 @@
+import { providerConfigured,modelConfig } from './modelProvider.js';
 import { discoverWithRules, fallbackMemberDiscovery } from './fallbackAgent.js';
 import { directAnswer } from './directAnswers.js';
 import type { LammahDatabase } from '../src/types/domain';
@@ -25,6 +26,7 @@ function validDb(db: unknown): db is LammahDatabase {
   return ['members', 'opportunities', 'memberGoals', 'registrations', 'attendanceRecords',
     'pointsTransactions', 'initiativeProposals', 'stickyNotes', 'renewalFeedbacks',
     'agentActionLogs', 'pointsRules'].every((key) => Array.isArray(value[key]))
+    && (value.contributionRequests===undefined||Array.isArray(value.contributionRequests))
     && typeof value.settings === 'object' && value.settings !== null;
 }
 
@@ -45,7 +47,7 @@ function methodCheck(request: Request): Response | null {
 }
 
 function configurationCheck(): Response | null {
-  if (!geminiConfigured()) return error(
+  if (!providerConfigured()) return error(
     'لمّاح غير متاح مؤقتًا. حاول مرة أخرى.',
     503
   );
@@ -74,7 +76,8 @@ function serviceFailure(err: unknown, label: string): Response {
 export async function health(request: Request): Promise<Response> {
   if (request.method !== 'GET') return error('هذه الخدمة تقبل طلبات GET فقط.', 405);
   return json({
-    status: geminiConfigured() ? 'ready' : 'needs_configuration',
+    status: providerConfigured() ? 'ready' : 'needs_configuration',
+    provider: process.env.AI_PROVIDER?.trim()||'gemini',
     service: 'lammah-cx-platform',
     geminiConfigured: geminiConfigured(),
     apiRoutesAvailable: true,

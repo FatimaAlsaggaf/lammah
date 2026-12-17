@@ -1,9 +1,11 @@
+import {modelConfig,providerConfigured} from './modelProvider.js';
 /** Credential/model availability check without invoking content generation. */
 const reply=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 let cached:{until:number;value:unknown}|null=null;
 export async function providerHealth(request:Request):Promise<Response>{
  if(request.method!=='GET')return reply({error:'GET required'},405);
- const key=process.env.GEMINI_API_KEY?.trim();const model=process.env.GEMINI_MODEL?.trim()||'gemini-3.1-flash-lite';
+ let config;try{config=modelConfig()}catch{return reply({configured:false,modelAccessible:false,generationVerified:false})};const {provider,model,apiKey:key}=config;
+ if(provider==='openai-compatible')return reply({provider,model,configured:providerConfigured(),modelAccessible:null,generationVerified:false});
  if(!key||key==='MY_GEMINI_API_KEY')return reply({provider:'gemini',configured:false,modelAccessible:false,generationVerified:false});
  if(cached&&Date.now()<cached.until)return reply(cached.value);
  let value:unknown;

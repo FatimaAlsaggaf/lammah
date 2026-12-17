@@ -4,6 +4,7 @@ import { INITIAL_DEMO_DATABASE } from '../src/data/seed.ts';
 import { saveMemberOnboardingAndGoals } from '../src/services/repository.ts';
 
 process.env.GEMINI_API_KEY = '';
+process.env.AI_PROVIDER = 'gemini';
 
 function request(path, body, method = 'POST') {
   return new Request('http://127.0.0.1/' + path, {
@@ -16,7 +17,7 @@ const status = await health(request('api/health', {}, 'GET'));
 assert.equal(status.status, 200);
 assert.deepEqual(await status.json(), {
   status: 'needs_configuration', service: 'lammah-cx-platform',
-  geminiConfigured: false, apiRoutesAvailable: true,
+  geminiConfigured: false, apiRoutesAvailable: true, provider:'gemini',
 });
 
 const db = structuredClone(INITIAL_DEMO_DATABASE);

@@ -43,7 +43,7 @@ Responses include mode, data source, persistence status and connectivity status.
 
 ## Integration and data ownership
 
-The association's authoritative systems provide verified member identity, membership status, expiry, official events, attendance and renewal records. Lammah manages member goals, interests, feedback, participation rules, point transactions, consent settings and initiative proposals.
+The association's authoritative systems provide verified member identity, membership status, expiry, official events, attendance and renewal records. Lammah manages member goals, interests, feedback, participation rules, point transactions, consent settings, contribution requests and initiative proposals.
 
 An external adapter implements the approved interface contract, including identifier mapping, input validation, synchronization, idempotency and auditability. Supported integration mechanisms are determined by the external system's available interfaces.
 
@@ -65,3 +65,5 @@ Contract verification is performed through the API tests. The configurable REST 
 See [Event experience and communications](EVENT_WORKFLOWS.md) for guest participation and the content calendar.
 
 See [Database deployment](SUPABASE_SETUP.md) for the proposed persistence and authentication setup.
+
+See [AI providers and operational readiness](AI_PROVIDERS.md) for model portability and deployment gates.

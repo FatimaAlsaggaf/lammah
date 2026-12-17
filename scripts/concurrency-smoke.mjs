@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+import {chat} from '../server/apiHandlers.ts';
+import {INITIAL_DEMO_DATABASE as db} from '../src/data/seed.ts';
+process.env.AI_PROVIDER='gemini';process.env.GEMINI_API_KEY='';
+const start=performance.now();
+const responses=await Promise.all(Array.from({length:50},()=>chat(new Request('http://localhost/api/agent/chat',{method:'POST',body:JSON.stringify({db,activeMemberId:db.activeMemberId,actorRole:'member',history:[],message:'كم نقاطي؟'})}))));
+assert.ok(responses.every(r=>r.status===200));
+for(const r of responses)assert.match((await r.json()).reply,/نقطة/);
+console.log('PASS: 50 concurrent in-process synthetic direct-answer requests in '+Math.round(performance.now()-start)+'ms; no network, model calls or production load.');

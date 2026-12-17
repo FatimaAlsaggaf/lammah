@@ -1,8 +1,8 @@
+import { generateModel } from './modelProvider.js';
 import { publicAgentReply } from '../src/services/agentReply.js';
 import {
   type Content,
   type FunctionDeclaration,
-  GoogleGenAI,
   Type,
 } from '@google/genai';
 import type {
@@ -14,18 +14,6 @@ import type {
 } from '../src/types/domain';
 import { executeLammahTool } from '../src/services/agentTools.js';
 import { searchAssociationKnowledge } from '../src/services/associationKnowledge.js';
-
-const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite';
-
-function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    throw new Error(
-      'مفتاح Gemini API غير مضبوط في بيئة الخادم. يرجى التأكد من تفعيل GEMINI_API_KEY في إعدادات الأسرار.'
-    );
-  }
-  return new GoogleGenAI({ apiKey });
-}
 
 const TOOL_DECLARATIONS: FunctionDeclaration[] = [
   {
@@ -201,7 +189,6 @@ export async function runLammahAgentChat(params: {
   history: ChatTurnInput[];
   message: string;
 }): Promise<AgentChatResponse> {
-  const ai = getGeminiClient();
   let workingDb = params.db;
   const activeMember = workingDb.members.find((m) => m.id === params.activeMemberId);
   const officialEvidence = searchAssociationKnowledge(params.message,4)
@@ -276,8 +263,8 @@ ${officialEvidence || 'لا توجد أدلة مطابقة في المكتبة �
   // getMemberGoals -> searchOpportunities -> analyzeUnmetNeeds -> createInitiativeProposal -> final answer
   let finalReply = '';
   for (let step = 0; step < 7; step++) {
-    const response = await ai.models.generateContent({
-      model: MODEL_NAME,
+    const response = await generateModel({
+      model: '',
       contents,
       config: {
         systemInstruction,
@@ -369,7 +356,6 @@ ${officialEvidence || 'لا توجد أدلة مطابقة في المكتبة �
 export async function runAdminFeedbackSummary(
   db: LammahDatabase
 ): Promise<{ summary: FeedbackSummaryResult; updatedDb: LammahDatabase }> {
-  const ai = getGeminiClient();
 
   const feedbackPayload = {
     stickyNotes: db.stickyNotes.map((n) => ({
@@ -387,8 +373,8 @@ export async function runAdminFeedbackSummary(
     })),
   };
 
-  const response = await ai.models.generateContent({
-    model: MODEL_NAME,
+  const response = await generateModel({
+    model: '',
     contents: `حلل ملاحظات أعضاء الجمعية وتقييمات التجديد التالية، وقدّم ملخصًا تنفيذيًا دقيقًا لإدارة الجمعية بالعربية اعتمادًا فقط على البيانات المرفقة دون اختراع أي أرقام أو ملاحظات غير موجودة:\n\n${JSON.stringify(feedbackPayload, null, 2)}`,
     config: {
       systemInstruction:
