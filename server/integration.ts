@@ -1,4 +1,4 @@
-import { INITIAL_DEMO_DATABASE } from '../src/data/seed';
+import { INITIAL_DEMO_DATABASE } from '../src/data/seed.js';
 import type { Member, Opportunity } from '../src/types/domain';
 
 /** Provider-neutral CXA boundary. A future adapter must validate identity and map the actual CXA contract. */
