@@ -12,8 +12,9 @@
     "test": "node --import tsx --test src/services/analytics.test.ts",
     "test:api": "node --import tsx scripts/api-smoke.mjs",
     "test:ui": "node scripts/mobile-smoke.mjs",
-    "check": "npm run lint && npm run test && npm run test:api && npm run build",
-    "clean": "rm -rf dist server.js"
+    "check": "npm run lint && npm run test && npm run test:api && npm run test:platform && npm run build",
+    "clean": "rm -rf dist server.js",
+    "test:platform": "node --import tsx --test scripts/platform-api.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
