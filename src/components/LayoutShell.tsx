@@ -128,7 +128,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       <div className="flex items-center justify-between px-5 min-h-16 py-2">
         <div className="flex items-center gap-3 min-w-0">
           <AssociationLogo className="!w-[136px]" />
-          <span className="pr-1 text-xs font-bold tracking-wide text-[var(--cxa-indigo)]">لمّاح</span>
         </div>
         <button
           type="button"

@@ -55,14 +55,13 @@ export function BrandIntroSplash() {
             transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
           />
           <div className="relative z-10 flex flex-col items-center gap-5 px-5 text-center">
-            <img src="/brand/cxa-logo-white.svg" alt="جمعية تجربة العميل" className="block w-[160px] h-auto object-contain" />
             <motion.div
               initial={reduced ? false : { opacity: 0, scale: 0.72, y: 26 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="flex h-28 w-28 items-center justify-center drop-shadow-[0_22px_40px_rgba(35,91,219,.38)] sm:h-32 sm:w-32"
+              className="flex items-center justify-center py-5"
             >
-              <div className="scale-[1.32]">
+              <div className="scale-100">
                 <BrandLogo compact size="lg" onDark />
               </div>
             </motion.div>

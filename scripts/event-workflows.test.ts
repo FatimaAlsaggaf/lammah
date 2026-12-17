@@ -4,7 +4,7 @@ import {INITIAL_DEMO_DATABASE} from '../src/data/seed';
 import {directAnswer} from '../server/directAnswers';
 import {discoverWithRules} from '../server/fallbackAgent';
 import {eventPost} from '../server/eventPost';
-import {demoPost,registerGuest,updateGuest,readWorkflows,setGuestAccess,saveSocialDraft,resetEventWorkflows} from '../src/services/eventWorkflows';
+import {relatedAttendanceCount,saveMemberEventFeedback,submitGuestEventFeedback,eventDateReached,demoPost,registerGuest,updateGuest,readWorkflows,setGuestAccess,saveSocialDraft,resetEventWorkflows} from '../src/services/eventWorkflows';
 test('direct prices and points require no model',()=>{
  const db=structuredClone(INITIAL_DEMO_DATABASE);
  assert.match(directAnswer(db,db.activeMemberId,'كم سعر عضوية سفير؟')?.reply||'',/750/);
@@ -30,4 +30,27 @@ test('guest journey and consent are distinct from member state',()=>{
  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v),removeItem:(k:string)=>data.delete(k)}});
  try{resetEventWorkflows();setGuestAccess('event-test',true);const guest=registerGuest('event-test','زائر عرض');assert.equal(guest.attended,false);assert.equal(registerGuest('event-test','زائر عرض').id,guest.id);updateGuest(guest.id,{attended:true});updateGuest(guest.id,{rating:5,channel:'email',contact:'demo@example.com',consent:true,interested:true});assert.equal(readWorkflows().guests[0].rating,5);updateGuest(guest.id,{consent:false,channel:'none',contact:undefined});assert.equal(readWorkflows().guests[0].contact,undefined);saveSocialDraft({id:'post-test',eventId:'event-test',content:'draft',scheduledAt:'2027-01-01T10:00',status:'scheduled',source:'template',updatedAt:'2026-12-17'});assert.equal(readWorkflows().posts[0].status,'scheduled');}
  finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else Reflect.deleteProperty(globalThis,'localStorage');}
+});
+
+test('event quality accepts verified member attendance and guest self-report separately',()=>{
+ const data=new Map<string,string>();const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v),removeItem:(k:string)=>data.delete(k)}});
+ try{
+ const db=structuredClone(INITIAL_DEMO_DATABASE);resetEventWorkflows();
+ const attendance=db.attendanceRecords.find(a=>a.verified)!;
+ saveMemberEventFeedback(db,attendance.memberId,attendance.opportunityId,4,'Good');
+ saveMemberEventFeedback(db,attendance.memberId,attendance.opportunityId,5,'Updated');
+ assert.equal(readWorkflows().memberFeedback.length,1);
+ assert.equal(readWorkflows().memberFeedback[0].rating,5);
+ assert.throws(()=>saveMemberEventFeedback(db,attendance.memberId,'unknown',5,''));
+ const event=db.opportunities[0];event.date='2020-01-01';setGuestAccess(event.id,true);
+ const guest=registerGuest(event.id,'Visitor');
+ assert.throws(()=>submitGuestEventFeedback(db,guest.id,5,'',false,{channel:'none',consent:false,interested:false}));
+ submitGuestEventFeedback(db,guest.id,4,'Helpful',true,{channel:'none',consent:false,interested:true});
+ assert.equal(readWorkflows().guests[0].attendanceSource,'self');
+ assert.equal(readWorkflows().guests[0].rating,4);
+ assert.equal(eventDateReached({date:'2099-01-01'}),false);
+ assert.equal(relatedAttendanceCount(db,{...db.memberGoals[0],memberId:'unknown'}),0);
+ assert.ok(relatedAttendanceCount(db,db.memberGoals[0])>=0);
+ }finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else Reflect.deleteProperty(globalThis,'localStorage');}
 });

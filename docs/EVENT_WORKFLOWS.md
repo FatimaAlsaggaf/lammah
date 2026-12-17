@@ -1,7 +1,7 @@
 # Event experience and communications
 
 ## Guest journey
-Published events can be designated as open to non-members. The demonstration supports registration, administrative attendance verification, event feedback and optional consent to membership-related follow-up by a selected contact channel. The guest records are distinct from member points and membership records. Only synthetic contact information is accepted in the demonstration.
+Published events can be designated as open to non-members. The demonstration supports registration, self-reported attendance on or after the event date, event feedback and optional consent to membership-related follow-up by a selected contact channel. The guest records are distinct from member points and membership records. The event-quality view combines member ratings after verified attendance and guest ratings after self-reported attendance; these sources are distinguished, and neither registration nor feedback alone awards attendance points. Goal-linked participation counts use verified distinct events with matching goal categories or topics; they are not achievement percentages. Only synthetic contact information is accepted in the demonstration.
 
 ## Content calendar
 The administration interface prepares editable LinkedIn event drafts using a bounded generation service or a deterministic template. Administrators may save, approve a proposed publication time, edit or cancel a draft. Scheduling is internal; external publishing is not enabled.

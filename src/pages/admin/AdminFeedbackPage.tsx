@@ -1,4 +1,4 @@
-import { GuestAdminPanel } from '../../components/EventWorkflowPanels';
+import { EventQualityPanel } from '../../components/EventQualityFeedback';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -86,11 +86,10 @@ export function AdminFeedbackPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-            مراجعة ملاحظات الأعضاء وتقييمات التجديد
+            صوت الأعضاء والزوار
           </h2>
           <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
-            تصل جميع بطاقات Sticky Notes الخاصة إلى لوحة الإدارة هنا، مع إمكانية تلخيصها واكتشاف
-            جوانب التحسين.
+            تقييمات الفعاليات، ملاحظات الأعضاء، وفرص تحسين التجربة.
           </p>
         </div>
 
@@ -196,7 +195,7 @@ export function AdminFeedbackPage() {
         </motion.section>
       )}
 
-      <GuestAdminPanel feedbackOnly />
+      <EventQualityPanel />
       {/* Sticky Notes Review Board */}
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

@@ -1,3 +1,4 @@
+import { relatedAttendanceCount } from '../../services/eventWorkflows';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target, UserRound } from 'lucide-react';
@@ -70,7 +71,6 @@ export function MemberDashboardPage() {
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-slate)]">
             <UserRound className="h-4 w-4 text-[var(--cxa-indigo)]" aria-hidden="true" />
             <span>حسابك النشط</span>
-            <span className="rounded-full bg-[var(--cxa-mist)] px-2.5 py-1 text-[11px] text-[var(--cxa-indigo)]">حساب عرض</span>
           </div>
           <button type="button" onClick={() => setMemberRoute('profile')}
             className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/45 px-4 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
@@ -84,7 +84,6 @@ export function MemberDashboardPage() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cxa-indigo)] px-3 py-1.5 text-xs font-bold text-white">
                 <Award className="h-3.5 w-3.5" aria-hidden="true" /> عضوية {activeMember.membershipTier}
               </span>
-              {activePlan && <span className="text-xs text-[var(--cxa-slate)]">الفئة المسجلة في حساب العرض</span>}
             </div>
             {activePlan && (
               <p className="mt-3 text-xs leading-relaxed text-[var(--cxa-slate)]">
@@ -223,7 +222,7 @@ export function MemberDashboardPage() {
             <span className="flex h-10 w-10 items-center justify-center rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-surface)] text-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] dark:text-[var(--cxa-lavender)]"><Target className="h-5 w-5" /></span>
             <div>
               <h3 id="active-goals-title" className="text-[15px] font-bold text-[var(--cxa-indigo)] dark:text-white">أهدافك الحالية</h3>
-              <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">تقدمك مع مشاركاتك المعتمدة</p>
+              <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">مشاركات مرتبطة بأهدافك</p>
             </div>
           </div>
           <button type="button" onClick={() => setOnboardingOpen(true)} className="min-h-10 text-[13px] font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
@@ -240,9 +239,7 @@ export function MemberDashboardPage() {
                   <p className="text-[14px] font-semibold text-[var(--cxa-indigo)] dark:text-white">{goal.title}</p>
                   {goal.topics.length > 0 && <p className="mt-1 line-clamp-1 text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">{goal.topics.join(' · ')}</p>}
                 </div>
-                <RadialRingProgress percent={goal.progressPercent} size={48} strokeWidth={4} gradientId={'dashboard-goal-' + goal.id}
-                  fromColor="var(--cxa-indigo)" toColor="var(--cxa-lavender)" label={String(goal.progressPercent) + '%'}
-                  labelClassName="text-[11px] font-bold text-[var(--cxa-indigo)] dark:text-white" />
+                <div className="shrink-0 text-left"><p className="text-lg font-bold tabular-nums text-[var(--cxa-indigo)]">{relatedAttendanceCount(db,goal)}</p><p className="text-[11px] text-[var(--cxa-slate)]">مشاركات مرتبطة</p></div>
               </li>
             ))}
           </ul>

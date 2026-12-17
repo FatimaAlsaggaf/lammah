@@ -1,3 +1,4 @@
+import { MemberEventRating } from '../../components/EventQualityFeedback';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -469,10 +470,10 @@ export function OpportunitiesPage() {
 
                   if (verified) {
                     return (
-                      <div className="p-4 rounded-[var(--cxa-radius-sm)] bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-sm flex items-center gap-2.5">
+                      <div className="space-y-3"><div className="p-4 rounded-[var(--cxa-radius-sm)] bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-sm flex items-center gap-2.5">
                         <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                         <span>تم اعتماد حضورك لهذه الفعالية واحتساب نقاطها في رصيدك.</span>
-                      </div>
+                      </div><MemberEventRating key={activeMember.id+selectedOpp.id} eventId={selectedOpp.id}/></div>
                     );
                   }
 

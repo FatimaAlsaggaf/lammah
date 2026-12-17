@@ -4,7 +4,6 @@ import {
   ArrowLeft, CalendarCheck2, CheckCircle2, Compass,
   Lightbulb, ShieldCheck, Target,
 } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
 import { AssociationLogo } from './AssociationLogo';
 
@@ -39,8 +38,6 @@ export function LandingPage({
         <div className="relative mx-auto flex h-[78px] w-full max-w-[1232px] items-center justify-between gap-3 px-4 sm:px-8">
           <div className="flex items-center gap-6 sm:gap-8 min-w-0">
             <AssociationLogo />
-            <span aria-hidden="true" className="hidden sm:block h-8 w-px shrink-0 bg-[var(--cxa-line)]" />
-            <BrandLogo compact size="sm" />
           </div>
           <span className="hidden sm:block text-sm font-medium text-[var(--cxa-slate)]">العضوية، رحلة قيمة</span>
         </div>
@@ -107,11 +104,10 @@ export function LandingPage({
           <div className="relative overflow-hidden rounded-[var(--cxa-radius-lg)] border border-white/75 bg-white/75 p-5 shadow-[0_35px_95px_-36px_rgba(17,28,75,.25)] backdrop-blur-[32px] dark:border-white/15 dark:bg-[var(--cxa-ink)]/85 dark:shadow-[0_40px_90px_-42px_rgba(0,0,0,.8)] sm:p-8">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="mb-2 block text-[12px] font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">بوابة أعضاء الجمعية</span>
+                <span className="mb-2 block text-[12px] font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">بوابة الجمعية</span>
                 <h2 id="entry-title" className="text-2xl font-bold tracking-tight sm:text-[29px]">ابدأ تجربتك</h2>
-                <p className="mt-2 text-[13px] leading-relaxed text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] sm:text-sm">اختر بوابة العضو أو الإدارة لاستكشاف لمّاح.</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] sm:text-sm">للأعضاء والزوار، فرص للمشاركة وصوت لتحسين تجربتك.</p>
               </div>
-              <BrandLogo compact size="sm" />
             </div>
 
             <div className="mt-7 rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-line)] bg-[var(--cxa-paper)] p-4 dark:border-white/10 dark:bg-[var(--cxa-ink)] sm:p-5">
@@ -131,7 +127,7 @@ export function LandingPage({
               onClick={onEnterMember}
               className="mt-5 flex min-h-14 w-full items-center justify-center gap-3 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-amber)] px-5 text-[15px] font-bold text-white shadow-[0_12px_30px_-14px_rgba(61,61,150,.8)] transition-[background,transform] hover:-translate-y-0.5 hover:bg-[var(--cxa-indigo-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cxa-indigo)]"
             >
-              <span>الدخول كتجربة عضو</span>
+              <span>دخول الأعضاء</span>
               <ArrowLeft className="h-5 w-5" />
             </button>
 
@@ -147,14 +143,11 @@ export function LandingPage({
               className="flex min-h-13 w-full items-center justify-center gap-2.5 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-indigo)] bg-white px-4 py-3 text-[14px] font-bold text-[var(--cxa-indigo)] transition-colors hover:bg-[var(--cxa-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cxa-indigo)] dark:border-white/20 dark:bg-white/5 dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"
             >
               <ShieldCheck className="h-[19px] w-[19px]" />
-              <span>استكشاف لوحة إدارة الجمعية</span>
+              <span>إدارة الجمعية</span>
             </button>
 
-            <button type="button" onClick={onEnterGuest} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white px-4 text-sm font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">استكشاف الفعاليات كزائر</button>
-            <p className="mt-6 flex items-start gap-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-paper)] p-3 text-[12px] leading-[1.8] text-[var(--cxa-indigo)] dark:bg-white/5 dark:text-[var(--cxa-lavender)]">
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cxa-lavender)]" />
-              للاستعراض فقط · لا تدخل بيانات شخصية.
-            </p>
+            <button type="button" onClick={onEnterGuest} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white px-4 text-sm font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">الفعاليات وتقييمها للزوار</button>
+
           </div>
         </motion.section>
       </main>

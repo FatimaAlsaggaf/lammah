@@ -116,7 +116,7 @@ export function saveMemberOnboardingAndGoals(
     customDescription: category === 'custom' || !selectedCategories.includes('custom') ? (customGoalText.trim() || undefined) : undefined,
     topics: selectedTopics.length > 0 ? selectedTopics : ['تصميم رحلة العميل'],
     status: 'active',
-    progressPercent: 15,
+    progressPercent: 0,
     createdAt: nowIso,
   }));
 
@@ -129,7 +129,7 @@ export function saveMemberOnboardingAndGoals(
       customDescription: customGoalText.trim(),
       topics: selectedTopics,
       status: 'active',
-      progressPercent: 15,
+      progressPercent: 0,
       createdAt: nowIso,
     });
   }
