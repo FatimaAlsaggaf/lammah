@@ -212,7 +212,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
       commitDb(next);
       const chosen = next.members.find((m) => m.id === memberId);
       if (chosen) {
-        showToast(`تم التبديل إلى حساب العضو التجريبي: ${chosen.fullName}`, 'info');
+        showToast(`تم التبديل إلى حساب: ${chosen.fullName}`, 'info');
       }
     },
     [db, commitDb, showToast]
@@ -291,7 +291,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     (ruleKey: PointsRuleKey, points: number, enabled: boolean) => {
       const next = updatePointsRuleValue(db, ruleKey, points, enabled);
       commitDb(next);
-      showToast('تم تحديث قاعدة النقاط التجريبية بنجاح.');
+      showToast('تم تحديث قواعد النقاط.');
     },
     [db, commitDb, showToast]
   );
@@ -381,7 +381,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     (payload: Omit<Opportunity, 'id' | 'isDemoData' | 'status'>) => {
       const next = createManualOpportunity(db, payload);
       commitDb(next);
-      showToast(`تم نشر الفرصة التجريبية "${payload.title}" بنجاح.`);
+      showToast(`تمت إضافة الفرصة "${payload.title}" بنجاح.`);
     },
     [db, commitDb, showToast]
   );

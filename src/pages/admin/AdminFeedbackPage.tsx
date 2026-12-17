@@ -68,7 +68,7 @@ export function AdminFeedbackPage() {
     try {
       const res = await requestFeedbackSummary(db);
       commitDb(res.updatedDb);
-      showToast('تم تلخيص ملاحظات الأعضاء واقتراح جوانب التحسين عبر Gemini بنجاح.');
+      showToast('تم إعداد ملخص الملاحظات.');
     } catch (err) {
       setSummaryError(
         err instanceof Error ? err.message : 'تعذر تلخيص الملاحظات حاليًا.'
@@ -90,7 +90,7 @@ export function AdminFeedbackPage() {
           </h2>
           <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
             تصل جميع بطاقات Sticky Notes الخاصة إلى لوحة الإدارة هنا، مع إمكانية تلخيصها واكتشاف
-            جوانب التحسين المتكررة عبر Gemini.
+            جوانب التحسين.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export function AdminFeedbackPage() {
           ) : (
             <Sparkles className="w-4 h-4" />
           )}
-          <span>{summarizing ? 'جاري التلخيص عبر Gemini...' : 'تلخيص الملاحظات بذكاء لمّاح'}</span>
+          <span>{summarizing ? 'جاري التلخيص…' : 'تلخيص الملاحظات بذكاء لمّاح'}</span>
         </motion.button>
       </div>
 
@@ -137,7 +137,7 @@ export function AdminFeedbackPage() {
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[var(--cxa-amber-text)]" />
               <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                ملخص لمّاح الذكي لملاحظات الأعضاء (Gemini)
+                ملخص الملاحظات
               </h3>
             </div>
             <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
@@ -335,7 +335,7 @@ export function AdminFeedbackPage() {
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <span className="inline-flex items-center gap-1 font-mono tabular-nums font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                          <Star className="w-4 h-4 fill-[var(--cxa-indigo)] text-[var(--cxa-amber-text)]" />
+                          <Star className="w-4 h-4 fill-[#A66E45] text-[#A66E45]" />
                           {fb.satisfactionRating} / 5
                         </span>
                       </td>

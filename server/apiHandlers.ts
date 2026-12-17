@@ -46,7 +46,7 @@ function methodCheck(request: Request): Response | null {
 
 function configurationCheck(): Response | null {
   if (!geminiConfigured()) return error(
-    'وكيل لمّاح غير مهيأ على الخادم بعد. يجب ضبط GEMINI_API_KEY في متغيرات بيئة Vercel وإعادة نشر الموقع.',
+    'لمّاح غير متاح مؤقتًا. حاول مرة أخرى.',
     503
   );
   return null;
@@ -57,18 +57,18 @@ function serviceFailure(err: unknown, label: string): Response {
   const detail = err instanceof Error ? err.message : String(err);
   console.error('[Lammah ' + label + ']', detail);
   if (/API_KEY_INVALID|API key not valid|permission.denied|PERMISSION_DENIED|UNAUTHENTICATED|401|403/i.test(detail)) {
-    return error('تعذر اعتماد مفتاح Gemini. راجع صلاحية المفتاح وإعدادات الوصول في Vercel.', 502);
+    return error('لمّاح غير متاح مؤقتًا. حاول مرة أخرى.', 502);
   }
   if (/429|RESOURCE_EXHAUSTED|quota|rate.limit/i.test(detail)) {
-    return error('وصل وكيل لمّاح إلى حد الطلبات المسموح به مؤقتًا. يرجى المحاولة بعد قليل.', 429);
+    return error('لمّاح مشغول حاليًا. حاول بعد قليل.', 429);
   }
   if (/404|NOT_FOUND|model.*not found/i.test(detail)) {
-    return error('نموذج Gemini المحدد غير متاح لهذا المفتاح. تحقق من GEMINI_MODEL أو صلاحيات النموذج.', 502);
+    return error('لمّاح غير متاح مؤقتًا. حاول مرة أخرى.', 502);
   }
   if (/timed.out|timeout|DEADLINE_EXCEEDED|504/i.test(detail)) {
     return error('استغرق الوكيل وقتًا أطول من المتوقع. أعد المحاولة برسالة أقصر.', 504);
   }
-  return error('حدث خطأ في خدمة Gemini أثناء تنفيذ الطلب. يرجى المحاولة مجددًا.', 502);
+  return error('تعذر إكمال الطلب. حاول مرة أخرى.', 502);
 }
 
 export async function health(request: Request): Promise<Response> {

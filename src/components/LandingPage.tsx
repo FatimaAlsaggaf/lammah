@@ -118,7 +118,7 @@ export function LandingPage({
               <div className="flex items-center gap-3">
                 <MemberAvatar memberId={memberId} size="lg" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">حساب عضو تجريبي جاهز</p>
+                  <p className="text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">حساب العضو</p>
                   <p className="mt-1 truncate text-[17px] font-bold text-[var(--cxa-indigo)] dark:text-white">{memberName}</p>
 
                 </div>
@@ -153,7 +153,7 @@ export function LandingPage({
             <button type="button" onClick={onEnterGuest} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white px-4 text-sm font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">استكشاف الفعاليات كزائر</button>
             <p className="mt-6 flex items-start gap-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-paper)] p-3 text-[12px] leading-[1.8] text-[var(--cxa-indigo)] dark:bg-white/5 dark:text-[var(--cxa-lavender)]">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cxa-lavender)]" />
-              دخول تجريبي دون كلمة مرور؛ ربط حسابات الجمعية الرسمية مستهدف لاحقًا.
+              بيانات العرض تجريبية.
             </p>
           </div>
         </motion.section>

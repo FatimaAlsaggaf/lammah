@@ -249,7 +249,7 @@ export function AgentChatPage() {
         {/* Top Meta Bar */}
         <div className="relative flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">
           <span className="font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
-            وكيل لمّاح الذكي · Gemini Function Calling
+            وكيل لمّاح
           </span>
 
         </div>
@@ -265,8 +265,7 @@ export function AgentChatPage() {
                 كيف أساعدك في رحلتك اليوم، {firstName}؟
               </h2>
               <p className="text-sm sm:text-base text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] max-w-xl mx-auto leading-relaxed">
-                أفهم أهدافك وأرشّح لك الفرص المناسبة، وأجيب عن أسئلتك حول عضويات الجمعية
-                من مصادر موثّقة، وأساعدك في تحويل احتياجاتك إلى مقترحات للإدارة.
+                اسألني عن عضويتك أو الفرص المناسبة لأهدافك.
               </p>
             </div>
           </div>
@@ -377,7 +376,7 @@ export function AgentChatPage() {
               </h2>
               <p className="text-[11px] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] truncate">
                 {loading
-                  ? 'يحلّل أهدافك ويبحث في قاعدة الفرص عبر الأدوات الفعلية...'
+                  ? 'يبحث لمّاح عن الأنسب لك…'
                   : 'جاهز أساعدك في خطوتك القادمة'}
               </p>
             </div>
@@ -524,7 +523,7 @@ export function AgentChatPage() {
                           </div>
                           <div>
                             <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
-                              طلب موافقة صريحة قبل التنفيذ — تسجيل تجريبي
+                              تأكيد التسجيل
                             </p>
                             <h4 className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
                               {msg.pendingAction.opportunityTitle}
@@ -558,7 +557,7 @@ export function AgentChatPage() {
                               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-indigo)] transition-colors"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>أوافق على التسجيل التجريبي</span>
+                              <span>تأكيد التسجيل التجريبي</span>
                             </motion.button>
                             <button
                               type="button"
@@ -578,7 +577,7 @@ export function AgentChatPage() {
                             className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 pt-1"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0" />
-                            <span>تم تنفيذ التسجيل التجريبي بعد موافقتك.</span>
+                            <span>تم التسجيل التجريبي.</span>
                           </motion.p>
                         )}
 
@@ -590,52 +589,7 @@ export function AgentChatPage() {
                       </motion.div>
                     )}
 
-                    {/* Collapsible Executed Tools Trace */}
-                    {!isUser && msg.executedTools && msg.executedTools.length > 0 && (
-                      <div className="mt-3.5 pt-3 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
-                        <button
-                          type="button"
-                          onClick={() => toggleToolsTrace(msg.id)}
-                          className="w-full flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] hover:text-[var(--cxa-ink-text)] dark:hover:text-[var(--cxa-white)] transition-colors"
-                        >
-                          <span className="flex items-center gap-1.5">
-                            <Wrench className="w-3.5 h-3.5 text-[var(--cxa-amber-text)]" />
-                            <span>
-                              نفّذ الوكيل {msg.executedTools.length} أدوات فعلية على البيانات
-                            </span>
-                          </span>
-                          <ChevronDown
-                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                              isToolsExpanded ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-                        <AnimatePresence initial={false}>
-                          {isToolsExpanded && (
-                            <motion.ul
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: 'auto' }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.2 }}
-                              className="overflow-hidden mt-2 space-y-1.5"
-                            >
-                              {msg.executedTools.map((tool, idx) => (
-                                <li
-                                  key={`${msg.id}-tool-${idx}`}
-                                  className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] flex items-start gap-1.5"
-                                >
-                                  <span className="font-mono text-[11px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0">
-                                    {tool.name}
-                                  </span>
-                                  <span aria-hidden="true">·</span>
-                                  <span>{tool.summary}</span>
-                                </li>
-                              ))}
-                            </motion.ul>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    )}
+
                   </div>
                 </motion.div>
               );
@@ -648,7 +602,7 @@ export function AgentChatPage() {
               animate={{ opacity: 1, y: 0 }}
               className="flex items-end justify-end"
             >
-              <ThinkingSkeleton label="لمّاح يحلّل البيانات ويستدعي الأدوات المناسبة..." />
+              <ThinkingSkeleton label="لمّاح يفكر…" />
             </motion.div>
           )}
 

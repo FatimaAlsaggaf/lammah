@@ -145,7 +145,7 @@ export function RenewalEvaluationPage() {
             تقييم تجربة العضوية
           </h2>
           <p className="text-xs sm:text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
-            تاريخ التجديد التجريبي:{' '}
+            تاريخ التجديد:{' '}
             <span className="font-mono tabular-nums">{activeMember.renewalDate}</span> (
             {daysLeft > 0 ? `متبقي ${daysLeft} يومًا` : 'مستحق قريبًا'}) · نافذة التذكير:{' '}
             {db.settings.renewalPromptDaysBefore} يومًا.
@@ -220,7 +220,7 @@ export function RenewalEvaluationPage() {
                     إنجازاتك خلال فترة عضويتك، {activeMember.fullName}
                   </h3>
                   <p className="text-sm text-[var(--cxa-lavender)] mt-2 leading-relaxed">
-                    قبل أن تشاركنا رأيك، إليك ملخصًا حقيقيًا لمشاركاتك وأهدافك المسجلة لدينا حتى
+                    قبل أن تشاركنا رأيك، إليك ملخص مشاركاتك وأهدافك حتى
                     اليوم:
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export function RenewalEvaluationPage() {
                     <Star
                       className={`w-6 h-6 transition-transform ${
                         rating <= satisfactionRating
-                          ? 'fill-[var(--cxa-indigo)] text-[var(--cxa-amber-text)] scale-110'
+                          ? 'fill-[#A66E45] text-[#A66E45] scale-110'
                           : 'text-[var(--cxa-ink-text)]/20 dark:text-[var(--cxa-gold)]/25'
                       }`}
                     />

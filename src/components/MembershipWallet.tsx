@@ -157,8 +157,8 @@ export function MembershipWallet({ member }: { member: Member }) {
             {plan ? 'عضوية ' + plan.name : 'عضوية ' + member.membershipTier}
           </h4>
           <p className="mt-1 text-xs leading-relaxed text-[var(--cxa-slate)]">
-            {plan ? (isCurrent ? member.fullName + ' · حساب عرض' : 'فئة متاحة للاطلاع، وليست مفعّلة في حسابك')
-              : member.fullName + ' · حساب عرض'}
+            {plan ? (isCurrent ? member.fullName : 'فئة متاحة للاطلاع، وليست مفعّلة في حسابك')
+              : member.fullName}
           </p>
 
           {plan ? (
@@ -189,7 +189,7 @@ export function MembershipWallet({ member }: { member: Member }) {
             </p>
           )}
           <p className="mt-4 border-t border-[var(--cxa-indigo)]/10 pt-3 text-[11px] leading-relaxed text-[var(--cxa-slate)]">
-            عرض تعريفي؛ البطاقة ليست إثبات عضوية رسمية. تُراجع الأسعار النهائية في موقع الجمعية.
+            بطاقة عرض غير رسمية.
           </p>
         </div>
       </div>

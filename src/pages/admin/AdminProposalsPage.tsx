@@ -120,7 +120,7 @@ export function AdminProposalsPage() {
     setPubLocation('الرياض — مركز الابتكار وبث رقمي');
     setPubMode('هجين');
     setPubCapacity(50);
-    setPubRequirements('مفتوحة لأعضاء الجمعية المهتمين (نموذج عرض تجريبي).');
+    setPubRequirements('مفتوحة للأعضاء المهتمين.');
   };
 
   const handleConfirmPublish = (e: React.FormEvent) => {
@@ -253,7 +253,7 @@ export function AdminProposalsPage() {
               <CheckCircle2 className="h-6 w-6 text-[var(--cxa-indigo)]" />
               <div>
                 <h3 className="text-base font-bold text-[var(--cxa-indigo)]">اكتمل فحص الاحتياجات</h3>
-                <p className="text-xs text-[var(--cxa-slate)]">نتائج محسوبة من سجلات النموذج</p>
+                <p className="text-xs text-[var(--cxa-slate)]">ملخص الاحتياجات</p>
               </div>
             </div>
             <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[var(--cxa-indigo)]">القرار بيد الإدارة</span>
@@ -311,7 +311,7 @@ export function AdminProposalsPage() {
                     {gap.topic}
                   </p>
                   <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-0.5 tabular-nums">
-                    {gap.memberCount} أعضاء مهتمون في بيانات العرض
+                    {gap.memberCount} أعضاء مهتمون
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] whitespace-nowrap shrink-0">
@@ -449,7 +449,7 @@ export function AdminProposalsPage() {
                           fillClass="bg-gradient-to-l from-[var(--cxa-indigo)] to-[var(--cxa-indigo)]"
                         />
                         <p className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
-                          يمثل {demandPercent}% من الأعضاء التجريبيين
+                          يمثل {demandPercent}% من الأعضاء
                         </p>
                       </div>
                     </div>
@@ -718,7 +718,7 @@ export function AdminProposalsPage() {
                       htmlFor="pub-capacity"
                       className="block text-xs font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mb-1"
                     >
-                      السعة التجريبية
+                      السعة
                     </label>
                     <input
                       id="pub-capacity"

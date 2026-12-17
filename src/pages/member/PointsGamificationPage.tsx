@@ -1,3 +1,4 @@
+import { ParticipationMedal } from '../../components/ParticipationMedal';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Award, CheckCircle2, Info, ShieldCheck, Sparkles } from 'lucide-react';
@@ -17,7 +18,7 @@ import {
 } from '../../components/motion/LammahMotion';
 
 export function PointsGamificationPage() {
-  const { db, activeMember, setRole, setAdminRoute, setLeaderboardVisibility } = useLammah();
+  const { db, activeMember, setLeaderboardVisibility } = useLammah();
 
   const memberTransactions = db.pointsTransactions.filter(
     (tx) => tx.memberId === activeMember.id
@@ -154,17 +155,7 @@ export function PointsGamificationPage() {
               </p>
             </div>
           </div>
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.98 }}
-            onClick={() => {
-              setRole('admin');
-              setAdminRoute('gamification');
-            }}
-            className="px-4 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-indigo)] whitespace-nowrap shrink-0"
-          >
-            اعتماد الحضور من لوحة الإدارة
-          </motion.button>
+
         </section>
       )}
 
@@ -176,7 +167,7 @@ export function PointsGamificationPage() {
               مستويات التقدير
             </h3>
             <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] mt-0.5">
-              يتدرّج تقدير مشاركتك تلقائيًا عبر 4 مستويات مع كل نشاط معتمد
+              أوسمة تُكتسب مع مشاركاتك.
             </p>
           </div>
           <span className="text-xs font-mono font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] tabular-nums">
@@ -199,25 +190,10 @@ export function PointsGamificationPage() {
                       : 'bg-[var(--cxa-paper)]/60 dark:bg-[var(--cxa-ink)] border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/8 opacity-75'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-3.5">
-                  <div
-                    className={`w-10 h-10 rounded-[var(--cxa-radius-sm)] flex items-center justify-center ${
-                      isCurrent
-                        ? 'bg-[var(--cxa-indigo)] text-[var(--cxa-white)] shadow-sm'
-                        : achieved
-                          ? 'bg-[var(--cxa-mist)] dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-amber-text)]'
-                          : 'bg-[var(--cxa-ink)]/8 dark:bg-[var(--cxa-ink)] text-[var(--cxa-slate)]'
-                    }`}
-                  >
-                    <Award className="w-5 h-5" />
-                  </div>
-                  <span className="font-mono text-xs font-bold text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
-                    0{idx + 1} · {tier.minPoints}+
-                  </span>
-                </div>
-                <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{tier.title}</p>
+                <div className="flex flex-col items-center gap-1 mb-3"><ParticipationMedal level={idx+1} locked={!achieved} className="w-24 h-28"/><span className="text-[11px] font-semibold text-[var(--cxa-slate)]">{tier.minPoints}+ نقطة</span></div>
+                <p className="text-center text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{tier.title}</p>
                 <p
-                  className={`text-xs mt-1 font-medium tabular-nums ${
+                  className={`text-center text-xs mt-1 font-medium tabular-nums ${
                     isCurrent
                       ? 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]'
                       : achieved

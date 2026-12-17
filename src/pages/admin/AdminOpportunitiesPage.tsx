@@ -37,7 +37,7 @@ export function AdminOpportunitiesPage() {
       location: location.trim(),
       attendanceMode,
       capacity: Math.max(5, Number(capacity) || 40),
-      requirements: 'فرصة عرض تجريبية (DEMO) لأعضاء الجمعية.',
+      requirements: 'متاحة لأعضاء الجمعية.',
       imageVariant: category === 'تطوع مهني' ? 'volunteering' : 'workshop',
       pointsRewardType: category === 'تطوع مهني' ? 'volunteer_activity' : 'event_attendance',
     });
@@ -52,7 +52,7 @@ export function AdminOpportunitiesPage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-            إدارة الفعاليات والفرص التجريبية
+            إدارة الفعاليات والفرص
           </h2>
           <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
             استعراض جميع الفرص المنشورة في بوابة العضو، بما فيها المبادرات المنشورة من مقترحات
@@ -68,7 +68,7 @@ export function AdminOpportunitiesPage() {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold shadow-sm shadow-[var(--cxa-indigo)]/25 whitespace-nowrap shrink-0 transition-colors"
         >
           <Plus className="w-4 h-4" />
-          <span>إضافة فعالية تجريبية</span>
+          <span>إضافة فعالية</span>
         </motion.button>
       </div>
 
@@ -161,7 +161,7 @@ export function AdminOpportunitiesPage() {
             >
               <div className="px-6 py-4 border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 flex items-center justify-between">
                 <h3 id="add-opp-modal-title" className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                  نشر فعالية أو فرصة تجريبية جديدة
+                  إضافة فعالية جديدة
                 </h3>
                 
               </div>
@@ -330,7 +330,7 @@ export function AdminOpportunitiesPage() {
                     whileTap={{ scale: 0.97 }}
                     className="px-5 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold transition-colors"
                   >
-                    نشر الفرصة التجريبية
+                    نشر في نموذج العرض
                   </motion.button>
                 </div>
               </form>

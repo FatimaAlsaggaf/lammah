@@ -105,7 +105,7 @@ export function AdminOverviewPage() {
       >
         <div className="p-5 sm:p-6">
           <p className="text-xs font-medium text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
-            إجمالي الأعضاء التجريبيين
+            إجمالي الأعضاء
           </p>
           <p className="text-3xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-2">
             <AnimatedCounter value={metrics.totalMembers} />
@@ -386,7 +386,7 @@ export function AdminOverviewPage() {
           </div>
 
           <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] pt-3.5 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 leading-relaxed">
-            إجمالي النقاط الموثقة في النظام التجريبي:{' '}
+            إجمالي نقاط المشاركة:{' '}
             <strong className="text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] tabular-nums">
               {metrics.totalPointsAwarded}
             </strong>{' '}

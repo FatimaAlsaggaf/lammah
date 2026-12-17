@@ -82,7 +82,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
                     className="relative mb-2"
                   >
                     <MemberAvatar memberId={entry.memberId} size={winner ? 'lg' : 'md'} className="!rounded-full !ring-[3px] !ring-white" />
-                    {winner && <Crown aria-hidden="true" className="absolute -left-2 -top-2 h-6 w-6 -rotate-12 rounded-full bg-white p-1 text-[var(--cxa-amber-text)] shadow-sm" />}
+                    {winner && <Crown aria-hidden="true" className="absolute -left-2 -top-2 h-6 w-6 -rotate-12 rounded-full bg-white p-1 text-[#A66E45] shadow-sm" />}
                   </motion.div>
                   <motion.p
                     initial={reducedMotion ? false : { opacity: 0, y: 8 }}
@@ -157,7 +157,6 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
         <p className="max-w-2xl pb-2 leading-relaxed">
           يُحتسب الترتيب من نقاط الأنشطة المعتمدة فقط، ويشترك أصحاب الرصيد المتساوي في المركز.
           إظهار الاسم اختياري، وأي تكريم أو مزايا تخضع لسياسة الجمعية عند اعتمادها.
-          النتائج المعروضة حاليًا تخص نموذج العرض وليست سجلًا رسميًا للجمعية.
         </p>
       </details>
     </section>

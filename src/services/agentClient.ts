@@ -18,7 +18,7 @@ type ApiObject = Record<string, unknown>;
 
 async function readAgentApiResponse(response: Response): Promise<ApiObject> {
   if (!response.headers.get('content-type')?.includes('application/json')) {
-    throw new Error('مسار API الخاص بوكيل لمّاح غير متاح على الخادم. تحقق من نشر وظائف Vercel.');
+    throw new Error('لمّاح غير متاح مؤقتًا. حاول مرة أخرى.');
   }
   let data: unknown;
   try { data = await response.json(); }
@@ -47,7 +47,7 @@ export async function sendAgentChatMessage(payload: {
 
   const data = await readAgentApiResponse(response);
   if (!data || typeof data.reply !== 'string' || !data.updatedDb || !Array.isArray(data.executedTools)) {
-    throw new Error('استجابة وكيل لمّاح غير مكتملة. يرجى إعادة المحاولة.');
+    throw new Error('تعذر إكمال الطلب. حاول مرة أخرى.');
   }
   return data as unknown as AgentChatApiResponse;
 }

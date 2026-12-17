@@ -118,10 +118,10 @@ export function OpportunitiesPage() {
             مرتّبة ذكيًا حسب أهدافك واهتماماتك
           </p>
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
-            الفرص والفعاليات التجريبية
+            الفرص والفعاليات
           </h2>
           <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
-            جميع الفعاليات المعروضة أدناه بيانات عرض تجريبية (DEMO) ولا تمثل جدولًا رسميًا معتمدًا.
+            اكتشف فرصًا تناسب اهتماماتك.
           </p>
         </div>
         <p className="text-xs font-semibold text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] tabular-nums whitespace-nowrap">
@@ -333,7 +333,7 @@ export function OpportunitiesPage() {
                         <p className="flex items-center gap-1.5 tabular-nums">
                           <Users className="w-3.5 h-3.5 shrink-0" />
                           <span>
-                            المسجلون تجريبيًا: {regCount} / {opp.capacity}
+                            المسجلون: {regCount} / {opp.capacity}
                           </span>
                         </p>
                       </div>
@@ -424,7 +424,7 @@ export function OpportunitiesPage() {
                 </button>
                 <div className="absolute bottom-4 right-5 left-5 text-[var(--cxa-white)]">
                   <p className="text-xs text-[var(--cxa-gold)]">
-                    {selectedOpp.category} · {selectedOpp.attendanceMode} · بيانات DEMO
+                    {selectedOpp.category} · {selectedOpp.attendanceMode}
                   </p>
                   <h3 id="opp-modal-title" className="text-lg font-bold mt-1">
                     {selectedOpp.title}
@@ -519,9 +519,7 @@ export function OpportunitiesPage() {
                           تأكيد التسجيل التجريبي
                         </p>
                         <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] leading-relaxed">
-                          هل تؤكد رغبتك في التسجيل التجريبي في &quot;{selectedOpp.title}&quot;؟ هذا
-                          التسجيل محلي لأغراض العرض ولا يمثل حجزًا رسميًا خارجيًا، ولن تُحتسب نقاط
-                          حضور إلا بعد تأكيد حضورك من الإدارة.
+                          هل ترغب بالتسجيل في &quot;{selectedOpp.title}&quot;؟ التسجيل تجريبي ولا يمثل حجزًا رسميًا.
                         </p>
                         <div className="flex flex-wrap items-center gap-2.5">
                           <button
@@ -529,7 +527,7 @@ export function OpportunitiesPage() {
                             onClick={handleConfirmRegister}
                             className="px-4 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold hover:bg-[var(--cxa-indigo)]"
                           >
-                            نعم، أؤكد التسجيل التجريبي
+                            تأكيد
                           </button>
                           <button
                             type="button"

@@ -144,7 +144,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       <div className="px-4 pt-4 pb-4 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10 space-y-3">
         <div
           role="group"
-          aria-label="تبديل نوع الحساب التجريبي"
+          aria-label="تبديل نوع الحساب"
           className="grid grid-cols-2 gap-1 p-1 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/12"
         >
           <button
@@ -188,7 +188,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               <MemberAvatar memberId={activeMember.id} size="sm" />
               <span id="member-picker-value" className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{activeMember.fullName}</span>
-                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">عضوية {activeMember.membershipTier} · حساب عرض</span>
+                <span className="block truncate text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">عضوية {activeMember.membershipTier}</span>
               </span>
               <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--cxa-indigo)] transition-transform duration-200 ${memberPickerOpen ? 'rotate-180' : ''}`} />
             </button>
@@ -200,7 +200,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                 className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[var(--cxa-ink)]"
               >
                 <button type="button" role="menuitem" onClick={() => { setMemberRoute('profile'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"><User className="h-4 w-4" />الملف والأهداف</button>
-                <p className="border-t border-[var(--cxa-ink-text)]/10 px-2.5 pb-1 pt-3 text-[11px] text-[var(--cxa-slate)] dark:border-white/10 dark:text-[var(--cxa-lavender)]">تبديل العضو التجريبي</p>
+                <p className="border-t border-[var(--cxa-ink-text)]/10 px-2.5 pb-1 pt-3 text-[11px] text-[var(--cxa-slate)] dark:border-white/10 dark:text-[var(--cxa-lavender)]">تبديل الحساب</p>
                 {db.members.map((m) => {
                   const selected = activeMember.id === m.id;
                   return (
@@ -232,7 +232,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           <div ref={memberPickerRef} className="relative">
             <button type="button" aria-label="قائمة حساب الإدارة" aria-haspopup="menu" aria-expanded={memberPickerOpen} aria-controls="admin-account-menu" onClick={() => setMemberPickerOpen((v) => !v)} className="flex w-full items-center gap-2.5 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white px-3 py-3 text-right shadow-sm hover:border-[var(--cxa-indigo)]/40 focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)] dark:border-white/15 dark:bg-[var(--cxa-ink)]">
               <span className="flex h-9 w-9 items-center justify-center rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-white"><ShieldCheck className="h-4 w-4" /></span>
-              <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-bold">فريق إدارة الجمعية</span><span className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">حساب إداري تجريبي</span></span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-bold">فريق إدارة الجمعية</span><span className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]">حساب الإدارة</span></span>
               <ChevronDown className={'h-4 w-4 text-[var(--cxa-indigo)] transition-transform ' + (memberPickerOpen ? 'rotate-180' : '')} />
             </button>
             {memberPickerOpen && (
@@ -415,6 +415,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <span className="text-[10px] whitespace-nowrap text-[var(--cxa-slate)]" title="بيانات العرض تجريبية">نسخة تجريبية</span>
             <PageGuide />
             <AssociationLogo className="!w-[100px] lg:hidden" />
 

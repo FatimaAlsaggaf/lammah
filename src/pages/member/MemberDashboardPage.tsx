@@ -157,7 +157,7 @@ export function MemberDashboardPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="flex items-center gap-2 text-base font-bold text-[var(--cxa-ink-text)]"><Award className="h-5 w-5 text-[var(--cxa-indigo)]" aria-hidden="true" /> المتصدرون في المشاركة</h3>
-            <p className="mt-1 text-xs text-[var(--cxa-slate)]">مراكز مستمدة من النقاط المكتسبة بموافقة أصحابها · نموذج تجريبي</p>
+            <p className="mt-1 text-xs text-[var(--cxa-slate)]">ترتيب المشاركين حسب النقاط</p>
           </div>
           <button type="button" onClick={() => setMemberRoute('points')}
             className="min-h-11 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-line)] px-4 text-sm font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
