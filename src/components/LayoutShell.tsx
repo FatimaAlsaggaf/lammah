@@ -125,10 +125,10 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   const sidebarContent = (
     <div className="lammah-sidebar flex flex-col h-full text-[var(--cxa-ink-text)] select-none transition-colors">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-5 min-h-[82px] py-2 border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10">
+      <div className="flex items-center justify-between px-5 min-h-16 py-2">
         <div className="flex items-center gap-3 min-w-0">
           <AssociationLogo className="!w-[136px]" />
-          <span className="border-r border-[var(--cxa-line)] pr-3 text-xs font-bold tracking-wide text-[var(--cxa-indigo)]">لمّاح</span>
+          <span className="pr-1 text-xs font-bold tracking-wide text-[var(--cxa-indigo)]">لمّاح</span>
         </div>
         <button
           type="button"
@@ -349,7 +349,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
             animate={{ width: 264, opacity: 1 }}
             exit={reducedMotion ? { width: 0, opacity: 0, transition: { duration: 0 } } : { width: 0, opacity: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.27, ease: LAMMAH_EASE }}
-            className="hidden lg:block shrink-0 sticky top-0 h-screen overflow-hidden border-l border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/10"
+            className="hidden lg:block shrink-0 sticky top-0 h-screen overflow-hidden"
           >
             <div className="w-[264px] h-full">{sidebarContent}</div>
           </motion.aside>
@@ -384,7 +384,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Contextual Top Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[var(--cxa-paper)]/90 dark:bg-[var(--cxa-ink)]/90 backdrop-blur-md border-b border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
+        <header className="sticky top-0 z-30 h-16 bg-[var(--cxa-paper)]/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -415,7 +415,6 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="text-[10px] whitespace-nowrap text-[var(--cxa-slate)]" title="بيانات العرض تجريبية">نسخة تجريبية</span>
             <PageGuide />
             <AssociationLogo className="!w-[100px] lg:hidden" />
 

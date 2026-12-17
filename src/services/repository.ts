@@ -27,8 +27,8 @@ function normalizedDemoTier(input: unknown): 'منتسب' | 'سفير' | 'داع
 /** Migrates only browser-local fictional demo records; not official CXA memberships. */
 export function migrateDemoMemberTiers(db: LammahDatabase): LammahDatabase {
   return { ...db, members: db.members.map(member=>({
-    ...member, membershipTier: normalizedDemoTier(member.membershipTier),
-  })) };
+    ...member, organization: member.organization?.replace(/\s*\(تجريبي\)/g,''), membershipTier: normalizedDemoTier(member.membershipTier),
+  })), opportunities: db.opportunities.map(opp=>({...opp,title:opp.title.replace(/\s*\(الدفعة التجريبية\)/g,''),fullDetails:opp.fullDetails.replace(/\s*\(نموذج تجريبي\)/g,'')})) };
 }
 
 
@@ -200,7 +200,7 @@ export function registerMemberForOpportunity(
           : db.agentActionLogs,
     },
     created: true,
-    message: `تم تأكيد تسجيلك التجريبي في "${opp.title}". تُحتسب نقاط المشاركة بعد اعتماد الحضور الفعلي.`,
+    message: `تم تأكيد تسجيلك في العرض في "${opp.title}". تُحتسب نقاط المشاركة بعد اعتماد الحضور الفعلي.`,
   };
 }
 
@@ -426,7 +426,7 @@ export function approveAndPublishProposalAsOpportunity(
     time: publishDetails.time,
     location: publishDetails.location,
     attendanceMode: publishDetails.attendanceMode,
-    requirements: publishDetails.requirements?.trim() || 'مفتوحة لأعضاء الجمعية (نموذج عرض تجريبي).',
+    requirements: publishDetails.requirements?.trim() || 'مفتوحة لأعضاء الجمعية.',
     capacity: Math.max(5, publishDetails.capacity || 40),
     status: 'published',
     isDemoData: true,

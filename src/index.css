@@ -265,7 +265,7 @@
 /* More expressive CXA indigo navigation: the official #3D3D96 stays the anchor.
    Indigo/blue/lilac are derived accents for navigation only, not replacement logos. */
 .lammah-sidebar {
-  background: linear-gradient(165deg, var(--cxa-white) 0%, #FAF9FF 54%, #F5F3FF 100%);
+  background: linear-gradient(180deg, var(--cxa-paper) 0%, #FAF9FF 54%, #F5F3FF 100%);
 }
 .lammah-sidebar-link {
   --lammah-nav-color: #514AB7;

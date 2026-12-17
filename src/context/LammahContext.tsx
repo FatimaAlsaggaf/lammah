@@ -263,7 +263,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
     (registrationId: string) => {
       const next = cancelMemberRegistration(db, registrationId);
       commitDb(next);
-      showToast('تم إلغاء التسجيل التجريبي.', 'info');
+      showToast('تم إلغاء التسجيل.', 'info');
     },
     [db, commitDb, showToast]
   );

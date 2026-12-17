@@ -363,7 +363,7 @@ export function OpportunitiesPage() {
                       {verified
                         ? 'تم اعتماد حضورك'
                         : activeReg
-                          ? 'مسجّل (تجريبي)'
+                          ? 'مسجّل'
                           : 'متاح للتسجيل'}
                     </span>
                     <motion.button
@@ -480,7 +480,7 @@ export function OpportunitiesPage() {
                     return (
                       <div className="space-y-3">
                         <div className="p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/55 dark:bg-[var(--cxa-indigo)]/20 border border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/35 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] text-sm">
-                          <p className="font-semibold">أنت مسجّل تجريبيًا في هذه الفعالية</p>
+                          <p className="font-semibold">أنت مسجّل في هذه الفعالية</p>
                           <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
                             تُضاف نقاط المشاركة إلى رصيدك بعد اعتماد الحضور الفعلي من لوحة إدارة الجمعية.
                           </p>
@@ -494,7 +494,7 @@ export function OpportunitiesPage() {
                             }}
                             className="text-xs font-semibold text-[var(--cxa-amber-text)] hover:opacity-80"
                           >
-                            إلغاء التسجيل التجريبي
+                            إلغاء التسجيل
                           </button>
                           <button
                             type="button"
@@ -516,10 +516,10 @@ export function OpportunitiesPage() {
                         className="p-4 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-mist)]/70 dark:bg-[var(--cxa-indigo)]/15 border border-[var(--cxa-amber-text)]/35 space-y-3"
                       >
                         <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                          تأكيد التسجيل التجريبي
+                          تأكيد التسجيل
                         </p>
                         <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] leading-relaxed">
-                          هل ترغب بالتسجيل في &quot;{selectedOpp.title}&quot;؟ التسجيل تجريبي ولا يمثل حجزًا رسميًا.
+                          هل ترغب بالتسجيل في &quot;{selectedOpp.title}&quot;؟ لا يمثل هذا الطلب حجزًا رسميًا.
                         </p>
                         <div className="flex flex-wrap items-center gap-2.5">
                           <button
@@ -556,7 +556,7 @@ export function OpportunitiesPage() {
                         onClick={() => setConfirmingRegistration(true)}
                         className="px-5 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold hover:bg-[var(--cxa-indigo)] shadow-sm transition-colors"
                       >
-                        التسجيل التجريبي في الفعالية
+                        التسجيل في الفعالية
                       </motion.button>
                     </div>
                   );

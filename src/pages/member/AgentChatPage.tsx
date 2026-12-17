@@ -57,7 +57,7 @@ const SCENARIO_CARDS: ScenarioCard[] = [
   {
     id: 'register-consent',
     title: 'جهّز طلب تسجيل بموافقة صريحة',
-    subtitle: 'يجهّز طلب تسجيل تجريبي في الديوانية، ولا ينفّذه إلا بعد موافقتك',
+    subtitle: 'يجهّز طلب تسجيل في الديوانية، ولا ينفّذه إلا بعد موافقتك',
     prompt: 'أريد التسجيل في ديوانية قادة تجربة العميل، جهّز لي طلب التسجيل بعد موافقتي.',
     icon: ShieldCheck,
     accentClass: 'bg-[var(--cxa-indigo)]/12 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-indigo)]',
@@ -207,7 +207,7 @@ export function AgentChatPage() {
       id: `sys-${Date.now()}`,
       role: 'assistant',
       content: res.created
-        ? `تم تنفيذ تسجيلك التجريبي بنجاح بعد موافقتك! ${res.message}`
+        ? `تم تنفيذ تسجيلك في العرض بنجاح بعد موافقتك! ${res.message}`
         : res.message,
       timestamp: new Date().toISOString(),
     };
@@ -490,7 +490,7 @@ export function AgentChatPage() {
                                       disabled={loading}
                                       onClick={() =>
                                         handleSend(
-                                          `جهّز لي طلب التسجيل التجريبي في "${opp.title}" بعد موافقتي.`
+                                          `جهّز لي طلب التسجيل في "${opp.title}" بعد موافقتي.`
                                         )
                                       }
                                       className="px-3 py-1.5 rounded-lg bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-indigo)] disabled:opacity-50 transition-colors whitespace-nowrap"
@@ -543,6 +543,7 @@ export function AgentChatPage() {
                           </p>
                         </div>
 
+                        {msg.pendingActionStatus === 'pending' && <p className="text-xs text-[var(--cxa-slate)]">لا يمثل هذا الطلب حجزًا رسميًا.</p>}
                         {msg.pendingActionStatus === 'pending' && (
                           <div className="flex flex-wrap items-center gap-2 pt-1">
                             <motion.button
@@ -557,7 +558,7 @@ export function AgentChatPage() {
                               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-indigo)] transition-colors"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>تأكيد التسجيل التجريبي</span>
+                              <span>تأكيد التسجيل</span>
                             </motion.button>
                             <button
                               type="button"
@@ -577,7 +578,7 @@ export function AgentChatPage() {
                             className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 pt-1"
                           >
                             <CheckCircle2 className="w-4 h-4 shrink-0" />
-                            <span>تم التسجيل التجريبي.</span>
+                            <span>تم التسجيل.</span>
                           </motion.p>
                         )}
 

@@ -276,7 +276,7 @@ export function executeLammahTool(
             status: 'already_registered',
             opportunityId: opp.id,
             opportunityTitle: opp.title,
-            message: 'العضو مسجل مسبقًا في هذه الفعالية التجريبية.',
+            message: 'العضو مسجل مسبقًا في هذه الفعالية.',
           },
           updatedDb: db,
           labelAr: 'التحقق من حالة التسجيل',
@@ -314,7 +314,7 @@ export function executeLammahTool(
         ctx.activeMemberId,
         ctx.actorRole,
         'requestEventRegistration',
-        `جهّز الوكيل طلب تسجيل تجريبي في "${opp.title}" بانتظار موافقة العضو الصريحة.`,
+        `جهّز الوكيل طلب طلب تسجيل في "${opp.title}" بانتظار موافقة العضو الصريحة.`,
         'awaiting_confirmation'
       );
 
@@ -327,7 +327,7 @@ export function executeLammahTool(
           date: opp.date,
           location: opp.location,
           message:
-            'تم تجهيز طلب التسجيل التجريبي وهو الآن بانتظار موافقة العضو من بطاقة التأكيد الظاهرة في المحادثة. لم يتم التسجيل فعليًا بعد.',
+            'تم تجهيز طلب التسجيل وهو الآن بانتظار موافقة العضو من بطاقة التأكيد الظاهرة في المحادثة. لم يتم التسجيل فعليًا بعد.',
         },
         updatedDb,
         pendingAction,

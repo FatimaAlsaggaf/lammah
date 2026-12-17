@@ -153,7 +153,7 @@ export function LandingPage({
             <button type="button" onClick={onEnterGuest} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white px-4 text-sm font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">استكشاف الفعاليات كزائر</button>
             <p className="mt-6 flex items-start gap-2 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-paper)] p-3 text-[12px] leading-[1.8] text-[var(--cxa-indigo)] dark:bg-white/5 dark:text-[var(--cxa-lavender)]">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cxa-lavender)]" />
-              بيانات العرض تجريبية.
+              للاستعراض فقط · لا تدخل بيانات شخصية.
             </p>
           </div>
         </motion.section>

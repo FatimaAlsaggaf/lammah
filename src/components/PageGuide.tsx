@@ -1,33 +1,34 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { CircleHelp, X } from 'lucide-react';
-import { useLammah } from '../context/LammahContext';
-
-const member: Record<string,string> = {
- dashboard:'تابع هدفك، فرصك المقترحة، ورصيد مشاركتك في مكان واحد.',
- agent:'اسأل لمّاح عن العضوية والفرص المناسبة لك. راجع أي إجراء قبل تأكيده.',
- opportunities:'استكشف الفعاليات واختر ما يناسب أهدافك، ثم سجّل في الفرصة.',
- points:'تابع نقاط المشاركة المكتسبة بعد اعتماد الأنشطة، وترتيبك عند الموافقة على ظهوره.',
- notes:'أرسل إعجابًا أو اقتراحًا أو مشكلة إلى الإدارة مباشرة.',
- renewal:'قيّم استفادتك من العضوية وحدد نيتك للتجديد قبل موعد انتهائها.',
- profile:'استعرض محفظة عضويتك وحدّث أهدافك واهتماماتك.'
+import React,{useEffect,useRef,useState} from 'react';
+import {CircleHelp,X,ArrowLeft} from 'lucide-react';
+import {useLammah} from '../context/LammahContext';
+type Guide={intro:string;steps:[string,string][]};
+const member:Record<string,Guide>={
+ dashboard:{intro:'نظرة سريعة على رحلتك مع الجمعية.',steps:[['ملفك وأهدافك','حدّث هدفك المهني واهتماماتك لتظهر لك فرص أقرب لما تبحث عنه.'],['الفرص المقترحة','اضغط على الفرصة للاطلاع على تفاصيلها أو استكشف جميع الفعاليات.'],['النقاط والتجديد','تابع رصيدك وموعد تجديد عضويتك من البطاقات.']]},
+ agent:{intro:'مساعدك الشخصي لاكتشاف فرص الجمعية والاستفادة من عضويتك.',steps:[['الأسئلة المقترحة','اختر سؤالًا جاهزًا أو اكتب سؤالك في المحادثة.'],['الفرص المناسبة','اطلع على الترشيحات وافتح تفاصيل الفعالية التي تهمك.'],['تأكيد التسجيل','راجع تفاصيل الطلب ثم أكّد أو ألغِ التسجيل.'],['محادثة جديدة','ابدأ محادثة أخرى من زر المحادثة في الأعلى.']]},
+ opportunities:{intro:'اكتشف الفعاليات والمبادرات المناسبة لاهتماماتك.',steps:[['البحث والتصفية','ابحث عن موضوع أو اختر فئة وطريقة حضور.'],['تفاصيل الفرصة','افتح البطاقة لمعرفة الموعد والمكان والمقاعد.'],['التسجيل','راجع التفاصيل وأكّد طلبك، ويمكنك إلغاء التسجيل من البطاقة.']]},
+ points:{intro:'تابع أثر مشاركتك والأوسمة التي حققتها.',steps:[['رصيد النقاط','تضاف النقاط عند اعتماد الحضور أو إكمال نشاط مؤهل.'],['لوحة المتصدرين','اختر الإجمالي أو آخر 30 يومًا؛ ظهور اسمك اختياري.'],['مستويات التقدير','استعرض الأوسمة والنقاط اللازمة للمستوى التالي.'],['سجل النقاط','راجع كل مشاركة والنقاط التي اكتسبتها منها.']]},
+ notes:{intro:'شارك الجمعية رأيك لتحسين تجربتك.',steps:[['إضافة ملاحظة','اختر أعجبني، أقترح، أو واجهتني مشكلة.'],['كتابة الملاحظة','أضف الموضوع والتفاصيل ثم احفظ.'],['إدارة الملاحظات','صفّ الملاحظات حسب النوع، أو عدّل ملاحظتك واحذفها.']]},
+ renewal:{intro:'قيّم استفادتك من العضوية قبل موعد تجديدها.',steps:[['ملخص الرحلة','راجع مشاركاتك وتقدمك نحو أهدافك.'],['التقييم','اختر درجة رضاك وأجب عن الأسئلة المتعلقة بالاستفادة.'],['نية التجديد','حدد رغبتك والخدمات التي تتطلع إليها ثم أرسل التقييم؛ هذا لا يجدد العضوية.']]},
+ profile:{intro:'ملفك الشخصي ومحفظة عضويتك في مكان واحد.',steps:[['محفظة العضوية','اضغط البطاقة أو اسحبها للأعلى للاطلاع على تفاصيل الفئة والمزايا.'],['تعديل الأهداف','حدّث اهتماماتك وأهدافك من زر تعديل.'],['سجل المشاركة','استعرض تسجيلاتك وحضورك السابق.']]}
 };
-const admin: Record<string,string> = {
- overview:'تابع مؤشرات المشاركة والاحتياجات ومراجعة حالة رحلة الأعضاء.',
- proposals:'راجع المبادرات المقترحة، وعدّلها أو ارفضها أو اعتمد نشرها.',
- opportunities:'أنشئ الفعاليات، حدد إتاحتها للزوار، وراجع التسجيلات وجدول المحتوى.',
- gamification:'اعتمد الحضور واضبط قواعد النقاط والمشاركة.',
- feedback:'راجع ملاحظات الأعضاء وتقييمات الزوار وفرص التواصل معهم.',
- settings:'اضبط إعدادات رحلة العضوية ومواعيد التقييم.'
+const admin:Record<string,Guide>={
+ overview:{intro:'تابع رحلة الأعضاء ومؤشرات المشاركة في الجمعية.',steps:[['المؤشرات','راجع أعداد الأعضاء والمشاركة والتجديد.'],['الاحتياجات','اطلع على المجالات التي يهتم بها الأعضاء والفرص التي تحتاج تطويرًا.'],['المتابعة','استخدم أقسام الإدارة لمراجعة الحالات والمبادرات.']]},
+ proposals:{intro:'حوّل احتياجات الأعضاء إلى مبادرات قابلة للتنفيذ.',steps:[['تحليل احتياجات الأعضاء','اضغط الزر لاكتشاف الاهتمامات المشتركة والفجوات.'],['مراجعة المقترحات','افتح المقترح وراجع مبرراته والأهداف والجمهور.'],['الاعتماد والنشر','عدّل المقترح أو ارفضه أو اعتمده، ثم حدد تفاصيل الفعالية قبل نشرها.']]},
+ opportunities:{intro:'أدر الفعاليات والمحتوى ومشاركة الزوار.',steps:[['إضافة فعالية','حدد اسم الفعالية وموعدها وطريقة الحضور والسعة.'],['محتوى LinkedIn','اختر الفعالية واضغط إعداد المنشور. عدّل النص بالقلم أو شاركه عبر LinkedIn.'],['أيقونة التقويم','حدد موعد النشر واحفظه في قائمة المواعيد.'],['الزوار','حدد الفعاليات المفتوحة للزوار واعتمد حضورهم لإتاحة التقييم.']]},
+ gamification:{intro:'أدر الحضور وقواعد مكافآت المشاركة.',steps:[['اعتماد الحضور','راجع التسجيلات وأكّد حضور العضو لإضافة النقاط المستحقة.'],['قواعد النقاط','عدّل قيم الأنشطة أو فعّل القاعدة وأوقفها حسب سياسة الجمعية.'],['لوحة المتصدرين','راجع ترتيب المشاركين بناءً على رصيد النقاط.']]},
+ feedback:{intro:'استمع إلى الأعضاء والزوار وحدد فرص التحسين.',steps:[['تلخيص الملاحظات','اضغط زر التلخيص لاستخلاص أبرز المحاور والمقترحات.'],['ملاحظات الأعضاء','راجع الآراء والمشكلات وتقييمات التجديد.'],['تقييمات الزوار','اطلع على رضا الزوار ورغبتهم في العضوية. سجل المتابعة فقط عند موافقتهم على التواصل.']]},
+ settings:{intro:'اضبط تذكير تقييم العضوية قبل التجديد.',steps:[['تذكير التجديد','حدد عدد الأيام السابقة لانتهاء العضوية التي يظهر خلالها التقييم.'],['حفظ الإعدادات','احفظ التغيير لتطبيق المدة المحددة.']]}
 };
-export function PageGuide() {
- const {role,memberRoute,adminRoute}=useLammah();
- const [open,setOpen]=useState(false);
- const ref=useRef<HTMLDivElement>(null);
- const route=role==='member'?memberRoute:adminRoute;
+export function PageGuide(){
+ const {role,memberRoute,adminRoute}=useLammah();const [open,setOpen]=useState(false);const ref=useRef<HTMLDivElement>(null);const button=useRef<HTMLButtonElement>(null);const route=role==='member'?memberRoute:adminRoute;const guide=(role==='member'?member:admin)[route];
  useEffect(()=>setOpen(false),[role,route]);
- useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};const outside=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))setOpen(false)};document.addEventListener('keydown',close);document.addEventListener('pointerdown',outside);return()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside)}},[open]);
+ useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);button.current?.focus()}};const outside=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))setOpen(false)};document.addEventListener('keydown',close);document.addEventListener('pointerdown',outside);return()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside)}},[open]);
  return <div ref={ref} className="relative">
- <button type="button" aria-label="دليل الصفحة" aria-expanded={open} onClick={()=>setOpen(v=>!v)} className="flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--cxa-line)] px-2.5 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]"><CircleHelp className="h-4 w-4"/><span className="hidden sm:inline">دليل الصفحة</span></button>
- {open&&<div role="region" aria-label="دليل الصفحة" className="absolute left-0 top-full mt-2 w-[min(280px,80vw)] rounded-2xl border border-[var(--cxa-line)] bg-white p-4 shadow-xl z-50"><div className="flex items-center justify-between"><strong className="text-sm text-[var(--cxa-indigo)]">كيف تستخدم هذه الصفحة؟</strong><button aria-label="إغلاق الدليل" onClick={()=>setOpen(false)}><X className="h-4 w-4"/></button></div><p className="mt-2 text-sm leading-7">{(role==='member'?member:admin)[route]}</p></div>}
- </div>;
+ <button ref={button} type="button" aria-label="دليل الصفحة" aria-expanded={open} onClick={()=>setOpen(v=>!v)} className="flex min-h-10 items-center gap-2 rounded-full border border-[var(--cxa-line)] px-3 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]"><CircleHelp className="h-[17px] w-[17px]"/><span className="hidden sm:inline">دليل الصفحة</span></button>
+ {open&&guide&&<div role="region" aria-label="دليل الصفحة" className="fixed left-3 right-3 top-[68px] sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-3 sm:w-[365px] max-h-[75vh] overflow-y-auto rounded-2xl border border-[var(--cxa-line)] bg-white p-5 shadow-[0_16px_60px_#24235422] z-50">
+ <div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]"><CircleHelp className="h-5 w-5"/></span><strong className="text-sm text-[var(--cxa-indigo)]">كيف تستخدم هذه الصفحة؟</strong></div><button type="button" aria-label="إغلاق الدليل" onClick={()=>{setOpen(false);button.current?.focus()}} className="rounded-full p-2 hover:bg-[var(--cxa-mist)]"><X className="h-4 w-4"/></button></div>
+ <p className="mt-3 text-xs leading-6 text-[var(--cxa-slate)]">{guide.intro}</p>
+ <div className="mt-4 space-y-3">{guide.steps.map(([title,body],i)=><div key={title} className="flex gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[var(--cxa-mist)] text-xs font-bold text-[var(--cxa-indigo)]">{i+1}</span><div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs leading-6 text-[var(--cxa-slate)]">{body}</p></div></div>)}</div>
+ <button type="button" className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--cxa-indigo)] py-2.5 text-xs font-bold text-white" onClick={()=>{setOpen(false);button.current?.focus()}}>فهمت <ArrowLeft className="w-4 h-4"/></button></div>}
+ </div>
 }

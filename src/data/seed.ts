@@ -55,7 +55,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
   activeMemberId: 'mem-1',
   settings: {
     renewalPromptDaysBefore: 30,
-    associationDisplayName: 'جمعية تجربة العميل السعودية (نموذج عرض تجريبي)',
+    associationDisplayName: 'جمعية تجربة العميل السعودية',
     demoModeNotice:
       'بيانات العرض محفوظة مؤقتًا في المتصفح (LocalStorage) لأغراض نموذج الهاكاثون، ومصممة ببنية Repository جاهزة للربط مع Supabase لاحقًا.',
   },
@@ -95,7 +95,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       leaderboardOptIn: true, // Explicitly fictional demo ranking; live members must opt in.
       fullName: 'سارة العتيبي',
       jobTitle: 'أخصائية أولى تجربة عميل',
-      organization: 'قطاع الخدمات المالية (تجريبي)',
+      organization: 'قطاع الخدمات المالية',
       city: 'الرياض',
       email: 'sara.demo@lammah.example',
       membershipTier: 'سفير',
@@ -110,7 +110,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       leaderboardOptIn: true, // Explicitly fictional demo ranking; live members must opt in.
       fullName: 'عبدالله الغامدي',
       jobTitle: 'مدير تجربة المستفيد',
-      organization: 'جهة خدمات رقمية (تجريبي)',
+      organization: 'جهة خدمات رقمية',
       city: 'الرياض',
       email: 'abdullah.demo@lammah.example',
       membershipTier: 'سفير',
@@ -124,7 +124,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-3',
       fullName: 'نورة القحطاني',
       jobTitle: 'قائدة أبحاث المستخدمين',
-      organization: 'شركة تقنية ناشئة (تجريبي)',
+      organization: 'شركة تقنية ناشئة',
       city: 'جدة',
       email: 'noura.demo@lammah.example',
       membershipTier: 'سفير',
@@ -139,7 +139,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       leaderboardOptIn: true, // Explicitly fictional demo ranking; live members must opt in.
       fullName: 'فهد الدوسري',
       jobTitle: 'مستشار تميز مؤسسي',
-      organization: 'مكتب استشارات أعمال (تجريبي)',
+      organization: 'مكتب استشارات أعمال',
       city: 'الدمام',
       email: 'fahad.demo@lammah.example',
       membershipTier: 'سفير',
@@ -153,7 +153,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-5',
       fullName: 'ريم الشمري',
       jobTitle: 'أخصائية جودة وتجربة مريض',
-      organization: 'مجمع صحي متخصص (تجريبي)',
+      organization: 'مجمع صحي متخصص',
       city: 'الرياض',
       email: 'reem.demo@lammah.example',
       membershipTier: 'منتسب',
@@ -167,7 +167,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-6',
       fullName: 'خالد الحربي',
       jobTitle: 'محلل بيانات صوت العميل',
-      organization: 'قطاع الاتصالات (تجريبي)',
+      organization: 'قطاع الاتصالات',
       city: 'جدة',
       email: 'khalid.demo@lammah.example',
       membershipTier: 'سفير',
@@ -181,7 +181,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-7',
       fullName: 'لمى الزهراني',
       jobTitle: 'مديرة تجربة الموظفين',
-      organization: 'مجموعة تجزئة وطنية (تجريبي)',
+      organization: 'مجموعة تجزئة وطنية',
       city: 'الرياض',
       email: 'lama.demo@lammah.example',
       membershipTier: 'سفير',
@@ -195,7 +195,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-8',
       fullName: 'تركي السبيعي',
       jobTitle: 'مصمم خدمات رقمية',
-      organization: 'استوديو تصميم خدمات (تجريبي)',
+      organization: 'استوديو تصميم خدمات',
       city: 'الرياض',
       email: 'turki.demo@lammah.example',
       membershipTier: 'منتسب',
@@ -209,7 +209,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-9',
       fullName: 'هند المالكي',
       jobTitle: 'أخصائية تجربة مستفيدين',
-      organization: 'مستشفى تخصصي (تجريبي)',
+      organization: 'مستشفى تخصصي',
       city: 'الخبر',
       email: 'hind.demo@lammah.example',
       membershipTier: 'منتسب',
@@ -223,7 +223,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       id: 'mem-10',
       fullName: 'ماجد الشهراني',
       jobTitle: 'طالب دراسات عليا — إدارة أعمال',
-      organization: 'جامعة سعودية (تجريبي)',
+      organization: 'جامعة سعودية',
       city: 'أبها',
       email: 'majed.demo@lammah.example',
       membershipTier: 'منتسب',
@@ -356,7 +356,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'ورشة تصميم خرائط رحلة العميل خطوة بخطوة',
       shortDescription: 'تطبيق عملي لبناء خرائط الرحلة واكتشاف نقاط الألم وتحويلها إلى فرص تحسين ملموسة.',
       fullDetails:
-        'ورشة تطبيقية (نموذج تجريبي) تركز على بناء خريطة رحلة العميل من الوعي حتى الولاء، مع قوالب عمل جماعية ودراسة حالات محلية في قطاع الخدمات.',
+        'ورشة تطبيقية تركز على بناء خريطة رحلة العميل من الوعي حتى الولاء، مع قوالب عمل جماعية ودراسة حالات محلية في قطاع الخدمات.',
       category: 'ورشة عمل',
       tags: ['تصميم رحلة العميل', 'الابتكار في الخدمات الرقمية'],
       date: '2026-12-03',
@@ -375,7 +375,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'ديوانية قادة تجربة العميل — جلسة حوارية',
       shortDescription: 'مساحة تواصل مهني تجمع قادة وممارسي تجربة العميل لمناقشة تحديات التبني المؤسسي.',
       fullDetails:
-        'لقاء تفاعلي دوري (نموذج تجريبي) يهدف إلى تعزيز الشبكة المهنية بين الأعضاء ومناقشة أبرز الدروس المستفادة في قيادة التغيير المؤسسي.',
+        'لقاء تفاعلي دوري يهدف إلى تعزيز الشبكة المهنية بين الأعضاء ومناقشة أبرز الدروس المستفادة في قيادة التغيير المؤسسي.',
       category: 'تواصل مهني',
       tags: ['قيادة فرق تجربة العميل', 'تواصل مهني'],
       date: '2026-12-08',
@@ -394,7 +394,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'مختبر مؤشرات قياس تجربة العميل (NPS · CSAT · CES)',
       shortDescription: 'كيفية اختيار المؤشر المناسب وربط نتائج القياس بقرارات تحسين فعلية داخل المنظمة.',
       fullDetails:
-        'جلسة تدريبية عن بُعد (نموذج تجريبي) تتناول بناء لوحة مؤشرات متوازنة وتجنب الأخطاء الشائعة في استبيانات رضا العملاء.',
+        'جلسة تدريبية عن بُعد تتناول بناء لوحة مؤشرات متوازنة وتجنب الأخطاء الشائعة في استبيانات رضا العملاء.',
       category: 'ورشة عمل',
       tags: ['مؤشرات قياس تجربة العميل', 'صوت العميل وتحليل البيانات'],
       date: '2026-12-11',
@@ -413,7 +413,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'مبادرة التطوع المعرفي: مراجعة تجربة المستفيد للجمعيات غير الربحية',
       shortDescription: 'فرصة تطوعية لمساعدة جمعيات أهلية في تشخيص رحلة المستفيد وتقديم توصيات عملية.',
       fullDetails:
-        'برنامج تطوع مهني لمدة 3 أسابيع (نموذج تجريبي) يعمل فيه المتطوعون في فرق مصغرة لتقييم نقاط التواصل الرقمية والحضورية لجهات غير ربحية.',
+        'برنامج تطوع مهني لمدة 3 أسابيع يعمل فيه المتطوعون في فرق مصغرة لتقييم نقاط التواصل الرقمية والحضورية لجهات غير ربحية.',
       category: 'تطوع مهني',
       tags: ['تصميم رحلة العميل', 'تطوع مهني'],
       date: '2026-12-14',
@@ -432,7 +432,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'لقاء حواري: تصميم برنامج صوت العميل (VoC) بفاعلية',
       shortDescription: 'استعراض تجارب عملية في إغلاق حلقة الملاحظات وتحويل شكاوى العملاء إلى تحسينات مستدامة.',
       fullDetails:
-        'جلسة نقاش مفتوحة (نموذج تجريبي) حول آليات جمع الملاحظات متعددة القنوات وإشراك الإدارات التنفيذية في معالجة الأسباب الجذرية.',
+        'جلسة نقاش مفتوحة حول آليات جمع الملاحظات متعددة القنوات وإشراك الإدارات التنفيذية في معالجة الأسباب الجذرية.',
       category: 'لقاء حواري',
       tags: ['صوت العميل وتحليل البيانات', 'مؤشرات قياس تجربة العميل'],
       date: '2026-12-17',
@@ -450,7 +450,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'ورشة تجربة الموظف وأثرها المباشر على رضا العميل',
       shortDescription: 'استكشاف العلاقة بين تمكين فرق الصف الأمامي وجودة التجربة المقدمة للعملاء.',
       fullDetails:
-        'ورشة تفاعلية (نموذج تجريبي) تعرض أدوات قياس تجربة الموظف وتصميم طقوس ثقافية تعزز ثقافة التمحور حول العميل.',
+        'ورشة تفاعلية تعرض أدوات قياس تجربة الموظف وتصميم طقوس ثقافية تعزز ثقافة التمحور حول العميل.',
       category: 'ورشة عمل',
       tags: ['تجربة الموظف والثقافة المؤسسية', 'قيادة فرق تجربة العميل'],
       date: '2026-12-20',
@@ -465,10 +465,10 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
     },
     {
       id: 'opp-7',
-      title: 'برنامج الإرشاد المهني في تجربة العميل (الدفعة التجريبية)',
+      title: 'برنامج الإرشاد المهني في تجربة العميل',
       shortDescription: 'ربط الأعضاء الجدد والطلاب بمرشدين ممارسين لوضع خطة تطوير مهني لمدة شهرين.',
       fullDetails:
-        'فرصة إرشاد فردي وجماعي (نموذج تجريبي) لدعم بناء ملف الأعمال والاستعداد للمقابلات المهنية في مجال تجربة العميل.',
+        'فرصة إرشاد فردي وجماعي لدعم بناء ملف الأعمال والاستعداد للمقابلات المهنية في مجال تجربة العميل.',
       category: 'إرشاد وتطوير',
       tags: ['قيادة فرق تجربة العميل', 'فرصة مهنية'],
       date: '2026-12-22',
@@ -487,7 +487,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'ملتقى تجربة المستفيد في الخدمات الحكومية الرقمية',
       shortDescription: 'مناقشة معايير جودة الخدمات الحكومية وتبسيط الإجراءات الرقمية للمستفيدين.',
       fullDetails:
-        'ملتقى تخصصي (نموذج تجريبي) يستعرض نماذج تحسين الوصولية الرقمية وتقليص خطوات إنجاز المعاملات.',
+        'ملتقى تخصصي يستعرض نماذج تحسين الوصولية الرقمية وتقليص خطوات إنجاز المعاملات.',
       category: 'لقاء حواري',
       tags: ['تجربة العميل في القطاع الحكومي', 'الابتكار في الخدمات الرقمية'],
       date: '2026-12-26',
@@ -505,7 +505,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'فريق التنظيم التطوعي لملتقى تجربة العميل السنوي',
       shortDescription: 'انضم لفريق التطوع في تنسيق الجلسات وتجربة الضيوف وتوثيق مخرجات الملتقى.',
       fullDetails:
-        'فرصة تطوعية ميدانية (نموذج تجريبي) تتيح للعضو الاحتكاك المباشر بالمتحدثين والممارسين واكتساب خبرة في إدارة الفعاليات.',
+        'فرصة تطوعية ميدانية تتيح للعضو الاحتكاك المباشر بالمتحدثين والممارسين واكتساب خبرة في إدارة الفعاليات.',
       category: 'تطوع مهني',
       tags: ['تواصل مهني', 'تطوع مهني'],
       date: '2027-01-05',
@@ -524,7 +524,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'عيادة السيرة الذاتية والمسار المهني في CX',
       shortDescription: 'مراجعة فردية للسيرة الذاتية وتحديد المهارات المطلوبة في سوق العمل السعودي.',
       fullDetails:
-        'جلسة إرشادية مكثفة (نموذج تجريبي) يقدمها قادة توظيف وتجربة عميل لمساعدة الأعضاء على إبراز أثر مشاريعهم.',
+        'جلسة إرشادية مكثفة يقدمها قادة توظيف وتجربة عميل لمساعدة الأعضاء على إبراز أثر مشاريعهم.',
       category: 'فرصة مهنية',
       tags: ['فرصة مهنية', 'قيادة فرق تجربة العميل'],
       date: '2027-01-09',
@@ -542,7 +542,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'ورشة تصميم الخدمات الرقمية وتقليل الجهد على العميل',
       shortDescription: 'منهجية عملية لتبسيط الواجهات وتقليل نقاط الاحتكاك في القنوات الرقمية.',
       fullDetails:
-        'ورشة عمل تطبيقية (نموذج تجريبي) تستعرض كيفية تحويل نتائج اختبارات سهولة الاستخدام إلى تحسينات سريعة.',
+        'ورشة عمل تطبيقية تستعرض كيفية تحويل نتائج اختبارات سهولة الاستخدام إلى تحسينات سريعة.',
       category: 'ورشة عمل',
       tags: ['الابتكار في الخدمات الرقمية', 'تصميم رحلة العميل'],
       date: '2027-01-14',
@@ -560,7 +560,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       title: 'دعوة للمتحدثين والكتّاب: مشاركة دراسة حالة في تجربة العميل',
       shortDescription: 'فرصة للأعضاء ذوي الخبرة لمشاركة قصة نجاح أو دراسة حالة مع مجتمع الجمعية.',
       fullDetails:
-        'منصة لنشر المقالات المعرفية وتقديم جلسات قصيرة (نموذج تجريبي) تبرز التجارب المحلية الرائدة في تجربة العميل.',
+        'منصة لنشر المقالات المعرفية وتقديم جلسات قصيرة تبرز التجارب المحلية الرائدة في تجربة العميل.',
       category: 'إرشاد وتطوير',
       tags: ['قيادة فرق تجربة العميل', 'صوت العميل وتحليل البيانات'],
       date: '2027-01-20',
@@ -640,7 +640,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       opportunityId: 'opp-1',
       verified: true,
       verifiedAt: '2026-11-12T18:00:00Z',
-      verifiedBy: 'إدارة الجمعية (تجريبي)',
+      verifiedBy: 'إدارة الجمعية',
       notes: 'حضور كامل ومشاركة فعالة في التطبيق العملي.',
     },
     {
@@ -650,7 +650,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       opportunityId: 'opp-3',
       verified: true,
       verifiedAt: '2026-11-15T19:00:00Z',
-      verifiedBy: 'إدارة الجمعية (تجريبي)',
+      verifiedBy: 'إدارة الجمعية',
     },
     {
       id: 'att-3',
@@ -659,7 +659,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       opportunityId: 'opp-2',
       verified: true,
       verifiedAt: '2026-11-17T20:00:00Z',
-      verifiedBy: 'إدارة الجمعية (تجريبي)',
+      verifiedBy: 'إدارة الجمعية',
     },
   ],
   pointsTransactions: [
