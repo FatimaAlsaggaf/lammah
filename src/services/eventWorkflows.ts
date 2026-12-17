@@ -2,7 +2,7 @@
 export type GuestChannel='email'|'phone'|'none';
 import type { LammahDatabase, MemberGoal, Opportunity } from '../types/domain';
 export interface MemberEventFeedback {memberId:string;eventId:string;rating:number;feedback:string;updatedAt:string}
-export interface GuestRegistration { id:string; eventId:string; name:string; createdAt:string; attended:boolean; rating?:number; feedback?:string; channel:GuestChannel; contact?:string; consent:boolean; interested:boolean; contacted?:boolean }
+export interface GuestRegistration { id:string; eventId:string; name:string; createdAt:string; attended:boolean; attendanceSource?:'self'|'admin'; rating?:number; feedback?:string; channel:GuestChannel; contact?:string; consent:boolean; interested:boolean; contacted?:boolean }
 export interface SocialDraft { id:string; eventId:string; content:string; scheduledAt:string; status:'draft'|'scheduled'|'cancelled'|'approved'; source:'template'|'ai'; updatedAt:string }
 const KEY='lammah_event_workflows_v1';
 interface Workflows { memberFeedback:MemberEventFeedback[]; guests:GuestRegistration[]; posts:SocialDraft[]; guestEventIds:string[] }
