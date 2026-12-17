@@ -1,6 +1,5 @@
-import { INITIAL_DEMO_DATABASE } from '../src/data/seed';
-import { calculateMemberPoints, getParticipationLeaderboard } from '../src/services/analytics';
-import { registerMemberForOpportunity } from '../src/services/repository';
+import { INITIAL_DEMO_DATABASE } from '../src/data/seed.js';
+import { calculateMemberPoints, getParticipationLeaderboard } from '../src/services/analytics.js';
 import { createAssociationAdapter, type AssociationAdapter } from './integration.js';
 
 const operations = ['member', 'opportunities', 'goals', 'notes', 'points', 'leaderboard', 'renewal', 'registration_preview'] as const;
@@ -42,8 +41,8 @@ export async function platformApi(request: Request, adapter?: AssociationAdapter
     case 'renewal': return reply({ membershipTier: member.membershipTier, renewalDate: member.renewalDate, feedback: db.renewalFeedbacks.filter(f => f.memberId === member.id), canExecuteRenewal: false });
     case 'registration_preview': {
       if (typeof input.opportunityId !== 'string' || !db.opportunities.some(o => o.id === input.opportunityId && o.status === 'published')) return failure('Unknown published opportunity.', 404);
-      const result = registerMemberForOpportunity(db, member.id, input.opportunityId);
-      return reply({ wouldCreate: result.created, opportunityId: input.opportunityId, pointsAwarded: 0, confirmationRequired: true, executed: false });
+      const alreadyRegistered = db.registrations.some(r => r.memberId === member.id && r.opportunityId === input.opportunityId && r.status === 'registered');
+      return reply({ wouldCreate: !alreadyRegistered, opportunityId: input.opportunityId, pointsAwarded: 0, confirmationRequired: true, executed: false });
     }
     default: return failure('Unknown operation.', 400);
   }
