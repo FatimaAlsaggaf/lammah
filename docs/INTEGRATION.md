@@ -60,6 +60,8 @@ An external adapter implements the approved interface contract, including identi
 
 Install project dependencies and run `npm run test:platform`. For the full validation suite, run `npm run check`.
 
-The demonstration interface at `/integration-demo.html` provides an interactive view of API requests and responses. It is a development verification interface, separate from the member and administration portals.
+Contract verification is performed through the API tests. The configurable REST adapter supports HTTPS requests, bearer authorization, bounded request time and source-specific field mapping. Live activation requires the approved source contract and verified identity flow.
+
+See [Event experience and communications](EVENT_WORKFLOWS.md) for guest participation and the content calendar.
 
 See [Database deployment](SUPABASE_SETUP.md) for the proposed persistence and authentication setup.
