@@ -1,3 +1,4 @@
+import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import { ParticipationMedal } from '../../components/ParticipationMedal';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -72,7 +73,7 @@ export function PointsGamificationPage() {
             <div className="flex flex-wrap items-baseline gap-3">
               <h2 className="text-2xl sm:text-3xl font-bold">
                 رصيدك الموثق:{' '}
-                <span className="font-mono text-[var(--cxa-indigo)]">
+                <span className="font-mono text-white">
                   <AnimatedCounter value={totalPoints} />
                 </span>{' '}
                 نقطة
@@ -206,6 +207,7 @@ export function PointsGamificationPage() {
         </div>
       </section>
 
+      <ParticipationLeaderboard db={db} activeMemberId={activeMember.id} onVisibilityChange={setLeaderboardVisibility} />
       {/* Ledger & Active Rules */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-7 lammah-card rounded-[var(--cxa-radius-lg)] p-6">

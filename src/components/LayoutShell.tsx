@@ -85,9 +85,9 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   ).length;
 
   const memberNav: NavItem<MemberRoute>[] = [
-    { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: LayoutDashboard },
+    { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: Compass },
     { id: 'agent', label: 'وكيل لمّاح الذكي', shortLabel: 'لمّاح', icon: AgentNavIcon },
-    { id: 'opportunities', label: 'الفرص والفعاليات', shortLabel: 'الفرص', icon: Compass },
+    { id: 'opportunities', label: 'الفرص والفعاليات', shortLabel: 'الفرص', icon: CalendarDays },
     { id: 'points', label: 'نقاط المشاركة', shortLabel: 'النقاط', icon: Award },
     { id: 'notes', label: 'لوحة الملاحظات', shortLabel: 'ملاحظات', icon: StickyNote },
     { id: 'renewal', label: 'تقييم التجديد', shortLabel: 'التجديد', icon: ClipboardCheck },
