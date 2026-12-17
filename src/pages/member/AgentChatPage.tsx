@@ -19,10 +19,13 @@ import {
   Mail,
   Award,
   CreditCard,
+  Presentation,
   XCircle,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { sendAgentChatMessage } from '../../services/agentClient';
+import { ContributionForm } from '../../components/ContributionPanels';
+import { contributionIntent, submitContribution } from '../../services/contributions';
 import { parseAgentReply } from '../../services/agentReply';
 import { OFFICIAL_MEMBERSHIP_SOURCE } from '../../services/associationKnowledge';
 import type { AgentChatMessage } from '../../types/domain';
@@ -45,7 +48,7 @@ interface ScenarioCard {
 const SCENARIO_CARDS: ScenarioCard[] = [
  {id:'membership',title:'وش الفرق بين منتسب وسفير؟',subtitle:'تعرّف على المزايا والرسوم',prompt:'وش الفرق بين منتسب وسفير؟',icon:CreditCard,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
  {id:'recommend-goals',title:'وش الفرص اللي تناسبني؟',subtitle:'ترشيحات حسب أهدافك واهتماماتك',prompt:'وش الفرص اللي تناسبني؟',icon:Compass,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
- {id:'points',title:'كم نقاطي؟',subtitle:'تابع رصيد مشاركتك',prompt:'كم نقاطي؟',icon:Award,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
+ {id:'contribute',title:'أبغى أساهم بخبرتي',subtitle:'قدّم ورشة أو مبادرة للجمعية',prompt:'أبغى أساهم بخبرتي',icon:Presentation,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
  {id:'propose-ai',title:'أقترح ورشة جديدة',subtitle:'شارك اهتمامك بالذكاء الاصطناعي',prompt:'أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل، هل توجد ورشة مناسبة؟ وإذا لم توجد اقترحها للإدارة.',icon:Lightbulb,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
 ];
 
@@ -130,6 +133,11 @@ export function AgentChatPage() {
 
       const nextHistory = [...chatMessages, userMessage];
       setChatMessages(nextHistory);
+      const contribution=role==='member'?contributionIntent(text):null;
+      if(contribution){
+        setChatMessages(prev=>[...prev,{id:'contribution-'+crypto.randomUUID(),role:'assistant',content:'يسعدني مساعدتك في مشاركة خبرتك مع الجمعية. جهّز تفاصيل مساهمتك، ثم راجعها وأكّد الإرسال للإدارة.',timestamp:new Date().toISOString(),contributionDraft:contribution,contributionMemberId:activeMember.id}]);
+        return;
+      }
       setLoading(true);
 
       try {
@@ -283,7 +291,7 @@ export function AgentChatPage() {
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">{['متى تنتهي عضويتي؟','كيف أقيم فعالية حضرتها؟','كيف أتواصل مع الجمعية؟'].map(q=><button key={q} type="button" disabled={loading} onClick={()=>handleSend(q)} className="min-h-9 rounded-full border border-[var(--cxa-line)] bg-white px-3 text-xs text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">{q}</button>)}</div>
+          <div className="flex flex-wrap items-center justify-center gap-2">{['كم نقاطي؟','متى تنتهي عضويتي؟','كيف أقيم فعالية حضرتها؟','كيف أتواصل مع الجمعية؟'].map(q=><button key={q} type="button" disabled={loading} onClick={()=>handleSend(q)} className="min-h-9 rounded-full border border-[var(--cxa-line)] bg-white px-3 text-xs text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">{q}</button>)}</div>
         </div>
 
         {/* Sleek Floating Prompt Composer + Governance Footnote */}
@@ -413,6 +421,7 @@ export function AgentChatPage() {
                     }`}
                   >
                     {isUser?msg.content:<AgentReply content={msg.content}/>}
+                    {!isUser&&msg.contributionDraft&&msg.contributionMemberId===activeMember.id&&(msg.contributionRequestId?<p className="mt-3 text-xs font-semibold text-[var(--cxa-indigo)]">تم رفع المساهمة للمراجعة. تابع حالتها من مساهماتي في صفحة الفرص.</p>:msg.contributionCancelled?<p className="mt-3 text-xs">أُلغي الطلب.</p>:<ContributionForm draft={msg.contributionDraft} onCancel={()=>setChatMessages(prev=>prev.map(m=>m.id===msg.id?{...m,contributionCancelled:true}:m))} onSubmit={draft=>{commitDb(submitContribution(db,activeMember.id,draft,msg.id));setChatMessages(prev=>prev.map(m=>m.id===msg.id?{...m,contributionRequestId:msg.id}:m))}}/>)}
 
                     {/* Interactive In-Chat Opportunity Recommendation Cards */}
                     {!isUser && recommendedOpps.length > 0 && (

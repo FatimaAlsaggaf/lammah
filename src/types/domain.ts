@@ -190,7 +190,12 @@ export interface FeedbackSummaryResult {
   executiveSummary: string;
 }
 
+export type ContributionKind = 'ورشة عمل'|'لقاء حواري'|'إرشاد مهني'|'تطوع مهني'|'محتوى معرفي'|'خدمة أخرى';
+export type ContributionStatus = 'submitted'|'under_review'|'changes_requested'|'accepted'|'rejected';
+export interface ContributionDraft {kind:ContributionKind;title:string;details:string;experience:string;arrangement:string}
+export interface ContributionRequest extends ContributionDraft {id:string;memberId:string;status:ContributionStatus;createdAt:string;reviewNote?:string;updatedAt:string}
 export interface LammahDatabase {
+  contributionRequests?: ContributionRequest[];
   version: number;
   activeMemberId: string;
   members: Member[];
@@ -232,6 +237,10 @@ export interface AgentChatMessage {
   timestamp: string;
   executedTools?: ExecutedToolTrace[];
   recommendedOpportunityIds?: string[];
+  contributionDraft?: Partial<ContributionDraft>;
+  contributionMemberId?: string;
+  contributionRequestId?: string;
+  contributionCancelled?: boolean;
   pendingAction?: AgentPendingAction;
   pendingActionStatus?: 'pending' | 'confirmed' | 'cancelled';
 }

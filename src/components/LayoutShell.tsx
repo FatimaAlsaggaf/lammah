@@ -85,7 +85,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
 
   const newProposalsCount = db.initiativeProposals.filter(
     (p) => p.status === 'new' || p.status === 'under_review'
-  ).length;
+  ).length+(db.contributionRequests??[]).filter(r=>r.status==='submitted'||r.status==='under_review').length;
 
   const memberNav: NavItem<MemberRoute>[] = [
     { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: CompassNavIcon },
@@ -101,7 +101,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
     { id: 'overview', label: 'نظرة عامة', shortLabel: 'الرئيسية', icon: LayoutDashboard },
     {
       id: 'proposals',
-      label: 'مقترحات الوكيل',
+      label: 'المبادرات والمقترحات',
       shortLabel: 'المقترحات',
       icon: Lightbulb,
       badge: newProposalsCount > 0 ? newProposalsCount : undefined,

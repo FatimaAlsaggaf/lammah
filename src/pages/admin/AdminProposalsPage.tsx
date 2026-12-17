@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   ClipboardCheck,
 } from 'lucide-react';
+import { AdminContributions } from '../../components/ContributionPanels';
 import { useLammah } from '../../context/LammahContext';
 import { analyzeInterestAndUnmetNeeds } from '../../services/analytics';
 import { requestAdminUnmetNeedsDiscovery } from '../../services/agentClient';
@@ -70,7 +71,7 @@ const STATUS_LABELS: Record<ProposalStatus, { text: string; tone: string }> = {
   rejected: { text: 'مرفوض', tone: 'text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]' },
 };
 
-export function AdminProposalsPage() {
+function AgentProposalsPage() {
   const { db, commitDb, setProposalStatus, publishProposal, showToast } = useLammah();
 
   const [proposalLimit,setProposalLimit]=useState(4);
@@ -775,3 +776,5 @@ export function AdminProposalsPage() {
     </div>
   );
 }
+
+export function AdminProposalsPage(){const {db}=useLammah();const [tab,setTab]=useState<'agent'|'members'>('agent');const pending=(db.contributionRequests??[]).filter(r=>r.status==='submitted'||r.status==='under_review').length;return <div className="space-y-4"><div className="flex gap-2 rounded-xl bg-[var(--cxa-mist)]/40 p-1">{([{id:'agent',label:'مقترحات لمّاح'},{id:'members',label:'مساهمات الأعضاء'+(pending?' ('+pending+')':'')}] as const).map(t=><button key={t.id} type="button" onClick={()=>setTab(t.id)} aria-pressed={tab===t.id} className={'flex-1 min-h-11 rounded-lg px-2 text-xs font-bold '+(tab===t.id?'bg-white text-[var(--cxa-indigo)] shadow-sm':'text-[var(--cxa-slate)]')}>{t.label}</button>)}</div>{tab==='agent'?<AgentProposalsPage/>:<AdminContributions/>}</div>}

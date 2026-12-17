@@ -13,6 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { MemberContributions } from '../../components/ContributionPanels';
 import { useLammah } from '../../context/LammahContext';
 import {
   getOpportunityRegistrationCount,
@@ -113,6 +114,7 @@ export function OpportunitiesPage() {
 
   return (
     <div className="space-y-6">
+      <MemberContributions/>
       {/* Page Intro */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
