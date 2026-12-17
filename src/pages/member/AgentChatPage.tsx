@@ -1,3 +1,4 @@
+import { displayDate, displayDateTime } from '../../services/displayDate';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -438,7 +439,7 @@ export function AgentChatPage() {
                                     <span className="font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]">
                                       {opp.category}
                                     </span>{' '}
-                                    · <span className="tabular-nums">{opp.date}</span> ·{' '}
+                                    · <span className="tabular-nums">{displayDate(opp.date)}</span> ·{' '}
                                     {opp.attendanceMode}
                                   </p>
                                   <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5 truncate">

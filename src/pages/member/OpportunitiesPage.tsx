@@ -1,3 +1,4 @@
+import { displayDate, displayDateTime } from '../../services/displayDate';
 import { MemberEventRating } from '../../components/EventQualityFeedback';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -158,7 +159,7 @@ export function OpportunitiesPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--cxa-gold)]/15">
               <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--cxa-lavender)] tabular-nums">
-                <span>{topSpotlight.opportunity.date}</span>
+                <span>{displayDate(topSpotlight.opportunity.date)}</span>
                 <span aria-hidden="true">·</span>
                 <span>{topSpotlight.opportunity.attendanceMode}</span>
                 <span aria-hidden="true">·</span>
@@ -308,7 +309,7 @@ export function OpportunitiesPage() {
                         <span aria-hidden="true">·</span>
                         <span>{opp.attendanceMode}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{opp.date}</span>
+                        <span className="tabular-nums">{displayDate(opp.date)}</span>
                         {opp.sourceProposalId && (
                           <>
                             <span aria-hidden="true">·</span>
@@ -441,7 +442,7 @@ export function OpportunitiesPage() {
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-[var(--cxa-mist)]/45 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 rounded-[var(--cxa-radius-sm)] p-4">
                   <div className="flex items-center gap-2 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                     <CalendarDays className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0" />
-                    <span className="tabular-nums">{selectedOpp.date}</span>
+                    <span className="tabular-nums">{displayDate(selectedOpp.date)}</span>
                   </div>
                   <div className="flex items-center gap-2 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                     <Clock className="w-4 h-4 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] shrink-0" />

@@ -1,3 +1,4 @@
+import { displayDate, displayDateTime } from '../services/displayDate';
 import React, { useEffect, useId, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpLeft, Check, ChevronUp, CreditCard, Sparkles } from 'lucide-react';
@@ -105,7 +106,7 @@ export function MembershipWallet({ member }: { member: Member }) {
                   </div>
                   <div className="mt-3 border-t border-white/25 pt-2">
                     <p className="line-clamp-2 text-xs leading-relaxed text-white/90">
-                      {owned ? 'التجديد المسجل: ' + member.renewalDate : item.perks.slice(0, 2).join(' · ')}
+                      {owned ? 'التجديد: ' + displayDate(member.renewalDate) : item.perks.slice(0, 2).join(' · ')}
                     </p>
                   </div>
                 </div>
@@ -175,7 +176,7 @@ export function MembershipWallet({ member }: { member: Member }) {
               </ul>
               {isCurrent && (
                 <p className="mt-4 text-xs text-[var(--cxa-slate)]">
-                  تاريخ التجديد المسجل: <strong className="text-[var(--cxa-ink-text)]">{member.renewalDate}</strong>
+                  تاريخ التجديد المسجل: <strong className="text-[var(--cxa-ink-text)]">{displayDate(member.renewalDate)}</strong>
                 </p>
               )}
               <button type="button" onClick={() => setSelected(null)}

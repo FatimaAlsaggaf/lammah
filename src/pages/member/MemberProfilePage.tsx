@@ -1,3 +1,4 @@
+import { displayDate, displayDateTime } from '../../services/displayDate';
 import React from 'react';
 import { motion } from 'motion/react';
 import { CalendarDays, CheckCircle2, Edit3, Mail, MapPin, Target, User } from 'lucide-react';
@@ -64,13 +65,13 @@ export function MemberProfilePage() {
           <div>
             <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">تاريخ الانضمام</p>
             <p className="font-mono tabular-nums font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
-              {activeMember.joinedAt}
+              {displayDate(activeMember.joinedAt)}
             </p>
           </div>
           <div>
             <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">تاريخ التجديد القادم</p>
             <p className="font-mono tabular-nums font-semibold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)] mt-0.5">
-              {activeMember.renewalDate}
+              {displayDate(activeMember.renewalDate)}
             </p>
           </div>
           <div>
@@ -170,7 +171,7 @@ export function MemberProfilePage() {
                         {opp?.title ?? 'فعالية'}
                       </p>
                       <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5 tabular-nums">
-                        {opp?.date} · {opp?.attendanceMode} ·{' '}
+                        {displayDate(opp?.date)} · {opp?.attendanceMode} ·{' '}
                         {verified ? 'تم اعتماد الحضور' : 'بانتظار اعتماد الحضور'}
                       </p>
                     </div>

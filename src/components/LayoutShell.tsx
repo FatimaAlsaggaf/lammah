@@ -40,7 +40,7 @@ export function LammahLogoMark({ light = false }: { light?: boolean }) {
   return <BrandLogo onDark={light} />;
 }
 
-function AgentNavIcon({className=''}:{className?:string}){return <span className={'inline-flex items-center justify-center '+className}><span className="scale-[.61]"><LammahOrb size="sm"/></span></span>}
+function AgentNavIcon({className=''}:{className?:string}){return <span className={'inline-flex items-center justify-center '+className}><span className="flex h-5 w-5 items-center justify-center [&>span]:!h-5 [&>span]:!w-5"><LammahOrb size="sm"/></span></span>}
 
 export function LayoutShell({ children, onReturnToLanding }: { children: React.ReactNode; onReturnToLanding?: () => void }) {
   const {
@@ -198,10 +198,10 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                 id="demo-member-list"
                 role="menu"
                 aria-label="قائمة حساب العضو"
-                className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(310px,46dvh)] overflow-y-auto rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[var(--cxa-ink)]"
+                className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(360px,52dvh)] overflow-y-auto rounded-2xl lammah-menu-in border border-[var(--cxa-ink-text)]/10 bg-white p-1.5 shadow-[0_18px_48px_-18px_rgba(26,26,50,.32)] dark:border-white/15 dark:bg-[var(--cxa-ink)]"
               >
                 <button type="button" role="menuitem" onClick={() => { setMemberRoute('profile'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"><User className="h-4 w-4" />الملف والأهداف</button>
-                <p className="border-t border-[var(--cxa-ink-text)]/10 px-2.5 pb-1 pt-3 text-[11px] text-[var(--cxa-slate)] dark:border-white/10 dark:text-[var(--cxa-lavender)]">تبديل الحساب</p>
+                <p className="border-t border-[var(--cxa-ink-text)]/10 px-2.5 pb-1 pt-3 text-[11px] text-[var(--cxa-slate)] dark:border-white/10 dark:text-[var(--cxa-lavender)]">الحسابات</p>
                 {db.members.map((m) => {
                   const selected = activeMember.id === m.id;
                   return (
@@ -211,7 +211,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
                       role="menuitemradio"
                       aria-checked={selected}
                       onClick={() => { setActiveMemberId(m.id); setMemberPickerOpen(false); setMobileMenuOpen(false); }}
-                      className={`flex min-h-12 w-full items-center gap-2.5 rounded-[var(--cxa-radius-sm)] px-2.5 py-2 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)] ${selected ? 'bg-[var(--cxa-surface)] text-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] dark:text-[var(--cxa-lavender)]' : 'text-[var(--cxa-ink-text)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-white)] dark:hover:bg-[var(--cxa-ink)]'}`}
+                      className={`flex min-h-12 w-full items-center gap-2.5 rounded-[var(--cxa-radius-sm)] px-2.5 py-2 text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)] ${selected ? 'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)] dark:bg-[var(--cxa-ink)] dark:text-[var(--cxa-lavender)]' : 'text-[var(--cxa-ink-text)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-white)] dark:hover:bg-[var(--cxa-ink)]'}`}
                     >
                       <MemberAvatar memberId={m.id} size="sm" />
                       <span className="min-w-0 flex-1">
@@ -237,7 +237,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
               <ChevronDown className={'h-4 w-4 text-[var(--cxa-indigo)] transition-transform ' + (memberPickerOpen ? 'rotate-180' : '')} />
             </button>
             {memberPickerOpen && (
-              <div id="admin-account-menu" role="menu" aria-label="خيارات حساب الإدارة" className="absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-ink-text)]/10 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[var(--cxa-ink)]">
+              <div id="admin-account-menu" role="menu" aria-label="خيارات حساب الإدارة" className="absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-2xl lammah-menu-in border border-[var(--cxa-ink-text)]/10 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[var(--cxa-ink)]">
                 <button type="button" role="menuitem" onClick={() => { setAdminRoute('settings'); setMemberPickerOpen(false); setMobileMenuOpen(false); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] hover:bg-[var(--cxa-surface)] dark:hover:bg-white/10"><Settings className="h-4 w-4" />إعدادات الإدارة</button>
                 {onReturnToLanding && <button type="button" role="menuitem" onClick={() => { setMemberPickerOpen(false); setMobileMenuOpen(false); onReturnToLanding(); }} className="flex min-h-11 w-full items-center gap-2 rounded-[var(--cxa-radius-sm)] px-3 text-right text-[13px] font-semibold text-[var(--cxa-error-text)] hover:bg-[var(--cxa-surface)] dark:text-[var(--cxa-lavender)] dark:hover:bg-white/10"><LogOut className="h-4 w-4" />تسجيل الخروج</button>}
               </div>

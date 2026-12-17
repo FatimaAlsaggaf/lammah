@@ -147,6 +147,7 @@ export function LandingPage({
             </button>
 
             <button type="button" onClick={onEnterGuest} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white px-4 text-sm font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">الفعاليات وتقييمها للزوار</button>
+            <p className="mt-5 text-center text-[11px] text-[var(--cxa-slate)]">استعراض ببيانات افتراضية</p>
 
           </div>
         </motion.section>

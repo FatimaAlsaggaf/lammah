@@ -1,4 +1,6 @@
+import { displayDate, displayDateTime } from '../../services/displayDate';
 import { relatedAttendanceCount } from '../../services/eventWorkflows';
+import { MemberAvatar } from '../../components/MemberAvatar';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Award, CalendarDays, ClipboardCheck, Send, Sparkles, Target, UserRound } from 'lucide-react';
@@ -14,7 +16,9 @@ export function MemberDashboardPage() {
   const goals = db.memberGoals.filter((goal) => goal.memberId === activeMember.id);
   const points = calculateMemberPoints(db.pointsTransactions, activeMember.id);
   const tier = getMemberBadgeTier(points);
-  const leaderboardTop = getParticipationLeaderboard(db).slice(0, 3);
+  const ranking = getParticipationLeaderboard(db);
+  const leaderboardTop = ranking.slice(0, 3);
+  const ownRank = ranking.find(entry=>entry.memberId===activeMember.id);
   const recommendations = recommendOpportunitiesForMember(db, activeMember.id, 3);
   const registrations = db.registrations.filter((entry) => entry.memberId === activeMember.id && entry.status === 'registered');
   const attendances = db.attendanceRecords.filter((entry) => entry.memberId === activeMember.id && entry.verified).length;
@@ -64,6 +68,17 @@ export function MemberDashboardPage() {
         </button>
       </motion.section>
 
+      <section aria-label="المتصدرون في المشاركة" className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)] p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="flex items-center gap-2 text-base font-bold text-[var(--cxa-indigo)]"><Award className="h-5 w-5"/> المتصدرون</h3>
+          <button type="button" onClick={()=>setMemberRoute('points')} className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-[var(--cxa-indigo)]">عرض الترتيب <ArrowLeft className="h-4 w-4"/></button>
+        </div>
+        {leaderboardTop.length?<ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {leaderboardTop.map((entry,i)=><motion.li key={entry.memberId} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:.25,delay:i*.08}} className={'relative flex items-center gap-2.5 rounded-xl border px-3 py-3 '+(entry.rank===1?'border-[#C6A17C]/45 bg-[#F8F2EC]':'border-[var(--cxa-line)] bg-[var(--cxa-paper)]')}><MemberAvatar memberId={entry.memberId} size="sm"/><div className="flex-1 min-w-0"><p className="truncate text-sm font-bold">{entry.fullName}</p><p className="text-xs text-[var(--cxa-slate)]">{entry.points.toLocaleString('en-US')} نقطة</p></div><span className={'grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold '+(entry.rank===1?'bg-[#A66E45] text-white':'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]')}>{entry.rank}</span></motion.li>)}
+        </ol>:<p className="mt-3 text-sm text-[var(--cxa-slate)]">ابدأ مشاركتك لتظهر في لوحة المتصدرين عند اختيارك.</p>}
+        {ownRank&&<p className="mt-3 text-xs font-semibold text-[var(--cxa-indigo)]">مركزك الحالي: {ownRank.rank} من {ranking.length} مشارك</p>}
+      </section>
+
       <section aria-labelledby="current-membership-title"
         className="lammah-card relative overflow-hidden rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-indigo)]/15 bg-white p-5 sm:p-6">
         <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-20 h-48 w-48 rounded-full bg-[var(--cxa-indigo-soft)]/60 blur-3xl" />
@@ -99,7 +114,7 @@ export function MemberDashboardPage() {
               {focusGoal?.customDescription || focusGoal?.title || 'لم تحددي هدفًا بعد'}
             </p>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--cxa-slate)]">
-              <span>تاريخ التجديد المسجل: <strong className="tabular-nums text-[var(--cxa-ink-text)]">{activeMember.renewalDate}</strong></span>
+              <span>تاريخ التجديد المسجل: <strong className="tabular-nums text-[var(--cxa-ink-text)]">{displayDate(activeMember.renewalDate)}</strong></span>
               <button type="button" onClick={() => setOnboardingOpen(true)}
                 className="min-h-9 font-semibold text-[var(--cxa-indigo)] underline underline-offset-4">
                 {focusGoal ? 'تعديل الهدف' : 'إضافة هدف'}
@@ -152,32 +167,6 @@ export function MemberDashboardPage() {
         </section>
       )}
 
-      <section aria-label="لمحة عن لوحة المتصدرين" className="lammah-card overflow-hidden rounded-[var(--cxa-radius-lg)] p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 className="flex items-center gap-2 text-base font-bold text-[var(--cxa-ink-text)]"><Award className="h-5 w-5 text-[var(--cxa-indigo)]" aria-hidden="true" /> المتصدرون في المشاركة</h3>
-            <p className="mt-1 text-xs text-[var(--cxa-slate)]">ترتيب المشاركين حسب النقاط</p>
-          </div>
-          <button type="button" onClick={() => setMemberRoute('points')}
-            className="min-h-11 rounded-[var(--cxa-radius-sm)] border border-[var(--cxa-line)] px-4 text-sm font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
-            عرض لوحة المتصدرين
-          </button>
-        </div>
-        {leaderboardTop.length > 0 ? (
-          <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {leaderboardTop.map((entry) => (
-              <li key={entry.memberId} className="flex min-w-0 items-center gap-3 rounded-[var(--cxa-radius-md)] bg-[var(--cxa-surface)] px-3 py-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--cxa-mist)] text-sm font-bold tabular-nums text-[var(--cxa-indigo)]">{entry.rank}</span>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--cxa-ink-text)]">{entry.fullName}</span>
-                <span className="shrink-0 text-xs font-bold tabular-nums text-[var(--cxa-indigo)]">{entry.points} نقطة</span>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="mt-4 text-sm text-[var(--cxa-slate)]">تظهر المراكز بعد اعتماد نقاط المشاركة وموافقة الأعضاء على الظهور.</p>
-        )}
-      </section>
-
       <section aria-labelledby="recommended-opportunities" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -202,7 +191,7 @@ export function MemberDashboardPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="flex items-center gap-1.5 text-[12px] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
-                    <CalendarDays className="h-3.5 w-3.5" /><span className="tabular-nums">{rec.opportunity.date}</span><span>·</span>{rec.opportunity.attendanceMode}
+                    <CalendarDays className="h-3.5 w-3.5" /><span className="tabular-nums">{displayDate(rec.opportunity.date)}</span><span>·</span>{rec.opportunity.attendanceMode}
                   </p>
                   <h4 className="mt-2 line-clamp-2 text-[15px] font-bold leading-[1.65] text-[var(--cxa-indigo)] dark:text-white">{rec.opportunity.title}</h4>
                   <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">{rec.reasons.join('، ')}</p>

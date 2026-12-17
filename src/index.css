@@ -356,3 +356,25 @@
   .lammah-sidebar-link > span .lammah-sidebar-icon svg { transition:none; }
   .lammah-sidebar-link:hover > span .lammah-sidebar-icon svg { transform:none; }
 }
+
+/* Consistent form controls; native selection and calendar accessibility retained. */
+select:not([multiple]){
+ appearance:none;
+ -webkit-appearance:none;
+ padding-inline-end:2.45rem!important;
+ min-height:44px;
+ border-radius:12px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23534aa0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-position:left 12px center;
+ background-size:17px;
+ transition:border-color .18s,box-shadow .18s;
+ cursor:pointer;
+}
+select:focus,input:is([type=date],[type=datetime-local],[type=time]):focus{border-color:var(--cxa-indigo);outline:none;box-shadow:0 0 0 3px rgba(79,70,160,.10)}
+select option{background:white;color:#252343}
+input:is([type=date],[type=datetime-local],[type=time]){min-height:44px;border-radius:12px;direction:ltr;font-variant-numeric:tabular-nums;transition:border-color .18s,box-shadow .18s;color:var(--cxa-ink-text)}
+input:is([type=date],[type=datetime-local],[type=time])::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8;filter:invert(25%) sepia(20%) saturate(1600%) hue-rotate(210deg)}
+.lammah-menu-in{animation:lammah-menu-in .18s cubic-bezier(.2,.75,.3,1) both;transform-origin:top center;scrollbar-width:thin;scrollbar-color:#d4d0e7 transparent}
+@keyframes lammah-menu-in{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.lammah-menu-in{animation:none}}
