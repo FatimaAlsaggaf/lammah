@@ -1,38 +1,65 @@
-# Lammah integration foundation | أساس التكامل
+# Lammah integration architecture
 
-**This branch is a reviewable foundation, not a live CXA connection.** Current production UI still uses browser-local demo state; the new API uses a separate, read-only fictional seed. It never accepts actual members, raw database snapshots, or client-selected admin roles. Registration preview does not register or award points.
+## Overview
 
-## Try it
-On a Vercel preview of this branch, GET /api/platform lists operations and fictional IDs.
-POST /api/platform with JSON:
-- {"operation":"member","memberId":"mem-1"}
-- {"operation":"goals","memberId":"mem-1"}
-- {"operation":"notes","memberId":"mem-1"}
-- {"operation":"points","memberId":"mem-1"}
-- {"operation":"leaderboard"}
-- {"operation":"opportunities"}
-- {"operation":"renewal","memberId":"mem-1"}
-- {"operation":"registration_preview","memberId":"mem-1","opportunityId":"<published demo event ID>"}
+Lammah separates its user interface, application services, and external system adapters. This architecture supports interoperability with the association's membership and event management systems.
 
-Every response identifies demo mode, no persistence and no CXA connection.
-Run npm install --legacy-peer-deps then node --import tsx --test scripts/platform-api.test.ts.
-The mock adapter can be replaced behind AssociationAdapter once CXA supplies an approved contract. Setting LAMMAH_ASSOCIATION_MODE=live fails closed; no live implementation yet.
+The current integration module operates in demonstration mode using synthetic records. Persistent storage, authenticated identities and live external connectivity are not enabled.
 
-## Data ownership and handover
-- CXA remains source of truth for verified identity, membership, expiry, renewal/payment, official event catalog and confirmed attendance.
-- Lammah owns goals, interests, feedback notes, point rules and immutable point transactions, leaderboard opt-in, proposals and audit events.
-- A verified mapping from CXA external member ID to Lammah Auth user ID is required. Never link by unverified email or accept member ID or role from a live client.
-- For integration, implement a CXA adapter for actual API / SSO or approved CSV import. Preserve provenance, idempotency keys, audit events, validation and error handling. For actual registration/renewal use approved destination or authorized API with explicit confirmation. Never imply payment completed based on intent.
-- The current synchronous local repository contract is not a drop-in async database interface. Introduce asynchronous feature repositories, migrate incrementally and test with separate authenticated member/admin accounts.
-- Start with independent Supabase project (see SUPABASE_SETUP.md). Existing SQL is only a partial proposal: extend it for notes, attendance, points, proposals, role assignments and audit records; enforce RLS and server-only writes to authoritative fields and point ledger. Test before storing any real data. Do not use Wasla databases.
-- Existing demo agent API accepts browser-controlled state and must be replaced or disabled before any real data is admitted. Live API must derive actor from verified session, fetch only permitted rows, and never give broad database access to Gemini.
-- Transfer source code, dependency lockfile, migrations, environment variable template (not secrets), setup instructions, tests and operational ownership to CXA; rotate credentials and agree data residency, retention and hosting policy.
+## Components
 
-## Questions for the mentor
-1. What system owns membership, events, attendance and renewal? Can we get a sandbox/API specification or sample anonymized export?
-2. Which login mechanism is supported (SSO/OIDC or another verified identity flow)?
-3. Who approves events, points rules, leaderboard visibility, proposals and renewal communications?
-4. Which hosting, privacy, data residency and handover requirements must be met?
-5. What is the minimum pilot workflow and evidence of success for adoption?
+| Component | Responsibility |
+| --- | --- |
+| Application API | Member profile, opportunities, goals, notes, point ledger, leaderboard, renewal information and registration preview |
+| Association adapter | Provider-neutral contract for membership and published event retrieval |
+| Mock adapter | Synthetic membership and event records for development and contract testing |
+| Persistence layer | Proposed dedicated PostgreSQL environment |
+| Authentication and authorization | Verified session and role-based access controls for production deployment |
 
-Do not claim integration or authentication is live until independently verified.
+## Demonstration API
+
+GET `/api/platform` returns API capabilities and demonstration identifiers.
+
+POST `/api/platform` accepts a JSON operation and, where applicable, a synthetic member identifier.
+
+| Operation | Required parameters |
+| --- | --- |
+| member | memberId |
+| opportunities | None |
+| goals | memberId |
+| notes | memberId |
+| points | memberId |
+| leaderboard | None |
+| renewal | memberId |
+| registration_preview | memberId, opportunityId |
+
+Example:
+
+```json
+{"operation":"member","memberId":"mem-1"}
+```
+
+Responses include mode, data source, persistence status and connectivity status. The registration preview is read-only and does not create a registration or award points. The demonstration API is separate from the current browser-local application repository.
+
+## Integration and data ownership
+
+The association's authoritative systems provide verified member identity, membership status, expiry, official events, attendance and renewal records. Lammah manages member goals, interests, feedback, participation rules, point transactions, consent settings and initiative proposals.
+
+An external adapter implements the approved interface contract, including identifier mapping, input validation, synchronization, idempotency and auditability. Supported integration mechanisms are determined by the external system's available interfaces.
+
+## Production deployment requirements
+
+- Dedicated persistence environment and versioned database migrations.
+- Verified authentication, server-derived permissions, and row-level security.
+- Server-side business rules and access-scoped AI tool calls.
+- Approved external interface specifications and integration credentials.
+- Data protection, retention, audit logging, backup and recovery controls.
+- Contract, authorization, integration and end-to-end acceptance tests.
+
+## Development verification
+
+Install project dependencies and run `npm run test:platform`. For the full validation suite, run `npm run check`.
+
+The demonstration interface at `/integration-demo.html` provides an interactive view of API requests and responses. It is a development verification interface, separate from the member and administration portals.
+
+See [Database deployment](SUPABASE_SETUP.md) for the proposed persistence and authentication setup.
