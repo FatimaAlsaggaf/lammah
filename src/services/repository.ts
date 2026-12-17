@@ -54,6 +54,7 @@ export class LocalStorageRepository implements ILammahRepository {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
         window.localStorage.setItem('lammah_sample_notes_revision_2','1');
         window.localStorage.setItem('lammah_sara_demo_revision_20261218','1');
+        window.localStorage.setItem('lammah_sara_contribution_sample_v1','1');
         return seeded;
       }
       const parsed = JSON.parse(raw) as LammahDatabase;
@@ -80,6 +81,15 @@ export class LocalStorageRepository implements ILammahRepository {
           if(workshop){workshop.location='الرياض — مركز الابتكار';workshop.attendanceMode='حضوري';}
         }
         window.localStorage.setItem(demoRevision,'1');
+      }
+      const contributionRevision='lammah_sara_contribution_sample_v1';
+      if(!window.localStorage.getItem(contributionRevision)){
+        const sara=migrated.members.find(m=>m.id==='mem-1'&&m.email==='sara.demo@lammah.example');
+        const sample=INITIAL_DEMO_DATABASE.contributionRequests?.find(r=>r.id==='contribution-demo-sara-1');
+        if(sara&&sample&&!(migrated.contributionRequests??[]).some(r=>r.id===sample.id||(r.memberId===sara.id&&r.title===sample.title))){
+          migrated.contributionRequests=[structuredClone(sample),...(migrated.contributionRequests??[])];
+        }
+        window.localStorage.setItem(contributionRevision,'1');
       }
       window.localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
       return migrated;

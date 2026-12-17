@@ -808,7 +808,20 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       createdAt: '2026-11-19T10:00:00Z',
     },
   ],
-  contributionRequests: [],
+  contributionRequests: [
+    {
+      id: 'contribution-demo-sara-1',
+      memberId: 'mem-1',
+      kind: 'ورشة عمل',
+      title: 'من خريطة رحلة العميل إلى فرص التحسين',
+      details: 'ورشة تطبيقية يتعلم فيها الأعضاء رسم رحلة العميل، واكتشاف نقاط الألم، وترتيب فرص التحسين حسب الأولوية باستخدام حالة عملية من قطاع الخدمات المالية.',
+      experience: 'خبرة مهنية في تصميم رحلات العملاء وتحليل الملاحظات وتحسين الخدمات في القطاع المالي.',
+      arrangement: '90 دقيقة · حضوري في الرياض · مساهمة معرفية تطوعية',
+      status: 'submitted',
+      createdAt: '2026-12-16T10:00:00Z',
+      updatedAt: '2026-12-16T10:00:00Z',
+    },
+  ],
   agentActionLogs: [
     {
       id: 'log-1',
