@@ -10,6 +10,7 @@ import type { UserRole } from './types/domain';
 import { LayoutShell } from './components/LayoutShell';
 import { OnboardingModal } from './components/OnboardingModal';
 import { BrandIntroSplash } from './components/BrandIntroSplash';
+import { GuestPortal } from './components/GuestPortal';
 import { LandingPage } from './components/LandingPage';
 import { PageTransition } from './components/motion/LammahMotion';
 
@@ -97,6 +98,7 @@ function LammahExperience() {
     setAdminRoute, setOnboardingOpen,
   } = useLammah();
   const [entered, setEntered] = useState(readPortalEntry);
+  const [guestOpen, setGuestOpen] = useState(false);
 
   const enter = (nextRole: UserRole) => {
     setRole(nextRole);
@@ -125,7 +127,7 @@ function LammahExperience() {
 
   return (
     <>
-      {entered ? (
+      {guestOpen ? <GuestPortal onBack={()=>setGuestOpen(false)} /> : entered ? (
         <LayoutShell onReturnToLanding={returnToLanding}>
           <LammahRouter />
         </LayoutShell>
@@ -135,6 +137,7 @@ function LammahExperience() {
           memberName={activeMember.fullName}
           onEnterMember={() => enter('member')}
           onEnterAdmin={() => enter('admin')}
+          onEnterGuest={()=>setGuestOpen(true)}
         />
       )}
       {entered && role === 'member' && <OnboardingModal />}

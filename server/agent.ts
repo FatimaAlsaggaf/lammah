@@ -237,7 +237,7 @@ export async function runLammahAgentChat(params: {
 ${officialEvidence || 'لا توجد أدلة مطابقة في المكتبة الحالية؛ استخدم أداة المعرفة، وإذا لم تُرجع نتيجة فأحِل العضو إلى الجمعية.'}`;
 
   const contents: Content[] = [
-    ...params.history.slice(-10).map((msg) => ({
+    ...params.history.slice(-4).map((msg) => ({
       role: msg.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: msg.content }],
     })),
@@ -281,6 +281,7 @@ ${officialEvidence || 'لا توجد أدلة مطابقة في المكتبة �
       config: {
         systemInstruction,
         temperature: 0.25,
+        maxOutputTokens: 2048,
         tools: [{ functionDeclarations: TOOL_DECLARATIONS }],
       },
     });

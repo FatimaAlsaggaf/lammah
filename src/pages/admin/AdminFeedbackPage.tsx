@@ -1,3 +1,4 @@
+import { GuestAdminPanel } from '../../components/EventWorkflowPanels';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -195,6 +196,7 @@ export function AdminFeedbackPage() {
         </motion.section>
       )}
 
+      <GuestAdminPanel feedbackOnly />
       {/* Sticky Notes Review Board */}
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
