@@ -98,6 +98,8 @@ export class LocalStorageRepository implements ILammahRepository {
         if(sample){sample.joinedAt='2025-12-29';sample.renewalDate='2026-12-29';}
         window.localStorage.setItem(followupRevision,'1');
       }
+      // Fill absent contact data for fictional demo records only; never overwrite edits.
+      migrated.members=migrated.members.map(m=>m.email.endsWith('.demo@lammah.example')&&!m.phone?{...m,phone:'+12025550123'}:m);
       window.localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
       return migrated;
     } catch {

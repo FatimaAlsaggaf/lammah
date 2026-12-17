@@ -282,3 +282,17 @@ test('renewal follow-up uses participation and survey signals, without assuming 
  db.registrations.push({id:'followup-test',memberId:'mem-9',opportunityId:'opp-11',status:'registered',registeredAt:now.toISOString(),source:'portal'});
  assert.ok(!getRenewalFollowupCandidates(db,now).some(r=>r.member.id==='mem-9'));
 });
+
+test('renewal outreach creates editable encoded drafts without sending or logging contact',async()=>{
+ const {getRenewalFollowupCandidates}=await import('./renewalFollowup');
+ const {buildRenewalContactDraft,buildRenewalContactLinks,DEMO_CONTACT_PHONE}=await import('./renewalContact');
+ const db=structuredClone(INITIAL_DEMO_DATABASE);
+ const r=getRenewalFollowupCandidates(db,new Date('2026-12-18T09:00:00Z')).find(r=>r.member.id==='mem-9');assert.ok(r);
+ const draft=buildRenewalContactDraft(r);assert.match(draft.message,/السلام عليكم هند/);assert.match(draft.message,/عوائق/);
+ const links=buildRenewalContactLinks(r.member.email,DEMO_CONTACT_PHONE,draft.subject,draft.message);
+ assert.ok(links.email?.startsWith('mailto:'));assert.ok(links.whatsapp?.startsWith('https://wa.me/12025550123?text='));
+ assert.equal(new URL(links.whatsapp!).searchParams.get('text'),draft.message);
+ assert.equal(buildRenewalContactLinks('x\\n@y.com','javascript:alert(1)',draft.subject,draft.message).email,null);
+ assert.equal(buildRenewalContactLinks('','123',draft.subject,draft.message).whatsapp,null);
+ assert.equal(db.renewalFollowups?.length??0,0);
+});

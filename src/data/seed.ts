@@ -98,6 +98,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'قطاع الخدمات المالية',
       city: 'الرياض',
       email: 'sara.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'سفير',
       joinedAt: '2026-01-05',
       renewalDate: '2027-01-05',
@@ -113,6 +114,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'جهة خدمات رقمية',
       city: 'الرياض',
       email: 'abdullah.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'سفير',
       joinedAt: '2026-02-14',
       renewalDate: '2027-02-14',
@@ -127,6 +129,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'شركة تقنية ناشئة',
       city: 'جدة',
       email: 'noura.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'سفير',
       joinedAt: '2026-04-10',
       renewalDate: '2027-04-10',
@@ -142,6 +145,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'مكتب استشارات أعمال',
       city: 'الدمام',
       email: 'fahad.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'سفير',
       joinedAt: '2026-06-01',
       renewalDate: '2027-06-01',
@@ -156,6 +160,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'مجمع صحي متخصص',
       city: 'الرياض',
       email: 'reem.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'منتسب',
       joinedAt: '2026-11-02',
       renewalDate: '2027-11-02',
@@ -170,6 +175,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'قطاع الاتصالات',
       city: 'جدة',
       email: 'khalid.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'سفير',
       joinedAt: '2026-11-08',
       renewalDate: '2027-11-08',
@@ -184,6 +190,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'مجموعة تجزئة وطنية',
       city: 'الرياض',
       email: 'lama.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'سفير',
       joinedAt: '2025-12-12',
       renewalDate: '2026-12-12',
@@ -198,6 +205,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'استوديو تصميم خدمات',
       city: 'الرياض',
       email: 'turki.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'منتسب',
       joinedAt: '2026-11-12',
       renewalDate: '2027-11-12',
@@ -212,6 +220,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'مستشفى تخصصي',
       city: 'الخبر',
       email: 'hind.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'منتسب',
       joinedAt: '2025-12-29',
       renewalDate: '2026-12-29',
@@ -226,6 +235,7 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
       organization: 'جامعة سعودية',
       city: 'أبها',
       email: 'majed.demo@lammah.example',
+      phone: '+12025550123', // Shared fictional rehearsal number.
       membershipTier: 'منتسب',
       joinedAt: '2026-11-15',
       renewalDate: '2027-11-15',
