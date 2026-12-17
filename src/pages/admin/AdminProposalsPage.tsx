@@ -23,7 +23,7 @@ import type {
 } from '../../types/domain';
 import {
   AnimatedProgressBar,
-  ArchitecturalGridPattern,
+  BrandLight,
   LAMMAH_EASE,
   LAMMAH_SPRING,
   LammahOrb,
@@ -176,7 +176,7 @@ export function AdminProposalsPage() {
         transition={{ duration: 0.34, ease: LAMMAH_EASE }}
         className="lammah-hero-surface rounded-[var(--cxa-radius-lg)] relative overflow-hidden text-[var(--cxa-white)] p-6 sm:p-7 shadow-lg shadow-[var(--cxa-ink-text)]/15"
       >
-        <ArchitecturalGridPattern />
+        <BrandLight />
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-2xl">
             <LammahOrb state={discovering ? 'thinking' : 'idle'} size="md" />
@@ -577,7 +577,7 @@ export function AdminProposalsPage() {
               className="bg-[var(--cxa-paper)] dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/12 dark:border-[var(--cxa-gold)]/15 rounded-[var(--cxa-radius-lg)] w-full max-w-xl my-8 overflow-hidden shadow-2xl"
             >
               <div className="px-6 py-5 lammah-hero-surface text-[var(--cxa-white)] flex items-center justify-between relative overflow-hidden">
-                <ArchitecturalGridPattern />
+                <BrandLight />
                 <div className="relative">
                   <p className="text-xs text-[var(--cxa-gold)] font-medium">خطوة الاعتماد والنشر من الإدارة</p>
                   <h3 id="publish-modal-title" className="text-base font-bold mt-0.5">

@@ -52,6 +52,7 @@ export class LocalStorageRepository implements ILammahRepository {
       if (!raw) {
         const seeded = structuredClone(INITIAL_DEMO_DATABASE);
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+        window.localStorage.setItem('lammah_sample_notes_revision_2','1');
         return seeded;
       }
       const parsed = JSON.parse(raw) as LammahDatabase;
@@ -59,6 +60,13 @@ export class LocalStorageRepository implements ILammahRepository {
         return structuredClone(INITIAL_DEMO_DATABASE);
       }
       const migrated = migrateDemoMemberTiers(parsed);
+      // Apply the sample-content revision once, preserving existing and subsequently deleted notes.
+      const sampleRevision='lammah_sample_notes_revision_2';
+      if(!window.localStorage.getItem(sampleRevision)){
+        const additions=INITIAL_DEMO_DATABASE.stickyNotes.filter(n=>['note-1c','note-1d','note-1e'].includes(n.id)&&!migrated.stickyNotes.some(x=>x.id===n.id));
+        migrated.stickyNotes=[...migrated.stickyNotes,...additions];
+        window.localStorage.setItem(sampleRevision,'1');
+      }
       window.localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
       return migrated;
     } catch {

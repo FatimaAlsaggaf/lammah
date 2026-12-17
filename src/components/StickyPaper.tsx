@@ -96,9 +96,9 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
     <motion.article
       layout
       initial={reducedMotion ? false : { opacity: 0, scale: 0.92, rotate: tilt - 4 }}
-      animate={{ opacity: 1, scale: 1, rotate: tilt }}
+      animate={{ opacity: 1, scale: 1, rotate: canDrag?tilt:0 }}
       exit={{ opacity: 0, scale: 0.92 }}
-      whileHover={reducedMotion ? undefined : { scale: 1.035, rotate: 0, y: position.y - 5 }}
+      whileHover={reducedMotion||!canDrag ? undefined : { scale: 1.035, rotate: 0, y: position.y - 5 }}
       whileDrag={{ scale: 1.04, rotate: 0, zIndex: 12 }}
       transition={{ ...LAMMAH_SPRING, delay: reducedMotion ? 0 : Math.min(index, 5) * 0.075 }}
       drag={canDrag}
@@ -109,7 +109,7 @@ export function StickyPaper({ note, memberId, index, onEdit, onDelete }: StickyP
       dragConstraints={{ left: -85, right: 85, top: -65, bottom: 65 }}
       onDragEnd={handleDragEnd}
       onDoubleClick={onEdit}
-      style={{ x: position.x, y: position.y, rotate: tilt }}
+      style={{ x: canDrag?position.x:0, y: canDrag?position.y:0, rotate: canDrag?tilt:0 }}
       className={`lammah-paper-note ${paper.color} relative isolate flex h-full min-h-[250px] flex-col justify-between rounded-[var(--cxa-radius-sm)] border px-5 pb-4 pt-8 text-[var(--cxa-ink-text)]`}
       aria-label={`ملاحظة ${paper.label}: ${note.topic || note.content.slice(0, 30)}`}
     >

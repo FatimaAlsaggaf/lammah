@@ -27,7 +27,7 @@ import { parseAgentReply } from '../../services/agentReply';
 import { OFFICIAL_MEMBERSHIP_SOURCE } from '../../services/associationKnowledge';
 import type { AgentChatMessage } from '../../types/domain';
 import {
-  ArchitecturalGridPattern,
+  BrandLight,
   LAMMAH_EASE,
   LammahOrb,
   ThinkingSkeleton,
@@ -223,7 +223,7 @@ export function AgentChatPage() {
         transition={{ duration: 0.35, ease: LAMMAH_EASE }}
         className="lammah-card rounded-[var(--cxa-radius-lg)] relative overflow-hidden min-h-[640px] flex flex-col justify-between p-6 sm:p-10"
       >
-        <ArchitecturalGridPattern light className="dark:opacity-25" />
+        <BrandLight light className="dark:opacity-25" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-gradient-to-b from-[var(--cxa-mist)]/50 via-[var(--cxa-indigo)]/8 to-transparent dark:from-[var(--cxa-indigo)]/20 dark:via-[var(--cxa-indigo)]/10 blur-3xl"

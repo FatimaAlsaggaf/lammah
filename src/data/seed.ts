@@ -701,6 +701,9 @@ export const INITIAL_DEMO_DATABASE: LammahDatabase = {
     },
   ],
   stickyNotes: [
+{"id":"note-1c","memberId":"mem-1","memberName":"سارة العتيبي","type":"suggest","topic":"تبادل الخبرات","content":"أقترح لقاءً شهريًا قصيرًا يتبادل فيه الأعضاء تجارب تحسين الخدمات وقصص النجاح.","isPrivateToAdmin":true,"createdAt":"2026-12-02T12:00:00Z","updatedAt":"2026-12-02T12:00:00Z"},
+{"id":"note-1d","memberId":"mem-1","memberName":"سارة العتيبي","type":"suggest","topic":"ورش تطبيقية","content":"أتمنى إضافة ملفات عمل وتمارين بعد الورش حتى نستطيع تطبيق ما تعلمناه في مشاريعنا.","isPrivateToAdmin":true,"createdAt":"2026-12-04T12:00:00Z","updatedAt":"2026-12-04T12:00:00Z"},
+{"id":"note-1e","memberId":"mem-1","memberName":"سارة العتيبي","type":"issue","topic":"تذكير الفعاليات","content":"أحيانًا يصعب عليّ ترتيب الوقت عند وصول تفاصيل اللقاء متأخرًا. يفضل إرسال تذكير قبل يوم.","isPrivateToAdmin":true,"createdAt":"2026-12-06T12:00:00Z","updatedAt":"2026-12-06T12:00:00Z"},
     {
       id: 'note-1',
       memberId: 'mem-1',

@@ -10,7 +10,7 @@ import {
 } from '../../services/analytics';
 import {
   AnimatedCounter,
-  ArchitecturalGridPattern,
+  BrandLight,
   LAMMAH_EASE,
   LammahOrb,
   RadialRingProgress,
@@ -54,7 +54,7 @@ export function PointsGamificationPage() {
         transition={{ duration: 0.36, ease: LAMMAH_EASE }}
         className="lammah-hero-surface rounded-[var(--cxa-radius-lg)] relative overflow-hidden text-[var(--cxa-white)] p-6 sm:p-8"
       >
-        <ArchitecturalGridPattern />
+        <BrandLight />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -left-16 w-80 h-80 rounded-full bg-[var(--cxa-indigo)]/25 blur-3xl"

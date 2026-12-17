@@ -8,7 +8,7 @@ import { useLammah } from '../../context/LammahContext';
 import { calculateMemberPoints, daysUntilRenewal, getMemberBadgeTier, getParticipationLeaderboard, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
 import { OFFICIAL_MEMBERSHIP_PLANS } from '../../services/associationKnowledge';
-import { AnimatedCounter, LAMMAH_EASE, RadialRingProgress } from '../../components/motion/LammahMotion';
+import { AnimatedCounter, LAMMAH_EASE, RadialRingProgress, BrandLight } from '../../components/motion/LammahMotion';
 
 export function MemberDashboardPage() {
   const { db, activeMember, setMemberRoute, setOnboardingOpen, openOpportunityById, askAgentWithPrompt, setLeaderboardVisibility } = useLammah();
@@ -42,14 +42,14 @@ export function MemberDashboardPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.36, ease: LAMMAH_EASE }}
-        className="relative isolate overflow-hidden rounded-[var(--cxa-radius-lg)] border border-[var(--cxa-line)] bg-gradient-to-l from-white via-[var(--cxa-paper)] to-[var(--cxa-surface)] p-6 shadow-[0_16px_45px_-34px_rgba(39,55,117,.34)] dark:border-white/10 dark:bg-none dark:bg-[var(--cxa-ink)] sm:p-8 lg:p-10"
+        className="lammah-hero-surface relative isolate overflow-hidden rounded-[24px] p-5 sm:p-8 lg:p-10"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-28 -z-10 h-72 w-72 rounded-full bg-[var(--cxa-mist)]/65 blur-3xl dark:bg-[var(--cxa-indigo)]/35" />
-        <p className="text-[12px] font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">بوابة عضو الجمعية</p>
-        <h2 className="mt-3 max-w-3xl text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.45] tracking-tight text-[var(--cxa-indigo)] dark:text-[var(--cxa-white)]">
+        <BrandLight/><div className="relative">
+        <p className="text-[12px] font-semibold text-[var(--cxa-lavender)]">بوابة عضو الجمعية</p>
+        <h2 className="mt-3 max-w-3xl text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.45] tracking-tight text-white">
           أهلًا {firstName}، وش الخطوة الجاية في رحلتك؟
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-[1.9] text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm leading-[1.9] text-white/85 sm:text-base">
           فرص تناسب أهدافك، ومساعد ذكي يفهم ما تبحث عنه.
         </p>
         <form onSubmit={ask} className="mt-6 flex max-w-2xl flex-col gap-2 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-line)] bg-white p-1.5 shadow-sm focus-within:border-[var(--cxa-indigo)] dark:border-white/15 dark:bg-[var(--cxa-ink)] sm:flex-row">
@@ -60,9 +60,10 @@ export function MemberDashboardPage() {
             <Send className="h-4 w-4" /> اسأل لمّاح
           </button>
         </form>
-        <button type="button" onClick={() => setMemberRoute('opportunities')} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[13px] font-semibold text-[var(--cxa-indigo)] hover:text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]">
+        <button type="button" onClick={() => setMemberRoute('opportunities')} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[13px] font-semibold text-white">
           استكشف الفرص والفعاليات <ArrowLeft className="h-4 w-4" />
         </button>
+        </div>
       </motion.section>
 
       <section aria-labelledby="current-membership-title"

@@ -109,8 +109,8 @@ export function AnimatedCounter({
   className?: string;
 }) {
   const prefersReduced = useReducedMotion();
-  const [display, setDisplay] = useState(value);
-  const prevRef = useRef(value);
+  const [display, setDisplay] = useState(prefersReduced?value:0);
+  const prevRef = useRef(prefersReduced?value:0);
 
   useEffect(() => {
     if (prefersReduced) {
@@ -278,44 +278,8 @@ export function RadialRingProgress({
 /**
  * Architectural geometric grid backdrop with soft radial fade mask (Magic UI / 21st.dev inspired).
  */
-export function ArchitecturalGridPattern({
-  className = '',
-  light = false,
-}: {
-  className?: string;
-  light?: boolean;
-}) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
-      style={{
-        maskImage: 'radial-gradient(85% 85% at 50% 35%, black 35%, transparent 100%)',
-        WebkitMaskImage: 'radial-gradient(85% 85% at 50% 35%, black 35%, transparent 100%)',
-      }}
-    >
-      <defs>
-        <pattern
-          id={light ? 'lammah-arch-grid-light' : 'lammah-arch-grid-dark'}
-          width="32"
-          height="32"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M 32 0 L 0 0 0 32"
-            fill="none"
-            stroke={light ? 'rgba(35,34,78, 0.05)' : 'rgba(255, 230, 208, 0.07)'}
-            strokeWidth="1"
-          />
-        </pattern>
-      </defs>
-      <rect
-        width="100%"
-        height="100%"
-        fill={`url(#${light ? 'lammah-arch-grid-light' : 'lammah-arch-grid-dark'})`}
-      />
-    </svg>
-  );
+export function BrandLight({className='',light=false}:{className?:string;light?:boolean}){
+ return <span aria-hidden="true" className={'lammah-brand-light '+(light?'lammah-brand-light-pale ':'')+className}/>;
 }
 
 /**
