@@ -25,8 +25,10 @@ const bad = await chat(request('api/agent/chat', { ...payload, message: '' }));
 assert.equal(bad.status, 400);
 
 const noKey = await chat(request('api/agent/chat', payload));
-assert.equal(noKey.status, 503);
-assert.match((await noKey.json()).error, /GEMINI_API_KEY/);
+assert.equal(noKey.status, 200);
+assert.match((await noKey.json()).reply, /الفرص|فرص/);
+const complex = await chat(request('api/agent/chat', {...payload,message:'حلل الاحتياجات المشتركة واقترح مبادرة جديدة'}));
+assert.equal(complex.status,503);
 
 const getNotAllowed = await chat(request('api/agent/chat', {}, 'GET'));
 assert.equal(getNotAllowed.status, 405);
