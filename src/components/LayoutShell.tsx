@@ -1,3 +1,4 @@
+import { PageGuide } from './PageGuide';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -414,7 +415,8 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <AssociationLogo className="!w-[120px] lg:hidden" />
+            <PageGuide />
+            <AssociationLogo className="!w-[100px] lg:hidden" />
 
 
 

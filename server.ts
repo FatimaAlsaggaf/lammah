@@ -1,5 +1,9 @@
+import { eventPost } from './server/eventPost';
+import { discoverWithRules, fallbackMemberDiscovery } from './server/fallbackAgent';
+import { directAnswer } from './server/directAnswers';
 import 'dotenv/config';
 import express from 'express';
+import { platformApi } from './server/platformApi';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
@@ -30,6 +34,26 @@ async function startServer() {
 
   app.use(express.json({ limit: '1mb' }));
 
+  app.all('/api/platform', async (req, res) => {
+    try {
+      const method = req.method;
+      const request = new Request('http://localhost/api/platform', {
+        method,
+        ...(method !== 'GET' && method !== 'HEAD' ? { body: JSON.stringify(req.body ?? {}) } : {}),
+      });
+      const response = await platformApi(request);
+      response.headers.forEach((value, key) => res.setHeader(key, value));
+      res.status(response.status).send(await response.text());
+    } catch {
+      res.status(500).json({ error: 'Demo platform API failed.' });
+    }
+  });
+
+  app.post('/api/agent/event-post', async (req,res) => {
+    const response = await eventPost(new Request('http://localhost/api/agent/event-post',{method:'POST',body:JSON.stringify(req.body??{})}));
+    response.headers.forEach((value,key)=>res.setHeader(key,value));
+    res.status(response.status).send(await response.text());
+  });
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
@@ -70,13 +94,17 @@ async function startServer() {
             .slice(-10)
         : [];
 
+      if (safeRole !== 'admin') {
+        const direct = directAnswer(db,safeMemberId,message.trim());
+        if (direct) {res.json(direct);return;}
+      }
       const result = await runLammahAgentChat({
         db,
         activeMemberId: safeMemberId,
         actorRole: safeRole,
         history: safeHistory,
         message: message.trim(),
-      });
+      }).catch(error=>{const fallback=safeRole==='member'?fallbackMemberDiscovery(db,safeMemberId,message.trim()):null;if(fallback)return fallback;throw error;});
 
       res.json(result);
     } catch (error) {
@@ -119,7 +147,7 @@ async function startServer() {
         return;
       }
 
-      const result = await runAdminUnmetNeedsDiscovery(db);
+      const result = await runAdminUnmetNeedsDiscovery(db).catch(()=>discoverWithRules(db));
       res.json(result);
     } catch (error) {
       const errMsg =

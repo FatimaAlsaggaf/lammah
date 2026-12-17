@@ -1,3 +1,4 @@
+import { resetEventWorkflows } from '../services/eventWorkflows';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type {
   AgentChatMessage,
@@ -403,7 +404,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resetAllDemoData = useCallback(() => {
-    const fresh = lammahRepository.reset();
+    const fresh = lammahRepository.reset(); resetEventWorkflows();
     setDb(fresh);
     setChatMessages([INITIAL_ASSISTANT_MESSAGE]);
     showToast('تمت إعادة تعيين جميع بيانات النموذج التجريبي إلى حالتها الأولية.', 'info');

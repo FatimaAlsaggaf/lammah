@@ -25,14 +25,19 @@ const bad = await chat(request('api/agent/chat', { ...payload, message: '' }));
 assert.equal(bad.status, 400);
 
 const noKey = await chat(request('api/agent/chat', payload));
-assert.equal(noKey.status, 503);
-assert.match((await noKey.json()).error, /GEMINI_API_KEY/);
+assert.equal(noKey.status, 200);
+assert.match((await noKey.json()).reply, /الفرص|فرص/);
+const complex = await chat(request('api/agent/chat', {...payload,message:'حلل الاحتياجات المشتركة واقترح مبادرة جديدة'}));
+assert.equal(complex.status,503);
 
 const getNotAllowed = await chat(request('api/agent/chat', {}, 'GET'));
 assert.equal(getNotAllowed.status, 405);
 
 const admin = await discover(request('api/agent/discover-needs', { db }));
-assert.equal(admin.status, 503);
+assert.equal(admin.status, 200);
+const discovered = await admin.json();
+assert.match(discovered.reply, /التحليل بالقواعد/);
+assert.ok(discovered.updatedDb.initiativeProposals.length >= db.initiativeProposals.length);
 
 const feedback = await summarize(request('api/agent/summarize-feedback', { db }));
 assert.ok([400, 503].includes(feedback.status));

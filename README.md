@@ -21,10 +21,16 @@
 - متابعة نقاط المشاركة؛ تُحتسب نقاط الحضور بعد اعتماد الإدارة للحضور الفعلي.
 - إرسال ملاحظات وتقييم تجربة العضوية قبل التجديد.
 
+**واجهة الزائر**
+- استكشاف الفعاليات المتاحة لغير الأعضاء والتسجيل فيها.
+- تقييم الفعالية بعد اعتماد الحضور، مع تفضيل التواصل والموافقة الاختيارية.
+
 **لوحة الجمعية**
 - متابعة مؤشرات الأعضاء والتسجيل والحضور.
 - مراجعة مقترحات المبادرات والموافقة عليها ونشرها.
 - إدارة الفرص ونقاط المشاركة.
+- إعداد مسودات محتوى الفعاليات وجدولة مواعيدها داخليًا ومراجعة تقييمات الزوار.
+- دليل سياقي مختصر للصفحات في بوابتي العضو والإدارة.
 - الاطلاع على ملاحظات الأعضاء وملخصاتها.
 
 **الوكيل الذكي**
@@ -82,7 +88,7 @@ npm run check
 
 ## حدود النموذج الأولي
 
-هذا المشروع مخصص لعرض الفكرة وتجربتها، وليس نظامًا متصلًا حاليًا ببيانات الجمعية. الحسابات والأدوار تجريبية، وتُحفظ بيانات التجربة في `localStorage` الخاص بالمتصفح؛ لا توجد مصادقة فعلية أو قاعدة بيانات مشتركة بين المستخدمين.
+هذا المشروع مخصص لعرض الفكرة وتجربتها، وليس نظامًا متصلًا حاليًا ببيانات الجمعية. الحسابات والأدوار تجريبية، وتُحفظ بيانات التجربة في `localStorage` الخاص بالمتصفح؛ لا توجد مصادقة فعلية أو قاعدة بيانات مشتركة بين المستخدمين. تدعم بنية الخادم واجهات تحقق وعقود تكامل مستقلة. جدولة المحتوى داخلية، ولا يُنفذ نشر خارجي أو تواصل فعلي.
 
 التوصيات الحالية تعتمد على الأهداف والاهتمامات، ولا تطبق اختلاف مزايا أنواع العضوية. وتقييم نية التجديد لا يعني تنفيذ التجديد أو الدفع. الربط مع أنظمة الجمعية والصلاحيات الفعلية من متطلبات مرحلة التطبيق لاحقًا.
 
@@ -131,6 +137,6 @@ Official public reference information lives in `src/services/associationKnowledg
 
 ## Moving to a shared database
 
-See `docs/SUPABASE_SETUP.md` and `docs/supabase-schema-proposal.sql`. A dedicated database environment is required to enable centralized persistence and authenticated identities.
+See [Integration architecture](docs/INTEGRATION.md), [Event experience and communications](docs/EVENT_WORKFLOWS.md), `docs/SUPABASE_SETUP.md` and `docs/supabase-schema-proposal.sql`. A dedicated database environment is required to enable centralized persistence and authenticated identities.
 
 Real member records must never be sent into the current client-controlled demo API; replace it with validated Auth, server-derived permissions and RLS first.
