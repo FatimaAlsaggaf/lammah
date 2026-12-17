@@ -266,3 +266,19 @@ test('custom participation rules award only after explicit approval and reject d
  assert.throws(()=>awardCustomParticipationPoints(db,'mem-1',rule.key,'جلسة 1'));
  assert.throws(()=>awardCustomParticipationPoints(db,'mem-1','event_attendance','جلسة 2'));
 });
+
+test('renewal follow-up uses participation and survey signals, without assuming dissatisfaction', async()=>{
+ const {getRenewalFollowupCandidates,saveRenewalFollowup}=await import('./renewalFollowup');
+ const db=structuredClone(INITIAL_DEMO_DATABASE), now=new Date('2026-12-18T09:00:00Z');
+ const candidates=getRenewalFollowupCandidates(db,now);
+ const hind=candidates.find(r=>r.member.id==='mem-9');
+ assert.ok(hind); assert.equal(hind.days,11); assert.equal(hind.registrations,0); assert.equal(hind.attendance,0); assert.equal(hind.points,0); assert.equal(hind.hasSurvey,false);
+ assert.ok(!candidates.some(r=>r.member.id==='mem-1'));
+ assert.ok(!candidates.some(r=>r.member.id==='mem-7'));
+ const next=saveRenewalFollowup(db,'mem-9','2026-12-29','contacted','يفضل ورشًا مسائية',now);
+ const again=saveRenewalFollowup(next,'mem-9','2026-12-29','retry','إعادة التواصل',now);
+ assert.equal(again.renewalFollowups?.length,1);
+ assert.equal(getRenewalFollowupCandidates(again,now).find(r=>r.member.id==='mem-9')?.record?.status,'retry');
+ db.registrations.push({id:'followup-test',memberId:'mem-9',opportunityId:'opp-11',status:'registered',registeredAt:now.toISOString(),source:'portal'});
+ assert.ok(!getRenewalFollowupCandidates(db,now).some(r=>r.member.id==='mem-9'));
+});

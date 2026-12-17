@@ -91,6 +91,13 @@ export class LocalStorageRepository implements ILammahRepository {
         }
         window.localStorage.setItem(contributionRevision,'1');
       }
+      // Preserve user edits; revise only the unchanged fictional account's dates.
+      const followupRevision='lammah_renewal_followup_fixture_v1';
+      if(!window.localStorage.getItem(followupRevision)){
+        const sample=migrated.members.find(m=>m.id==='mem-9'&&m.email==='hind.demo@lammah.example'&&m.joinedAt==='2026-08-20'&&m.renewalDate==='2027-08-20');
+        if(sample){sample.joinedAt='2025-12-29';sample.renewalDate='2026-12-29';}
+        window.localStorage.setItem(followupRevision,'1');
+      }
       window.localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
       return migrated;
     } catch {

@@ -28,6 +28,8 @@ export interface Member {
   organization: string;
   city: string;
   email: string;
+  /** Optional contact from the authorized membership record; absent in the demo unless supplied. */
+  phone?: string;
   membershipTier: 'منتسب' | 'سفير' | 'داعم';
   joinedAt: string;
   renewalDate: string;
@@ -194,7 +196,15 @@ export type ContributionKind = 'ورشة عمل'|'لقاء حواري'|'إرشا
 export type ContributionStatus = 'submitted'|'under_review'|'changes_requested'|'accepted'|'rejected';
 export interface ContributionDraft {kind:ContributionKind;title:string;details:string;experience:string;arrangement:string}
 export interface ContributionRequest extends ContributionDraft {id:string;memberId:string;status:ContributionStatus;createdAt:string;reviewNote?:string;updatedAt:string}
+export interface RenewalFollowup {
+  memberId: string;
+  renewalDate: string;
+  status: 'contacted' | 'retry';
+  note: string;
+  updatedAt: string;
+}
 export interface LammahDatabase {
+  renewalFollowups?: RenewalFollowup[];
   contributionRequests?: ContributionRequest[];
   version: number;
   activeMemberId: string;
