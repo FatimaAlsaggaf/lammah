@@ -73,6 +73,7 @@ const STATUS_LABELS: Record<ProposalStatus, { text: string; tone: string }> = {
 export function AdminProposalsPage() {
   const { db, commitDb, setProposalStatus, publishProposal, showToast } = useLammah();
 
+  const [proposalLimit,setProposalLimit]=useState(4);
   const [statusFilter, setStatusFilter] = useState<'all' | ProposalStatus>('all');
   const [discovering, setDiscovering] = useState(false);
   const [discoveryError, setDiscoveryError] = useState<string | null>(null);
@@ -105,7 +106,7 @@ export function AdminProposalsPage() {
     proposal => proposal.status === 'new'
   ) ? 'new' : 'under_review';
   const navigateToReviews = () => {
-    setStatusFilter(nextReviewStatus);
+    setStatusFilter(nextReviewStatus);setProposalLimit(4);
     document.getElementById('proposal-review-list')?.scrollIntoView({
       behavior: 'smooth', block: 'start'
     });
@@ -357,7 +358,7 @@ export function AdminProposalsPage() {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setStatusFilter(tab.id)}
+              onClick={() => {setStatusFilter(tab.id);setProposalLimit(4);}}
               className={`relative px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                 active
                   ? 'text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]'
@@ -387,7 +388,7 @@ export function AdminProposalsPage() {
       ) : (
         <div className="space-y-4">
           <AnimatePresence mode="popLayout">
-            {visibleProposals.map((proposal) => {
+            {visibleProposals.slice(0,proposalLimit).map((proposal) => {
               const st = STATUS_LABELS[proposal.status];
               const isActionable = proposal.status === 'new' || proposal.status === 'under_review';
               const demandPercent = Math.min(
@@ -407,7 +408,7 @@ export function AdminProposalsPage() {
                     isActionable ? 'ring-1 ring-[var(--cxa-indigo)]/22 dark:ring-[var(--cxa-indigo)]/28' : ''
                   }`}
                 >
-                  <div className="p-6 space-y-5">
+                  <div className="p-4 sm:p-6 space-y-4">
                     {/* Top Header + Demand Meter */}
                     <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
@@ -553,6 +554,7 @@ export function AdminProposalsPage() {
               );
             })}
           </AnimatePresence>
+          {visibleProposals.length>proposalLimit&&<div className="flex flex-wrap items-center justify-center gap-3"><span className="text-xs text-[var(--cxa-slate)]">عرض {proposalLimit} من {visibleProposals.length}</span><button type="button" onClick={()=>setProposalLimit(v=>v+4)} className="min-h-11 rounded-xl border border-[var(--cxa-line)] bg-white px-5 text-sm font-bold text-[var(--cxa-indigo)]">عرض المزيد</button></div>}
         </div>
       )}
 

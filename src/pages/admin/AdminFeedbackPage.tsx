@@ -9,6 +9,7 @@ import {
   Lightbulb,
   Loader2,
   Sparkles,
+  ListChecks,
   Star,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
@@ -99,12 +100,12 @@ export function AdminFeedbackPage() {
           whileTap={{ scale: 0.98 }}
           onClick={handleSummarize}
           disabled={summarizing || (db.stickyNotes.length === 0 && db.renewalFeedbacks.length === 0)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold disabled:opacity-60 shadow-sm shadow-[var(--cxa-indigo)]/25 transition-all whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[var(--cxa-radius-sm)] bg-[var(--cxa-indigo)] hover:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-sm font-semibold disabled:opacity-60 shadow-sm shadow-[var(--cxa-indigo)]/25 transition-all whitespace-normal shrink-0"
         >
           {summarizing ? (
             <Loader2 className="w-4 h-4 animate-spin" />
           ) : (
-            <Sparkles className="w-4 h-4" />
+            <ListChecks className="w-5 h-5 lammah-summary-icon" />
           )}
           <span>{summarizing ? 'جاري التلخيص…' : 'تلخيص الملاحظات بذكاء لمّاح'}</span>
         </motion.button>
@@ -134,7 +135,7 @@ export function AdminFeedbackPage() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[var(--cxa-amber-text)]" />
+              <ListChecks className="w-5 h-5 text-[var(--cxa-indigo)]" />
               <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
                 ملخص الملاحظات
               </h3>

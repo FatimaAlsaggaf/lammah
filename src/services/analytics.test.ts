@@ -256,3 +256,13 @@ test('rejected proposals cannot publish, and published proposals cannot duplicat
   assert.equal(duplicate.opportunity,null);
   assert.equal(duplicate.db.opportunities.length,published.db.opportunities.length);
 });
+
+test('custom participation rules award only after explicit approval and reject duplicate references',async()=>{
+ const {createCustomPointsRule,awardCustomParticipationPoints}=await import('./repository');
+ let db=structuredClone(INITIAL_DEMO_DATABASE);const before=calculateMemberPoints(db.pointsTransactions,'mem-1');
+ db=createCustomPointsRule(db,'مشاركة معرفة','جلسة معرفية',7);const rule=db.pointsRules[db.pointsRules.length-1];
+ assert.equal(calculateMemberPoints(db.pointsTransactions,'mem-1'),before);
+ db=awardCustomParticipationPoints(db,'mem-1',rule.key,'جلسة 1');assert.equal(calculateMemberPoints(db.pointsTransactions,'mem-1'),before+7);
+ assert.throws(()=>awardCustomParticipationPoints(db,'mem-1',rule.key,'جلسة 1'));
+ assert.throws(()=>awardCustomParticipationPoints(db,'mem-1','event_attendance','جلسة 2'));
+});

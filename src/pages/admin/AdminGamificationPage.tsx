@@ -1,14 +1,22 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Award, CheckCircle2, ShieldCheck, Sliders } from 'lucide-react';
+import { Award, CheckCircle2, ShieldCheck, Sliders, Plus } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { calculateMemberPoints } from '../../services/analytics';
 import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import type { PointsRuleKey } from '../../types/domain';
+import { createCustomPointsRule, awardCustomParticipationPoints } from '../../services/repository';
+import { PortalSelect } from '../../components/PortalControls';
 import { AnimatedCounter } from '../../components/motion/LammahMotion';
 
 export function AdminGamificationPage() {
-  const { db, verifyAttendance, updatePointsRule } = useLammah();
+  const { db, verifyAttendance, updatePointsRule, commitDb, showToast } = useLammah();
+ const [adding,setAdding]=useState(false),[label,setLabel]=useState(''),[description,setDescription]=useState(''),[newPoints,setNewPoints]=useState(5);
+ const [grantRule,setGrantRule]=useState(''),[grantMember,setGrantMember]=useState(''),[reference,setReference]=useState('');
+ const customRules=db.pointsRules.filter(r=>r.key.startsWith('custom_')&&r.enabled);
+ const saveNew=(e:React.FormEvent)=>{e.preventDefault();try{commitDb(createCustomPointsRule(db,label,description,newPoints));setAdding(false);setLabel('');setDescription('');showToast('تمت إضافة قاعدة المشاركة.')}catch(err){showToast(err instanceof Error?err.message:'تعذرت الإضافة.','error')}};
+ const grant=(e:React.FormEvent)=>{e.preventDefault();try{commitDb(awardCustomParticipationPoints(db,grantMember,grantRule as PointsRuleKey,reference));setReference('');showToast('تم اعتماد النقاط وإضافتها للعضو.')}catch(err){showToast(err instanceof Error?err.message:'تعذر منح النقاط.','error')}};
+
   const [editingRuleValues, setEditingRuleValues] = useState<Record<string, number>>(() => {
     const map: Record<string, number> = {};
     for (const r of db.pointsRules) {
@@ -23,7 +31,7 @@ export function AdminGamificationPage() {
     db.attendanceRecords.some((a) => a.registrationId === registrationId && a.verified);
 
   const handleSaveRule = (ruleKey: PointsRuleKey, enabled: boolean) => {
-    const val = editingRuleValues[ruleKey] ?? 0;
+    const val = editingRuleValues[ruleKey] ?? db.pointsRules.find(r=>r.key===ruleKey)?.points ?? 0;
     updatePointsRule(ruleKey, val, enabled);
   };
 
@@ -33,10 +41,7 @@ export function AdminGamificationPage() {
         <h2 className="text-xl sm:text-2xl font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
           اعتماد الحضور وقواعد نقاط المشاركة
         </h2>
-        <p className="text-sm text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1">
-          لا تُحتسب نقاط حضور لأي عضو بمجرد التسجيل؛ تُمنح النقاط فقط بعد اعتماد الإدارة لحضوره
-          الفعلي هنا، مع منع التكرار تلقائيًا.
-        </p>
+
       </div>
 
       <ParticipationLeaderboard db={db} />
@@ -141,12 +146,15 @@ export function AdminGamificationPage() {
                 إعدادات نقاط المشاركة
               </h3>
               <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5">
-                يمكن للإدارة ضبط القيم، وتُعتمد سياسة النقاط قبل التطبيق الفعلي.
+                إدارة قواعد مكافآت المشاركة.
               </p>
             </div>
           </div>
         </div>
 
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--cxa-mist)] px-4 text-sm font-bold text-[var(--cxa-indigo)]" onClick={()=>setAdding(v=>!v)}><Plus className="h-4 w-4"/> إضافة قاعدة نقاط</button>
+        {adding&&<form onSubmit={saveNew} className="rounded-xl border border-[var(--cxa-line)] p-3 sm:p-4 space-y-3"><label className="block text-xs font-semibold">اسم النشاط<input className="lammah-custom-field" required maxLength={80} value={label} onChange={e=>setLabel(e.target.value)} placeholder="مثل: مشاركة المعرفة"/></label><label className="block text-xs font-semibold">وصف القاعدة<input className="lammah-custom-field" maxLength={160} value={description} onChange={e=>setDescription(e.target.value)}/></label><label className="block text-xs font-semibold">النقاط<input className="lammah-custom-field" type="number" min={1} max={500} required value={newPoints} onChange={e=>setNewPoints(Number(e.target.value))}/></label><button className="min-h-10 rounded-xl bg-[var(--cxa-indigo)] px-4 text-xs font-bold text-white" type="submit">حفظ القاعدة</button></form>}
+        {customRules.length>0&&<form onSubmit={grant} className="rounded-xl bg-[var(--cxa-mist)]/35 p-3 sm:p-4 space-y-3"><h4 className="text-sm font-bold">منح نقاط مشاركة إضافية</h4><label className="block text-xs">العضو<PortalSelect value={grantMember} onChange={e=>setGrantMember(e.target.value)}><option value="">اختر العضو</option>{db.members.map(m=><option key={m.id} value={m.id}>{m.fullName}</option>)}</PortalSelect></label><label className="block text-xs">القاعدة<PortalSelect value={grantRule} onChange={e=>setGrantRule(e.target.value)}><option value="">اختر القاعدة</option>{customRules.map(r=><option key={r.key} value={r.key}>{r.label} ({r.points})</option>)}</PortalSelect></label><label className="block text-xs">مرجع المشاركة الفعلي<input className="lammah-custom-field" required maxLength={120} value={reference} onChange={e=>setReference(e.target.value)} placeholder="اسم النشاط أو رقم المرجع"/></label><button type="submit" disabled={!grantMember||!grantRule||!reference.trim()} className="min-h-11 rounded-xl bg-[var(--cxa-indigo)] px-4 text-xs font-bold text-white disabled:opacity-40">اعتماد ومنح النقاط</button></form>}
         <div className="divide-y divide-[var(--cxa-ink-text)]/8 dark:divide-[var(--cxa-gold)]/10">
           {db.pointsRules.map((rule) => (
             <div
@@ -174,7 +182,7 @@ export function AdminGamificationPage() {
                 <input
                   type="number"
                   min={0}
-                  max={200}
+                  max={500}
                   aria-label={`قيمة نقاط ${rule.label}`}
                   value={editingRuleValues[rule.key] ?? rule.points}
                   onChange={(e) =>

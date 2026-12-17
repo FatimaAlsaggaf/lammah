@@ -505,3 +505,18 @@ export function saveFeedbackSummary(
     lastFeedbackSummary: summary,
   };
 }
+
+/** Custom rules are awarded only by an explicit administration action. */
+export function createCustomPointsRule(db:LammahDatabase,label:string,description:string,points:number):LammahDatabase{
+ const title=label.trim();if(!title||!Number.isInteger(points)||points<1||points>500)throw new Error('أدخل اسمًا وقيمة صحيحة من 1 إلى 500.');
+ if(db.pointsRules.some(r=>r.label.trim()===title))throw new Error('توجد قاعدة بهذا الاسم.');
+ const key:PointsRuleKey='custom_'+Date.now()+'_'+Math.random().toString(36).slice(2,8) as PointsRuleKey;
+ return {...db,pointsRules:[...db.pointsRules,{key,label:title,description:description.trim(),points,enabled:true}]};
+}
+export function awardCustomParticipationPoints(db:LammahDatabase,memberId:string,ruleKey:PointsRuleKey,reference:string):LammahDatabase{
+ const rule=db.pointsRules.find(r=>r.key===ruleKey&&r.enabled&&r.key.startsWith('custom_'));const ref=reference.trim().replace(/\s+/g,' ').toLowerCase();
+ if(!rule||!db.members.some(m=>m.id===memberId)||!ref||rule.points<=0)throw new Error('حدد عضوًا وقاعدة مفعلة ومرجع المشاركة.');
+ const activityRefId='manual:'+ref;
+ if(hasDuplicatePointsTransaction(db.pointsTransactions,memberId,ruleKey,activityRefId))throw new Error('سبق منح النقاط لهذه المشاركة.');
+ return {...db,pointsTransactions:[{id:'pts-custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),memberId,ruleKey,activityRefId,points:rule.points,reason:rule.label+': '+reference.trim(),createdAt:new Date().toISOString()},...db.pointsTransactions]};
+}

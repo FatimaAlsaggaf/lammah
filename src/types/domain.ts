@@ -94,7 +94,8 @@ export type PointsRuleKey =
   | 'event_attendance'
   | 'volunteer_activity'
   | 'post_event_feedback'
-  | 'renewal_feedback';
+  | 'renewal_feedback'
+  | `custom_${string}`;
 
 export interface PointsRule {
   key: PointsRuleKey;

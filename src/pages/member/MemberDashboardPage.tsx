@@ -59,45 +59,10 @@ export function MemberDashboardPage() {
         </div>
       </motion.section>
 
-      <section aria-labelledby="current-membership-title"
-        className="lammah-insight-card relative overflow-hidden rounded-[24px] p-4 sm:px-5 sm:py-4">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-20 h-48 w-48 rounded-full bg-[var(--cxa-indigo-soft)]/60 blur-3xl" />
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-slate)]">
-            <UserRound className="h-4 w-4 text-[var(--cxa-indigo)]" aria-hidden="true" />
-            <span>حسابك النشط</span>
-          </div>
-          <button type="button" onClick={() => setMemberRoute('profile')}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/45 px-4 text-xs font-bold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">
-            ملفي ومزايا عضويتي <ArrowLeft className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="relative mt-2 grid gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:gap-5">
-          <div className="min-w-0">
-            <h3 id="current-membership-title" className="truncate text-xl font-extrabold text-[var(--cxa-ink-text)]">{activeMember.fullName}</h3>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7D9BE] px-3 py-1.5 text-xs font-bold text-[#644719]">
-                <Award className="h-3.5 w-3.5" aria-hidden="true" /> عضوية {activeMember.membershipTier}
-              </span>
-            </div>
-
-          </div>
-          <div className="flex flex-col justify-center gap-2 rounded-[var(--cxa-radius-md)] bg-[#F4EFE6] p-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--cxa-indigo)]">
-              <Target className="h-4 w-4" aria-hidden="true" /> هدفك الحالي
-            </div>
-            <p className="text-sm font-bold leading-relaxed text-[var(--cxa-ink-text)]">
-              {focusGoal?.customDescription || focusGoal?.title || 'لم تحددي هدفًا بعد'}
-            </p>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--cxa-slate)]">
-              <span>تاريخ التجديد المسجل: <strong className="tabular-nums text-[var(--cxa-ink-text)]">{displayDate(activeMember.renewalDate)}</strong></span>
-              <button type="button" onClick={() => setOnboardingOpen(true)}
-                className="min-h-9 font-semibold text-[var(--cxa-indigo)] underline underline-offset-4">
-                {focusGoal ? 'تعديل الهدف' : 'إضافة هدف'}
-              </button>
-            </div>
-          </div>
-        </div>
+      <section aria-label="هدفك الحالي" className="lammah-insight-card flex flex-wrap sm:flex-nowrap items-center gap-3 rounded-2xl px-4 py-3">
+        <span className="lammah-goal-target shrink-0" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52" fill="none"><circle cx="30" cy="34" r="23" fill="#F0EEF9" stroke="#CBC6E9" strokeWidth="1.5"/><circle cx="30" cy="34" r="15" stroke="#7772BB" strokeWidth="2"/><circle cx="30" cy="34" r="6" fill="#3D3D96"/><g className="lammah-goal-arrow"><path d="M30 34 54 10" stroke="#98702D" strokeWidth="3" strokeLinecap="round"/><path d="m46 18 2-10 8-4-1 9-9 5Z" fill="#C5A36B"/><path d="m30 34 2-8 6 6-8 2Z" fill="#98702D"/></g></svg></span>
+        <div className="min-w-0 flex-1"><p className="text-xs font-medium text-[var(--cxa-slate)]">هدفك الحالي</p><p className="mt-1 text-sm font-bold leading-relaxed break-words">{focusGoal?.customDescription || focusGoal?.title || 'حدد هدفك مع الجمعية'}</p></div>
+        <button type="button" onClick={()=>setOnboardingOpen(true)} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--cxa-mist)] px-3 text-xs font-bold text-[var(--cxa-indigo)]">{focusGoal?'تعديل الهدف':'إضافة هدف'} <ArrowLeft className="h-4 w-4"/></button>
       </section>
 
       {renewalDue && !renewalSubmitted && (

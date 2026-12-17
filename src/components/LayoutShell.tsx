@@ -463,7 +463,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
         </AnimatePresence>
 
         {/* Viewport Body */}
-        <main className="flex-1 w-full min-w-0 max-w-[1220px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-36 lg:pb-10">
+        <main data-portal-role={role} className="flex-1 w-full min-w-0 max-w-[1220px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-36 lg:pb-10">
           {children}
         </main>
 

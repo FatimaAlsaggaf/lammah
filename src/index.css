@@ -478,3 +478,11 @@ input:is([type=date],[type=datetime-local],[type=time])::-webkit-calendar-picker
 @keyframes cxa-note{45%{transform:translateX(-2px) rotate(6deg)}}
 @keyframes cxa-idea{50%{transform:scale(1.12);filter:drop-shadow(0 0 3px #C8A66B)}}
 @keyframes cxa-gear{50%{transform:rotate(28deg)}}
+
+.lammah-custom-field{display:block;width:100%;min-width:0;min-height:44px;border:1px solid var(--cxa-line);border-radius:10px;padding:8px 12px;margin-top:4px;background:white;font-size:14px}
+.lammah-goal-arrow{transform-origin:30px 34px;transform-box:view-box}
+@media(prefers-reduced-motion:no-preference){.lammah-goal-arrow{animation:lammah-hit-target .85s cubic-bezier(.2,.75,.25,1) both}.lammah-goal-target:hover .lammah-goal-arrow{animation:lammah-hit-target .85s cubic-bezier(.2,.75,.25,1) both}.lammah-summary-icon{animation:lammah-list-in .65s ease-out}}
+@keyframes lammah-hit-target{0%{transform:translate(18px,-18px);opacity:0}25%{opacity:1}72%{transform:translate(-1px,1px)}85%{transform:translate(1px,-1px)}100%{transform:translate(0,0);opacity:1}}
+@keyframes lammah-list-in{0%{opacity:.4;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+.lammah-interest-bars>div{min-width:0}
+@media(max-width:639px){main[data-portal-role=admin] :is(h2,h3,h4){overflow-wrap:anywhere;line-height:1.45}main[data-portal-role=admin] h2{font-size:1.15rem!important}main[data-portal-role=admin] h3{font-size:.95rem!important}main[data-portal-role=admin] .lammah-insight-card{padding:12px;min-width:0}main[data-portal-role=admin] .lammah-insight-card :is(p,span){overflow-wrap:anywhere}main[data-portal-role=admin] .lammah-kpi-card{min-width:0}main[data-portal-role=admin] table{min-width:560px}main[data-portal-role=admin] .lammah-card{min-width:0}main[data-portal-role=admin] button:not([role=option]){max-width:100%;white-space:normal}main[data-portal-role=admin] .overflow-x-auto{overscroll-behavior-x:contain}}
