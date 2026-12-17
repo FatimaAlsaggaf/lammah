@@ -1,3 +1,4 @@
+import { directAnswer } from './directAnswers.js';
 import type { LammahDatabase } from '../src/types/domain';
 import { runAdminFeedbackSummary, runAdminUnmetNeedsDiscovery, runLammahAgentChat } from './agent.js';
 
@@ -89,18 +90,22 @@ export async function chat(request: Request): Promise<Response> {
   if (typeof message !== 'string' || !message.trim() || message.length > 2000) {
     return error('يرجى كتابة رسالة صالحة لا تتجاوز 2000 حرف.', 400);
   }
-  const missing = configurationCheck();
-  if (missing) return missing;
   const safeHistory = Array.isArray(history)
     ? history.filter((item): item is { role: 'user' | 'assistant'; content: string } => {
         if (!item || typeof item !== 'object') return false;
         const entry = item as Record<string, unknown>;
         return (entry.role === 'user' || entry.role === 'assistant')
           && typeof entry.content === 'string' && entry.content.length <= 4000;
-      }).slice(-10)
+      }).slice(-4)
     : [];
   const memberId = typeof activeMemberId === 'string' && db.members.some((m) => m.id === activeMemberId)
     ? activeMemberId : db.activeMemberId;
+  if (actorRole !== 'admin') {
+    const direct = directAnswer(db, memberId, message.trim());
+    if (direct) return json(direct);
+  }
+  const missing = configurationCheck();
+  if (missing) return missing;
   try {
     const result = await runLammahAgentChat({
       db,
