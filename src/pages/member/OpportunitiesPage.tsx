@@ -22,7 +22,7 @@ import {
 import type { AttendanceMode, Opportunity, OpportunityCategory } from '../../types/domain';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
 import {
-  ArchitecturalGridPattern,
+  BrandLight,
   LAMMAH_EASE,
   LAMMAH_SPRING,
   StaggerCard,
@@ -139,7 +139,7 @@ export function OpportunitiesPage() {
           transition={{ duration: 0.34, ease: LAMMAH_EASE }}
           className="lammah-hero-surface rounded-[var(--cxa-radius-lg)] overflow-hidden text-[var(--cxa-white)] grid grid-cols-1 lg:grid-cols-12 items-stretch relative"
         >
-          <ArchitecturalGridPattern />
+          <BrandLight />
           <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5 relative">
             <div className="space-y-2.5">
               <div className="flex items-center gap-2 text-xs text-[var(--cxa-gold)] font-semibold">
