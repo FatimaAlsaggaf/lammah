@@ -146,9 +146,9 @@ test('admin metrics compute dynamically from live data and renewal due window re
   assert.equal(metrics.publishedOpportunitiesCount, 12);
   assert.ok(metrics.unmetNeedsCount >= 2);
 
-  // Sara's renewalDate is 2026-12-05; testing with reference date 2026-11-21 (14 days left)
+  // Test the same 14-day renewal window relative to the updated fictional seed date.
   const sara = db.members.find((m) => m.id === 'mem-1')!;
-  const refNow = new Date('2026-11-21T12:00:00Z');
+  const refNow = new Date(Date.parse(sara.renewalDate)-14*86400000);
   assert.equal(isRenewalEvaluationDue(sara, 30, refNow), true);
   assert.equal(isRenewalEvaluationDue(sara, 7, refNow), false);
 
