@@ -318,10 +318,10 @@ export function lookupAssociationKnowledge(query:string){
   const articles=searchAssociationKnowledge(query);
   return {
     found:articles.length>0,
-    articles:articles.map(({sourceUrl,...a})=>({...a,...(sourceUrl.startsWith('https://cxa.sa/')?{sourceUrl}:{} )})),
+    articles:articles.map(({sourceUrl,...a})=>({...a,sourceUrl:sourceUrl.startsWith('https://cxa.sa/')?sourceUrl:''})),
     publicChannels:{website:'https://cxa.sa/',membership:OFFICIAL_MEMBERSHIP_SOURCE,email:ASSOCIATION_SUPPORT_EMAIL},
     guidance:articles.length
       ? 'استخدم المعلومات الموثقة فقط. اعرض صفحة العضويات للمزايا والأسعار أو قناة التواصل الرسمية للإجراءات التي تحتاج مراجعة. لا تعرض روابط المستندات الداخلية أو تدع تنفيذ إجراء خارجي.'
-      : 'لا تتوفر إجابة مؤكدة. اعتذر بلطف ووجّه العضو إلى القنوات الرسمية للجمعية دون تخمين.'
+      : 'لا تتوفر إجابة مؤكدة. اعتذر بلطف ووجّه العضو إلى القنوات الرسمية https://cxa.sa/ أو pr@cxa.sa دون تخمين.'
   };
 }
