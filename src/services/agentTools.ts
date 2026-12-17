@@ -254,7 +254,10 @@ export function executeLammahTool(
           ? args.reason.trim()
           : 'ترشيح مناسب لأهداف العضو';
 
-      const opp = db.opportunities.find((o) => o.id === opportunityId && o.status === 'published');
+      const titleInput=typeof args.opportunityTitle==='string'?args.opportunityTitle.trim():opportunityId;
+      const byId=db.opportunities.find(o=>o.id===opportunityId&&o.status==='published');
+      const byTitle=titleInput?db.opportunities.filter(o=>o.status==='published'&&normalizeArabic(o.title)===normalizeArabic(titleInput)):[];
+      const opp=byId??(byTitle.length===1?byTitle[0]:undefined);
       if (!opp) {
         return {
           result: {

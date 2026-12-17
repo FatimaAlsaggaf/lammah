@@ -42,6 +42,23 @@ for(const message of ['عطيني الفرص المناسبة','أعطني ال�
   assert.deepEqual(data.updatedDb.registrations,demoDb.registrations);
   assert.ok(!data.pendingAction);
 }
+const event=demoDb.opportunities.find(o=>o.id==='opp-11');
+for(const message of ['جهّز لي طلب التسجيل في "'+event.title+'" بعد موافقتي.','سجلني في '+event.title,'أبي أسجل في ورشة تصميم الخدمات الرقمية']){
+  const response=await chat(request('api/agent/chat',{...payload,db:demoDb,message}));
+  assert.equal(response.status,200);
+  const data=await response.json();
+  assert.equal(data.pendingAction?.opportunityId,'opp-11');
+  assert.deepEqual(data.updatedDb.registrations,demoDb.registrations);
+}
+const registeredDb=structuredClone(demoDb);
+registeredDb.registrations.push({id:'demo-reg-check',memberId:registeredDb.activeMemberId,opportunityId:'opp-11',status:'registered',registeredAt:new Date().toISOString(),source:'portal'});
+const duplicate=await chat(request('api/agent/chat',{...payload,db:registeredDb,message:'سجلني في '+event.title}));
+const duplicateData=await duplicate.json();
+assert.equal(duplicateData.pendingAction,undefined);
+assert.match(duplicateData.reply,/مسبق/);
+assert.deepEqual(duplicateData.updatedDb.registrations,registeredDb.registrations);
+const ambiguous=await chat(request('api/agent/chat',{...payload,db:demoDb,message:'سجلني'}));
+assert.equal((await ambiguous.json()).pendingAction,undefined);
 const complex = await chat(request('api/agent/chat', {...payload,message:'حلل الاحتياجات المشتركة واقترح مبادرة جديدة'}));
 assert.equal(complex.status,503);
 

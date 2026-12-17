@@ -1,4 +1,5 @@
 import { OFFICIAL_MEMBERSHIP_PLANS,OFFICIAL_MEMBERSHIP_SOURCE,normalizeAssociationText,searchAssociationKnowledge,ASSOCIATION_KNOWLEDGE } from '../src/services/associationKnowledge.js';
+import { executeLammahTool } from '../src/services/agentTools.js';
 import { displayDate } from '../src/services/displayDate.js';
 import { calculateMemberPoints,recommendOpportunitiesForMember,daysUntilRenewal } from '../src/services/analytics.js';
 import type { LammahDatabase } from '../src/types/domain';
@@ -39,6 +40,25 @@ export function directAnswer(db:LammahDatabase,memberId:string,message:string):A
  }
  if(/^(كيف (احمل|انزل) بطاقه العضويه|كيف احمل بطاقتي|كيف اتواصل مع الجمعيه|ما بريد الجمعيه|بريد الجمعيه|كيف ارقي عضويتي)$/.test(q)){
  const a=searchAssociationKnowledge(message,1)[0];if(a)return answer(a.answer+support,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
+ }
+ // Resolve explicit registration requests from the actual catalog, never a model-invented ID.
+ const registrationIntent=/^(?:(?:ممكن|لو سمحت|ابي|ابغي|ابغى|اريد|ودي|احتاج) )?(?:جهز|جهزي|جهزلي|جهزيلي|سجلني|سجليني|سجل لي|سجلي لي|سجل|اسجل|التسجيل|تسجيل|احجز|احجزلي|احجز لي|حجز|ارغب في التسجيل)(?: |$)/.test(q);
+ if(registrationIntent){
+   const all=db.opportunities.filter(o=>o.status==='published');
+   const named=all.filter(o=>q.includes(normalizeAssociationText(o.title))||q.split(' ').includes(o.id.replace('-',' ')));
+   let matches=named;
+   if(!matches.length){
+     const subject=q.replace(/^(?:(?:ممكن|لو سمحت|ابي|ابغي|ابغى|اريد|ودي|احتاج) )?(?:جهز|جهزي|جهزلي|جهزيلي|سجلني|سجليني|سجل لي|سجلي لي|سجل|اسجل|التسجيل|تسجيل|احجز|احجزلي|احجز لي|حجز|ارغب في التسجيل)\s*/,'').replace(/^(?:لي )?(?:طلب )?(?:التسجيل )?(?:في )?/,'').replace(/ (?:بعد موافقتي|من فضلك|لو سمحت|بليز)$/,'').trim();
+     if(subject.length>=8)matches=all.filter(o=>normalizeAssociationText(o.title).includes(subject));
+   }
+   if(matches.length!==1)return answer(matches.length?'حددي الفعالية المقصودة من الخيارات أدناه، وسأجهز طلب التسجيل للتأكيد.':'حددي اسم الفعالية أو اختاري «تجهيز التسجيل» من بطاقة الفرصة، وسأجهز الطلب لتأكيدك.','registrationGuide','تحديد الفعالية',matches.map(o=>o.id).slice(0,3));
+   const o=matches[0];
+   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const today=['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');
+   if(o.date<today&&!db.registrations.some(r=>r.memberId===m.id&&r.opportunityId===o.id&&r.status==='registered'))return answer('موعد «'+o.title+'» قد مضى. أقدر أرشح لك فرصًا قادمة.','requestEventRegistration','التحقق من موعد الفعالية');
+   const outcome=executeLammahTool('requestEventRegistration',{opportunityId:o.id,reason:'طلب صريح من العضو'},{db,activeMemberId:m.id,actorRole:'member'});
+   const reply=outcome.pendingAction?'جهزت لك طلب التسجيل في **'+o.title+'**. راجعي التفاصيل واضغطي تأكيد التسجيل إذا كانت مناسبة لك. لم يُنفذ التسجيل بعد.':String(outcome.result.message||outcome.summary);
+   return {reply,updatedDb:outcome.updatedDb,executedTools:[{name:'requestEventRegistration',labelAr:outcome.labelAr,summary:outcome.summary}],pendingAction:outcome.pendingAction};
  }
  // Explicit recommendation intent: read-only and never prepares registration.
  const recommendationIntent=/^(?:ما الفرص التي تناسب اهدافي|وش الفرص اللي تناسبني|رشح لي فرص|اقترح لي فرص|فرص تناسبني)$/.test(q) ||
