@@ -1,4 +1,5 @@
 import { eventPost } from './server/eventPost';
+import { discoverWithRules, fallbackMemberDiscovery } from './server/fallbackAgent';
 import { directAnswer } from './server/directAnswers';
 import 'dotenv/config';
 import express from 'express';
@@ -103,7 +104,7 @@ async function startServer() {
         actorRole: safeRole,
         history: safeHistory,
         message: message.trim(),
-      });
+      }).catch(error=>{const fallback=safeRole==='member'?fallbackMemberDiscovery(db,safeMemberId,message.trim()):null;if(fallback)return fallback;throw error;});
 
       res.json(result);
     } catch (error) {
@@ -146,7 +147,7 @@ async function startServer() {
         return;
       }
 
-      const result = await runAdminUnmetNeedsDiscovery(db);
+      const result = await runAdminUnmetNeedsDiscovery(db).catch(()=>discoverWithRules(db));
       res.json(result);
     } catch (error) {
       const errMsg =
