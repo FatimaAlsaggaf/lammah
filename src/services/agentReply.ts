@@ -1,13 +1,18 @@
-/** Normalizes provider text for a safe, compact public reply. Only official channels are clickable. */
+/** Normalizes public reply text and allows only official association channels. */
 export function parseAgentReply(input:string){
  let text=input.replace(/\\([\[\]()])/g,'$1');
- const membership=/https?:\/\/(?:www\.)?cxa\.sa\/membership\b/i.test(text);
- const site=/https?:\/\/(?:www\.)?cxa\.sa(?:\/|\b)/i.test(text);
+ const membership=/https?:\/\/(?:www\.)?cxa\.sa\/membership(?:[/?#\s\])]|$)/i.test(text);
+ const site=/https?:\/\/(?:www\.)?cxa\.sa(?:[/?#\s\])]|$)/i.test(text);
  const contact=/pr@cxa\.sa|https?:\/\/drive\.google\.com/i.test(text);
- // Remove source-only rows and URL markup before rendering. No arbitrary external link is rendered.
- text=text.replace(/^\s*(?:[•*\-]\s*)*(?:\*\*)?(?:المصادر?|رابط المصدر|المراجع)(?:\*\*)?\s*[:：].*$/gmi,'');
+ text=text.replace(/^\s*(?:(?:[•*\-]\s+))*\*{0,2}(?:المصادر?|رابط المصدر|المراجع)\*{0,2}\s*[:：].*$/gmi,'');
+ // Older messages may contain nested or malformed Markdown citations.
+ text=text.replace(/\(\s*(?:المصدر|المراجع)\s*:[^\n]*?https?:\/\/[^\s\])]+[\])\s]*/gi,'');
  text=text.replace(/\[([^\]\n]*)\]\(\s*(?:https?:\/\/|mailto:)[^\n)]*\)/gi,(_,label:string)=>/المصدر|سياسة الترقية|الموقع|راسل الجمعية|عرض العضويات|https?:|pr@/i.test(label)?'':label);
- text=text.replace(/(?:https?:\/\/|mailto:)[^\s\])<>]+/gi,'').replace(/pr@cxa\.sa/gi,'').replace(/\(\s*(?:المصدر|المراجع)[^)]*\)/g,'').replace(/\[\s*\]|\(\s*\)|[\[\]]{2,}/g,'').replace(/(^|\n)\s*(?:[•*\-]\s*)+(?=\S)/g,'$1• ').replace(/\s*(?:المصدر|رابط المصدر)\s*:\s*$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+ text=text.replace(/(?:https?:\/\/|mailto:)[^\s\])<>]+/gi,'').replace(/pr@cxa\.sa/gi,'')
+ .replace(/\[\s*\]|\(\s*\)|[\[\]]{2,}/g,'')
+ .replace(/(^|\n)[ \t]*(?:(?:[•*\-][ \t]+))+/g,'$1• ')
+ .replace(/\s*(?:المصدر|رابط المصدر)\s*:\s*$/gm,'')
+ .replace(/^[\s()[\]•-]*$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
  return {text,membership,site:site&&!membership,contact};
 }
 export function publicAgentReply(input:string){
