@@ -1,5 +1,5 @@
--- Lammah: DRAFT schema for a new independent Supabase project only.
--- DO NOT run on WASLA/WASLA-EU. Not deployed. No real CXA member data.
+-- Lammah: preliminary schema for a dedicated PostgreSQL environment.
+-- Deployment status: proposed; synthetic data only.
 create extension if not exists pgcrypto;
 create table if not exists public.membership_plans (
   slug text primary key,
