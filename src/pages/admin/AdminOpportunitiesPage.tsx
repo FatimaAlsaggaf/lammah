@@ -1,3 +1,4 @@
+import { SocialPublishingPanel, GuestAdminPanel } from '../../components/EventWorkflowPanels';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CalendarDays, MapPin, Plus, Users } from 'lucide-react';
@@ -136,6 +137,8 @@ export function AdminOpportunitiesPage() {
         </div>
       </div>
 
+      <SocialPublishingPanel />
+      <GuestAdminPanel />
       {/* Add Opportunity Modal */}
       <AnimatePresence>
         {modalOpen && (
