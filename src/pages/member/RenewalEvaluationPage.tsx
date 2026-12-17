@@ -15,7 +15,7 @@ import { calculateMemberPoints, daysUntilRenewal } from '../../services/analytic
 import type { RenewalFeedback, RenewalIntent } from '../../types/domain';
 import {
   AnimatedCounter,
-  ArchitecturalGridPattern,
+  BrandLight,
   LAMMAH_EASE,
   LammahOrb,
 } from '../../components/motion/LammahMotion';
@@ -209,7 +209,7 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[var(--cxa-radius-lg)] overflow-hidden"
           >
             <div className="lammah-hero-surface text-[var(--cxa-white)] p-6 sm:p-8 relative overflow-hidden">
-              <ArchitecturalGridPattern />
+              <BrandLight />
               <div className="relative flex items-start gap-4">
                 <LammahOrb state="idle" size="md" />
                 <div>
@@ -680,7 +680,7 @@ export function RenewalEvaluationPage() {
             className="lammah-card rounded-[var(--cxa-radius-lg)] overflow-hidden"
           >
             <div className="lammah-hero-surface text-[var(--cxa-white)] p-6 sm:p-8 relative overflow-hidden">
-              <ArchitecturalGridPattern />
+              <BrandLight />
               <div className="relative flex items-start gap-4">
                 <motion.div
                   initial={{ scale: 0.7, opacity: 0 }}
