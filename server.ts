@@ -1,3 +1,5 @@
+import { eventPost } from './server/eventPost';
+import { directAnswer } from './server/directAnswers';
 import 'dotenv/config';
 import express from 'express';
 import { platformApi } from './server/platformApi';
@@ -46,6 +48,11 @@ async function startServer() {
     }
   });
 
+  app.post('/api/agent/event-post', async (req,res) => {
+    const response = await eventPost(new Request('http://localhost/api/agent/event-post',{method:'POST',body:JSON.stringify(req.body??{})}));
+    response.headers.forEach((value,key)=>res.setHeader(key,value));
+    res.status(response.status).send(await response.text());
+  });
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
@@ -86,6 +93,10 @@ async function startServer() {
             .slice(-10)
         : [];
 
+      if (safeRole !== 'admin') {
+        const direct = directAnswer(db,safeMemberId,message.trim());
+        if (direct) {res.json(direct);return;}
+      }
       const result = await runLammahAgentChat({
         db,
         activeMemberId: safeMemberId,
