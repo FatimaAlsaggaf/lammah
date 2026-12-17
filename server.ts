@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import { platformApi } from './server/platformApi';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
@@ -29,6 +30,21 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json({ limit: '1mb' }));
+
+  app.all('/api/platform', async (req, res) => {
+    try {
+      const method = req.method;
+      const request = new Request('http://localhost/api/platform', {
+        method,
+        ...(method !== 'GET' && method !== 'HEAD' ? { body: JSON.stringify(req.body ?? {}) } : {}),
+      });
+      const response = await platformApi(request);
+      response.headers.forEach((value, key) => res.setHeader(key, value));
+      res.status(response.status).send(await response.text());
+    } catch {
+      res.status(500).json({ error: 'Demo platform API failed.' });
+    }
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({
