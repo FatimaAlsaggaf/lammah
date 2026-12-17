@@ -13,6 +13,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
+import { computeAdminMetrics } from '../../services/analytics';
 import { requestFeedbackSummary } from '../../services/agentClient';
 import type { RenewalIntent, StickyNoteType } from '../../types/domain';
 import {
@@ -80,6 +81,8 @@ export function AdminFeedbackPage() {
   };
 
   const summary = db.lastFeedbackSummary;
+  const metrics=computeAdminMetrics(db);
+  const renewal=metrics.renewalSummary;
 
   return (
     <div className="space-y-8">
@@ -198,6 +201,7 @@ export function AdminFeedbackPage() {
 
       <EventQualityPanel />
       {/* Sticky Notes Review Board */}
+      <section className="lammah-card rounded-2xl p-4 sm:p-5 space-y-3"><h3 className="font-bold">مؤشرات صوت العضو</h3><div className="grid grid-cols-3 gap-2">{([{label:'أعجبني',count:metrics.stickyNotesByType.liked},{label:'مقترحات تحسين',count:metrics.stickyNotesByType.suggest},{label:'مشكلات',count:metrics.stickyNotesByType.issue}]).map(item=><div key={item.label} className="rounded-xl bg-[var(--cxa-mist)]/45 p-3 text-center"><b className="text-xl font-bold tabular-nums text-[var(--cxa-indigo)]">{item.count}</b><p className="text-xs mt-1">{item.label}</p></div>)}</div></section>
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
@@ -299,6 +303,12 @@ export function AdminFeedbackPage() {
           </span>
         </div>
 
+        <div className="p-4 sm:px-6 space-y-2 border-b border-[var(--cxa-line)]"><div className="grid grid-cols-2 lg:grid-cols-4 gap-2">{[
+          {label:'استجابات التقييم',value:renewal.totalResponses},
+          {label:'متوسط الرضا / 5',value:renewal.totalResponses?renewal.averageSatisfaction:'—'},
+          {label:'يميلون للتجديد',value:renewal.totalResponses?Math.round(renewal.definitelyOrLikelyRenew/renewal.totalResponses*100)+'%':'—'},
+          {label:'مترددون أو لا ينوون التجديد',value:renewal.unsureOrNotRenewing},
+        ].map(item=><div key={item.label} className="rounded-xl bg-[var(--cxa-mist)]/45 p-3 text-center"><b className="block text-xl font-bold tabular-nums text-[var(--cxa-indigo)]">{item.value}</b><span className="text-xs">{item.label}</span></div>)}</div><p className="text-xs text-[var(--cxa-slate)]">النسبة من المستجيبين فقط. نية التجديد ليست تجديدًا فعليًا.</p></div>
         {db.renewalFeedbacks.length === 0 ? (
           <p className="p-8 text-center text-sm text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
             لم تُسجل تقييمات تجديد حتى الآن.

@@ -25,7 +25,12 @@ export function AdminGamificationPage() {
     return map;
   });
 
+  const [eventFilter,setEventFilter]=useState('all');
+  const [attendanceFilter,setAttendanceFilter]=useState('all');
   const activeRegistrations = db.registrations.filter((r) => r.status === 'registered');
+  const eventRegistrations=activeRegistrations.filter(r=>eventFilter==='all'||r.opportunityId===eventFilter);
+  const verifiedCount=eventRegistrations.filter(r=>db.attendanceRecords.some(a=>a.registrationId===r.id&&a.verified)).length;
+  const visibleRegistrations=eventRegistrations.filter(r=>attendanceFilter==='all'||(attendanceFilter==='verified')===db.attendanceRecords.some(a=>a.registrationId===r.id&&a.verified));
 
   const isRegistrationVerified = (registrationId: string) =>
     db.attendanceRecords.some((a) => a.registrationId === registrationId && a.verified);
@@ -56,10 +61,17 @@ export function AdminGamificationPage() {
             </h3>
           </div>
           <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
-            {activeRegistrations.length} تسجيل نشط
+            {visibleRegistrations.length} تسجيل معروض
           </span>
         </div>
 
+        <div className="px-4 sm:px-6 py-4 border-b border-[var(--cxa-line)] space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-3">
+            <label className="block text-xs font-bold">الفعالية<PortalSelect className="mt-1" value={eventFilter} onChange={e=>setEventFilter(e.target.value)}><option value="all">جميع الفعاليات</option>{db.opportunities.filter(o=>o.status==='published'||activeRegistrations.some(r=>r.opportunityId===o.id)).map(o=><option key={o.id} value={o.id}>{o.title} · {o.date}</option>)}</PortalSelect></label>
+            <label className="block text-xs font-bold">حالة الحضور<PortalSelect className="mt-1" value={attendanceFilter} onChange={e=>setAttendanceFilter(e.target.value)}><option value="all">جميع الحالات</option><option value="pending">بانتظار الاعتماد</option><option value="verified">حضور معتمد</option></PortalSelect></label>
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-center">{[{label:'المسجلون',value:eventRegistrations.length},{label:'الحضور المعتمد',value:verifiedCount},{label:'بانتظار الاعتماد',value:eventRegistrations.length-verifiedCount}].map(item=><div key={item.label} className="rounded-xl bg-[var(--cxa-mist)]/45 py-3 px-2"><b className="block text-xl tabular-nums text-[var(--cxa-indigo)]">{item.value}</b><span className="text-xs">{item.label}</span></div>)}</div>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-right text-sm">
             <thead className="bg-[var(--cxa-white)] dark:bg-[var(--cxa-ink)] border-b border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
@@ -72,7 +84,8 @@ export function AdminGamificationPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--cxa-ink-text)]/8 dark:divide-[var(--cxa-gold)]/10">
-              {activeRegistrations.map((reg) => {
+              {visibleRegistrations.length===0&&<tr><td colSpan={5} className="p-7 text-center text-sm text-[var(--cxa-slate)]">لا توجد تسجيلات تطابق الفلاتر المحددة.</td></tr>}
+              {visibleRegistrations.map((reg) => {
                 const member = db.members.find((m) => m.id === reg.memberId);
                 const opp = db.opportunities.find((o) => o.id === reg.opportunityId);
                 const verified = isRegistrationVerified(reg.id);

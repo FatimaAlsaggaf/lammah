@@ -196,6 +196,7 @@ export function RadialRingProgress({
   toColor = 'var(--cxa-indigo)',
   label,
   sublabel,
+  sublabelClassName = 'text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)]',
   labelClassName = 'text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]',
 }: {
   percent: number;
@@ -207,6 +208,7 @@ export function RadialRingProgress({
   toColor?: string;
   label?: React.ReactNode;
   sublabel?: string;
+  sublabelClassName?: string;
   labelClassName?: string;
 }) {
   const prefersReduced = useReducedMotion();
@@ -267,7 +269,7 @@ export function RadialRingProgress({
             </span>
           )}
           {sublabel && (
-            <span className="text-[10px] text-[var(--cxa-slate)] dark:text-[var(--cxa-lavender)] mt-0.5 leading-none">{sublabel}</span>
+            <span className={`text-[10px] mt-0.5 leading-none ${sublabelClassName}`}>{sublabel}</span>
           )}
         </div>
       )}

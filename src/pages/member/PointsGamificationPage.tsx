@@ -72,7 +72,7 @@ export function PointsGamificationPage() {
             <div className="flex flex-wrap items-baseline gap-3">
               <h2 className="text-2xl sm:text-3xl font-bold">
                 رصيدك الموثق:{' '}
-                <span className="font-mono text-[var(--cxa-indigo)]">
+                <span className="font-mono text-white font-extrabold tabular-nums">
                   <AnimatedCounter value={totalPoints} />
                 </span>{' '}
                 نقطة
@@ -83,7 +83,7 @@ export function PointsGamificationPage() {
                     initial={{ opacity: 0, y: 8, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8 }}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[var(--cxa-amber-text)]"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#F4E8CF]"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>+{recentDelta} نقطة جديدة</span>
@@ -110,14 +110,15 @@ export function PointsGamificationPage() {
                 strokeWidth={7}
                 trackColor="rgba(255,230,208,0.16)"
                 gradientId="gamificationCrestRing"
-                fromColor="var(--cxa-indigo)"
-                toColor="var(--cxa-amber-text)"
+                fromColor="#F4E8CF"
+                toColor="#FFFFFF"
                 label={`${
                   currentTier.nextTierPoints
                     ? Math.min(100, Math.round((totalPoints / currentTier.nextTierPoints) * 100))
                     : 100
                 }%`}
                 sublabel="للمستوى التالي"
+                sublabelClassName="text-[#F4E8CF]"
                 labelClassName="text-base font-bold text-[var(--cxa-white)]"
               />
               <div className="min-w-0 space-y-1.5">
