@@ -34,7 +34,10 @@ const getNotAllowed = await chat(request('api/agent/chat', {}, 'GET'));
 assert.equal(getNotAllowed.status, 405);
 
 const admin = await discover(request('api/agent/discover-needs', { db }));
-assert.equal(admin.status, 503);
+assert.equal(admin.status, 200);
+const discovered = await admin.json();
+assert.match(discovered.reply, /التحليل بالقواعد/);
+assert.ok(discovered.updatedDb.initiativeProposals.length >= db.initiativeProposals.length);
 
 const feedback = await summarize(request('api/agent/summarize-feedback', { db }));
 assert.ok([400, 503].includes(feedback.status));
