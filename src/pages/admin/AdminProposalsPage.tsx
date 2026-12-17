@@ -147,7 +147,7 @@ export function AdminProposalsPage() {
     try {
       const res = await requestAdminUnmetNeedsDiscovery(db);
       if (!res.executedTools?.some(tool => tool.name === 'analyzeUnmetNeeds')) {
-        throw new Error('لم يُكمل الوكيل خطوة تحليل الاحتياجات؛ أعيدي تشغيل الفحص.');
+        throw new Error('لم يكتمل التحليل. جرّب مرة أخرى.');
       }
       const previous = new Set(db.initiativeProposals.map(proposal => proposal.id));
       const added = res.updatedDb.initiativeProposals.filter(proposal => !previous.has(proposal.id)).length;
@@ -156,7 +156,7 @@ export function AdminProposalsPage() {
         proposal.status === 'new' || proposal.status === 'under_review').length;
       commitDb(res.updatedDb);
       setDiscoverySummary({ members: res.updatedDb.members.length, gaps, added, pending });
-      showToast((res.reply.startsWith('التحليل بالقواعد') ? 'تحليل بالقواعد: ' : '') + (added ? 'اكتمل التحليل وأضيفت مقترحات للمراجعة.' : 'اكتمل التحليل دون تكرار المقترحات.'));
+      showToast(added ? 'أضيفت مقترحات جديدة للمراجعة.' : 'لا توجد مقترحات جديدة.');
     } catch (err) {
       setDiscoveryError(
         err instanceof Error ? err.message : 'تعذر تشغيل التحليل الذكي حاليًا.'
@@ -187,7 +187,7 @@ export function AdminProposalsPage() {
                 مقترحات المبادرات
               </h2>
               <p className="text-xs sm:text-sm text-[var(--cxa-lavender)] mt-1.5 leading-relaxed">
-                لمّاح يكتشف الاحتياجات المشتركة ويقترح المبادرات؛ القرار النهائي بيد إدارة الجمعية.
+                اكتشف ما يحتاجه الأعضاء وحوّله إلى مبادرات.
               </p>
             </div>
           </div>
@@ -206,7 +206,7 @@ export function AdminProposalsPage() {
               <Sparkles className="w-4 h-4" />
             )}
             <span>
-              {discovering ? 'جاري تحليل الاحتياجات...' : 'تحليل احتياجات الأعضاء'}
+              {discovering ? 'جاري تحليل الاحتياجات...' : 'تحليل الاحتياجات'}
             </span>
           </motion.button>
         </div>
@@ -231,7 +231,7 @@ export function AdminProposalsPage() {
       </section>
 
       {discovering && (
-        <ThinkingSkeleton label="لمّاح يحلّل اهتمامات الأعضاء ويتحقق من وجود مقترحات سابقة..." />
+        <ThinkingSkeleton label="لمّاح يبحث عن احتياجات الأعضاء…" />
       )}
 
       {discoveryError && (
@@ -252,16 +252,16 @@ export function AdminProposalsPage() {
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-6 w-6 text-[var(--cxa-indigo)]" />
               <div>
-                <h3 className="text-base font-bold text-[var(--cxa-indigo)]">اكتمل فحص الاحتياجات</h3>
-                <p className="text-xs text-[var(--cxa-slate)]">ملخص الاحتياجات</p>
+                <h3 className="text-base font-bold text-[var(--cxa-indigo)]">نتائج التحليل</h3>
+                
               </div>
             </div>
             <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[var(--cxa-indigo)]">القرار بيد الإدارة</span>
           </div>
           <div className="grid grid-cols-3 gap-2 px-4 py-5 sm:gap-4 sm:px-6">
             {[
-              { label: 'عضو شمله التحليل', value: discoverySummary.members },
-              { label: 'احتياج غير ملبّى', value: discoverySummary.gaps },
+              { label: 'عضو تمت مراجعته', value: discoverySummary.members },
+              { label: 'احتياج دون فرصة', value: discoverySummary.gaps },
               { label: 'مقترح جديد', value: discoverySummary.added },
             ].map(item => (
               <div key={item.label} className="rounded-[var(--cxa-radius-md)] bg-[var(--cxa-paper)] p-3 text-center">
@@ -273,10 +273,10 @@ export function AdminProposalsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cxa-line)] px-5 py-4 sm:px-6">
             <p className="max-w-xl text-sm leading-relaxed text-[var(--cxa-ink-text)]">
               {discoverySummary.added > 0
-                ? 'تم إنشاء مقترحات جديدة؛ راجعي تفاصيلها ثم اختاري الإجراء المناسب.'
+                ? 'مقترحات جديدة جاهزة للمراجعة.'
                 : discoverySummary.pending > 0
-                  ? 'لا توجد مقترحات جديدة؛ المقترحات الحالية تحتاج قرار الإدارة.'
-                  : 'اكتمل التحليل؛ لا توجد مقترحات تنتظر قرارًا حاليًا.'}
+                  ? 'لا جديد. توجد مقترحات بانتظار قرارك.'
+                  : 'لا توجد مقترحات بانتظار المراجعة.'}
             </p>
             {discoverySummary.pending > 0 && (
               <button type="button"
@@ -436,7 +436,7 @@ export function AdminProposalsPage() {
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span className="text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] inline-flex items-center gap-1">
                             <Users className="w-3.5 h-3.5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />
-                            <span>حجم الطلب المرصود</span>
+                            <span>الأعضاء المهتمون</span>
                           </span>
                           <span className="font-mono font-bold text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)] tabular-nums">
                             {proposal.interestedMemberCount} / {totalMembers}
@@ -449,7 +449,7 @@ export function AdminProposalsPage() {
                           fillClass="bg-gradient-to-l from-[var(--cxa-indigo)] to-[var(--cxa-indigo)]"
                         />
                         <p className="text-[11px] text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
-                          يمثل {demandPercent}% من الأعضاء
+                          {demandPercent}% من إجمالي الأعضاء
                         </p>
                       </div>
                     </div>

@@ -14,10 +14,15 @@ import {
   ShieldCheck,
   Sparkles,
   Wrench,
+  ExternalLink,
+  Mail,
+  Award,
+  CreditCard,
   XCircle,
 } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { sendAgentChatMessage } from '../../services/agentClient';
+import { parseAgentReply } from '../../services/agentReply';
 import { OFFICIAL_MEMBERSHIP_SOURCE } from '../../services/associationKnowledge';
 import type { AgentChatMessage } from '../../types/domain';
 import {
@@ -37,39 +42,10 @@ interface ScenarioCard {
 }
 
 const SCENARIO_CARDS: ScenarioCard[] = [
-  {
-    id: 'propose-ai',
-    title: 'اكتشف فجوة واقترح ورشة ذكاء اصطناعي',
-    subtitle: 'يبحث لمّاح في الفرص المتاحة ويرفع مقترح مبادرة للإدارة عند عدم توفرها',
-    prompt:
-      'أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل، هل توجد ورشة مناسبة؟ وإذا لم توجد اقترحها للإدارة.',
-    icon: Lightbulb,
-    accentClass: 'bg-[var(--cxa-mist)]/80 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-amber-text)]',
-  },
-  {
-    id: 'recommend-goals',
-    title: 'حلّل أهدافي ورشّح لي أنسب 3 فرص',
-    subtitle: 'يقرأ أهدافك النشطة ويطابقها مع الفعاليات المنشورة مع توضيح السبب',
-    prompt: 'حلّل أهدافي الحالية ورشّح لي أنسب 3 فرص متاحة مع سبب كل ترشيح.',
-    icon: Compass,
-    accentClass: 'bg-[var(--cxa-indigo)]/12 dark:bg-[var(--cxa-indigo)]/25 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]',
-  },
-  {
-    id: 'register-consent',
-    title: 'جهّز طلب تسجيل بموافقة صريحة',
-    subtitle: 'يجهّز طلب تسجيل في الديوانية، ولا ينفّذه إلا بعد موافقتك',
-    prompt: 'أريد التسجيل في ديوانية قادة تجربة العميل، جهّز لي طلب التسجيل بعد موافقتي.',
-    icon: ShieldCheck,
-    accentClass: 'bg-[var(--cxa-indigo)]/12 dark:bg-[var(--cxa-indigo)]/20 text-[var(--cxa-indigo)]',
-  },
-  {
-    id: 'unmet-needs',
-    title: 'ما أبرز الاحتياجات غير الملباة حاليًا؟',
-    subtitle: 'يحلّل الاهتمامات المشتركة لأعضاء الجمعية ويكشف الفجوات غير المغطاة',
-    prompt: 'ما هي أبرز الاحتياجات غير الملباة لدى أعضاء الجمعية حاليًا؟',
-    icon: Sparkles,
-    accentClass: 'bg-[var(--cxa-mist)] dark:bg-[var(--cxa-ink)] text-[var(--cxa-ink-text)] dark:text-[var(--cxa-gold)]',
-  },
+ {id:'membership',title:'وش الفرق بين منتسب وسفير؟',subtitle:'تعرّف على المزايا والرسوم',prompt:'وش الفرق بين منتسب وسفير؟',icon:CreditCard,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
+ {id:'recommend-goals',title:'وش الفرص اللي تناسبني؟',subtitle:'ترشيحات حسب أهدافك واهتماماتك',prompt:'وش الفرص اللي تناسبني؟',icon:Compass,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
+ {id:'points',title:'كم نقاطي؟',subtitle:'تابع رصيد مشاركتك',prompt:'كم نقاطي؟',icon:Award,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
+ {id:'propose-ai',title:'أقترح ورشة جديدة',subtitle:'شارك اهتمامك بالذكاء الاصطناعي',prompt:'أرغب في تعلم تطبيقات الذكاء الاصطناعي في تجربة العميل، هل توجد ورشة مناسبة؟ وإذا لم توجد اقترحها للإدارة.',icon:Lightbulb,accentClass:'bg-[var(--cxa-mist)] text-[var(--cxa-indigo)]'},
 ];
 
 function renderFormattedText(text: string): React.ReactNode {
@@ -94,6 +70,12 @@ function renderFormattedText(text: string): React.ReactNode {
   });
 }
 
+function AgentReply({content}:{content:string}){
+ const p=parseAgentReply(content);
+ const actions=[...(p.membership?[{label:'استكشف العضويات',href:OFFICIAL_MEMBERSHIP_SOURCE,Icon:ExternalLink}]:p.site?[{label:'موقع الجمعية',href:'https://cxa.sa/',Icon:ExternalLink}]:[]),...(p.contact?[{label:'تواصل مع الجمعية',href:'mailto:pr@cxa.sa',Icon:Mail}]:[])];
+ return <div className="space-y-2.5 whitespace-normal">{p.text.split(/\n/).filter(s=>s.trim()).map((line,i)=>line.startsWith('• ')?<div key={i} className="flex gap-2 items-start"><span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cxa-indigo)]"/><p className="min-w-0 leading-7">{renderFormattedText(line.slice(2))}</p></div>:<p key={i} className="leading-7">{renderFormattedText(line.replace(/^#{1,4}\s+/,''))}</p>)}
+ {actions.length>0&&<div className="flex flex-wrap gap-2 border-t border-[var(--cxa-line)] pt-3">{actions.map(({href,label,Icon})=><a key={href} href={href} target={href.startsWith('https:')?'_blank':undefined} rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[var(--cxa-line)] bg-white px-3 py-2 text-xs font-semibold text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]"><Icon className="h-4 w-4"/>{label}</a>)}</div>}</div>
+}
 export function AgentChatPage() {
   const {
     db,
@@ -300,17 +282,7 @@ export function AgentChatPage() {
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" disabled={loading}
-              onClick={() => handleSend('وش الفرق بين عضوية منتسب وعضوية سفير في الجمعية؟ اذكر المزايا والرسوم المنشورة مع المصدر.')}
-              className="min-h-10 rounded-full border border-[var(--cxa-indigo)]/20 bg-[var(--cxa-mist)]/55 px-4 text-xs font-semibold text-[var(--cxa-indigo)] transition-colors hover:bg-[var(--cxa-mist)]">
-              وش الفرق بين منتسب وسفير؟
-            </button>
-            <a href={OFFICIAL_MEMBERSHIP_SOURCE} target="_blank" rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center rounded-full px-3 text-xs text-[var(--cxa-slate)] underline underline-offset-4 hover:text-[var(--cxa-indigo)]">
-              العضويات في موقع الجمعية ↗
-            </a>
-          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">{['متى تنتهي عضويتي؟','كيف أقيم فعالية حضرتها؟','كيف أتواصل مع الجمعية؟'].map(q=><button key={q} type="button" disabled={loading} onClick={()=>handleSend(q)} className="min-h-9 rounded-full border border-[var(--cxa-line)] bg-white px-3 text-xs text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)]">{q}</button>)}</div>
         </div>
 
         {/* Sleek Floating Prompt Composer + Governance Footnote */}
@@ -430,7 +402,7 @@ export function AgentChatPage() {
                   className={`flex flex-col ${isUser ? 'items-start' : 'items-end'}`}
                 >
                   <span className="text-[11px] font-medium text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mb-1.5 px-1">
-                    {isUser ? activeMember.fullName : 'وكيل لمّاح الذكي'}
+                    {isUser ? activeMember.fullName : 'لمّاح'}
                   </span>
                   <div
                     className={`max-w-[94%] sm:max-w-[84%] rounded-[var(--cxa-radius-md)] px-4 sm:px-5 py-3.5 text-sm leading-relaxed whitespace-pre-line ${
@@ -439,14 +411,14 @@ export function AgentChatPage() {
                         : 'bg-[var(--cxa-mist)]/35 dark:bg-[var(--cxa-ink)] border border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]'
                     }`}
                   >
-                    {renderFormattedText(msg.content)}
+                    {isUser?msg.content:<AgentReply content={msg.content}/>}
 
                     {/* Interactive In-Chat Opportunity Recommendation Cards */}
                     {!isUser && recommendedOpps.length > 0 && (
                       <div className="mt-4 pt-3.5 border-t border-[var(--cxa-ink-text)]/10 dark:border-[var(--cxa-gold)]/12 space-y-2.5">
                         <p className="text-xs font-semibold text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)] flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5 shrink-0 text-[var(--cxa-amber-text)]" />
-                          <span>الفرص المرشّحة المرتبطة برد الوكيل:</span>
+                          <span>فرص تناسبك</span>
                         </p>
                         <div className="space-y-2.5">
                           {recommendedOpps.map((opp) => {
@@ -614,7 +586,7 @@ export function AgentChatPage() {
             >
               <AlertCircle className="w-5 h-5 text-[var(--cxa-amber-text)] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold">تعذر إكمال طلب الوكيل الذكي</p>
+                <p className="font-semibold">تعذر إكمال الطلب</p>
                 <p className="text-xs mt-1 leading-relaxed">{errorMsg}</p>
               </div>
             </div>

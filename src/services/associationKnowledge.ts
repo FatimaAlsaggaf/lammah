@@ -45,7 +45,7 @@ export const ASSOCIATION_KNOWLEDGE: AssociationArticle[] = [
   {
     "id": "fees",
     "title": "فئات العضوية الفردية ورسومها",
-    "answer": "يظهر على موقع الجمعية: منتسب 250 ر.س سنويًا، سفير 750 ر.س سنويًا، وداعم 100,000 ر.س سنويًا. يجب التأكد من الرسوم النهائية في الطلب الرسمي؛ وثيقة أقدم ذكرت 700 ريال لسفير.",
+    "answer": "يظهر على موقع الجمعية: منتسب 250 ر.س سنويًا، سفير 750 ر.س سنويًا، وداعم 100,000 ر.س سنويًا. راجع الرسوم عند التقديم الرسمي.",
     "tags": [
       "عضوية",
       "اشتراك",
@@ -318,9 +318,10 @@ export function lookupAssociationKnowledge(query:string){
   const articles=searchAssociationKnowledge(query);
   return {
     found:articles.length>0,
-    articles,
+    articles:articles.map(({sourceUrl,...a})=>({...a,...(sourceUrl.startsWith('https://cxa.sa/')?{sourceUrl}:{} )})),
+    publicChannels:{website:'https://cxa.sa/',membership:OFFICIAL_MEMBERSHIP_SOURCE,email:ASSOCIATION_SUPPORT_EMAIL},
     guidance:articles.length
-      ? 'استخدم فقط المعلومات في المصادر، واذكر روابطها. لا تدع تنفيذ أي إجراء في نظام الجمعية.'
-      : 'لا يوجد مصدر معتمد يجيب عن السؤال في مكتبة لمّاح. لا تخمن، ووجه العضو إلى pr@cxa.sa أو https://cxa.sa/.'
+      ? 'استخدم المعلومات الموثقة فقط. اعرض صفحة العضويات للمزايا والأسعار أو قناة التواصل الرسمية للإجراءات التي تحتاج مراجعة. لا تعرض روابط المستندات الداخلية أو تدع تنفيذ إجراء خارجي.'
+      : 'لا تتوفر إجابة مؤكدة. اعتذر بلطف ووجّه العضو إلى القنوات الرسمية للجمعية دون تخمين.'
   };
 }

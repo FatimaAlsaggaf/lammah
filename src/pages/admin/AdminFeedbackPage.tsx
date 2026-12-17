@@ -140,7 +140,7 @@ export function AdminFeedbackPage() {
               </h3>
             </div>
             <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] tabular-nums">
-              بناءً على {summary.totalNotesAnalyzed} ملاحظة ·{' '}
+              عدد الملاحظات: {summary.totalNotesAnalyzed} ·{' '}
               {new Date(summary.generatedAt).toLocaleTimeString('ar-SA', {
                 hour: '2-digit',
                 minute: '2-digit',

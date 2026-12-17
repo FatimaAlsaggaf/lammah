@@ -23,7 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { type AdminRoute, type MemberRoute, useLammah } from '../context/LammahContext';
-import { LAMMAH_EASE, LAMMAH_SPRING } from './motion/LammahMotion';
+import { LAMMAH_EASE, LAMMAH_SPRING, LammahOrb } from './motion/LammahMotion';
 import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
 import { AssociationLogo } from './AssociationLogo';
@@ -39,6 +39,8 @@ interface NavItem<T extends string> {
 export function LammahLogoMark({ light = false }: { light?: boolean }) {
   return <BrandLogo onDark={light} />;
 }
+
+function AgentNavIcon({className=''}:{className?:string}){return <span className={'inline-flex items-center justify-center '+className}><span className="scale-[.61]"><LammahOrb size="sm"/></span></span>}
 
 export function LayoutShell({ children, onReturnToLanding }: { children: React.ReactNode; onReturnToLanding?: () => void }) {
   const {
@@ -84,7 +86,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
 
   const memberNav: NavItem<MemberRoute>[] = [
     { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: LayoutDashboard },
-    { id: 'agent', label: 'وكيل لمّاح الذكي', shortLabel: 'لمّاح', icon: Bot },
+    { id: 'agent', label: 'وكيل لمّاح الذكي', shortLabel: 'لمّاح', icon: AgentNavIcon },
     { id: 'opportunities', label: 'الفرص والفعاليات', shortLabel: 'الفرص', icon: Compass },
     { id: 'points', label: 'نقاط المشاركة', shortLabel: 'النقاط', icon: Award },
     { id: 'notes', label: 'لوحة الملاحظات', shortLabel: 'ملاحظات', icon: StickyNote },

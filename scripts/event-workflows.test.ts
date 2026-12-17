@@ -54,3 +54,14 @@ test('event quality accepts verified member attendance and guest self-report sep
  assert.ok(relatedAttendanceCount(db,db.memberGoals[0])>=0);
  }finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else Reflect.deleteProperty(globalThis,'localStorage');}
 });
+
+test('membership comparison and support replies expose official public channels only',()=>{
+ const db=structuredClone(INITIAL_DEMO_DATABASE);
+ const r=directAnswer(db,db.activeMemberId,'وش الفرق بين منتسب وسفير؟');
+ assert.ok(r);assert.match(r.reply,/250/);assert.match(r.reply,/750/);
+ assert.match(r.reply,/https:\/\/cxa\.sa\/membership/);
+ assert.doesNotMatch(r.reply,/drive\.google|ترقية/);
+ const support=directAnswer(db,db.activeMemberId,'هل اقدر استرداد رسوم العضوية؟');
+ assert.match(support?.reply||'',/mailto:pr@cxa\.sa/);
+ assert.match(directAnswer(db,db.activeMemberId,'كيف أقيم فعالية حضرتها؟')?.reply||'',/اعتماد حضورك/);
+});
