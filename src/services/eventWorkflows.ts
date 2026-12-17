@@ -6,7 +6,7 @@ const KEY='lammah_event_workflows_v1';
 interface Workflows { guests:GuestRegistration[]; posts:SocialDraft[]; guestEventIds:string[] }
 export function readWorkflows():Workflows {
  try {const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&Array.isArray(raw.guests)&&Array.isArray(raw.posts)&&Array.isArray(raw.guestEventIds))return raw;}catch{}
- return {guests:[],posts:[],guestEventIds:[]};
+ return {guests:[],posts:[],guestEventIds:['opp-2','opp-5']};
 }
 export function writeWorkflows(next:Workflows){localStorage.setItem(KEY,JSON.stringify(next));}
 export function setGuestAccess(eventId:string,enabled:boolean){const w=readWorkflows();writeWorkflows({...w,guestEventIds:enabled?[...new Set([...w.guestEventIds,eventId])]:w.guestEventIds.filter(id=>id!==eventId)});}
