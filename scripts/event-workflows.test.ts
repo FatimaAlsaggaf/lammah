@@ -1,3 +1,4 @@
+import {parseAgentReply,publicAgentReply} from '../src/services/agentReply';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {INITIAL_DEMO_DATABASE} from '../src/data/seed';
@@ -64,4 +65,14 @@ test('membership comparison and support replies expose official public channels 
  const support=directAnswer(db,db.activeMemberId,'هل اقدر استرداد رسوم العضوية؟');
  assert.match(support?.reply||'',/mailto:pr@cxa\.sa/);
  assert.match(directAnswer(db,db.activeMemberId,'كيف أقيم فعالية حضرتها؟')?.reply||'',/اعتماد حضورك/);
+});
+
+test('public reply formatting preserves headings and hides internal and malformed source URLs',()=>{
+ const raw='**عضوية منتسب**\n• البطاقة\n• المصدر: [[https://cxa.sa/membership](https://cxa.sa/membership)](https://cxa.sa/membership)\n\nتتم المراجعة لدى الجمعية. (المصدر: [سياسة الترقية](https://drive.google.com/file/d/internal/view))';
+ const safe=publicAgentReply(raw);const ui=parseAgentReply(safe);
+ assert.doesNotMatch(safe,/drive\.google|internal/);
+ assert.match(ui.text,/\*\*عضوية منتسب\*\*/);
+ assert.match(ui.text,/• البطاقة/);
+ assert.equal(ui.membership,true);assert.equal(ui.contact,true);
+ assert.doesNotMatch(ui.text,/https?:|mailto:|pr@cxa\.sa/);
 });
