@@ -1,3 +1,4 @@
+import { discoverWithRules, fallbackMemberDiscovery } from './fallbackAgent.js';
 import { directAnswer } from './directAnswers.js';
 import type { LammahDatabase } from '../src/types/domain';
 import { runAdminFeedbackSummary, runAdminUnmetNeedsDiscovery, runLammahAgentChat } from './agent.js';
@@ -105,7 +106,10 @@ export async function chat(request: Request): Promise<Response> {
     if (direct) return json(direct);
   }
   const missing = configurationCheck();
-  if (missing) return missing;
+  if (missing) {
+    const fallback = actorRole !== 'admin' ? fallbackMemberDiscovery(db, memberId, message.trim()) : null;
+    return fallback ? json(fallback) : missing;
+  }
   try {
     const result = await runLammahAgentChat({
       db,
@@ -115,7 +119,10 @@ export async function chat(request: Request): Promise<Response> {
       message: message.trim(),
     });
     return json(result);
-  } catch (err) { return serviceFailure(err, 'Chat'); }
+  } catch (err) {
+    const fallback = actorRole !== 'admin' ? fallbackMemberDiscovery(db, memberId, message.trim()) : null;
+    return fallback ? json(fallback) : serviceFailure(err, 'Chat');
+  }
 }
 
 export async function summarizeFeedback(request: Request): Promise<Response> {
@@ -139,7 +146,7 @@ export async function discoverNeeds(request: Request): Promise<Response> {
   const payload = await readBody(request);
   if (!payload || !validDb(payload.db)) return error('بيانات النموذج غير صالحة.', 400);
   const missing = configurationCheck();
-  if (missing) return missing;
+  if (missing) return json(discoverWithRules(payload.db));
   try { return json(await runAdminUnmetNeedsDiscovery(payload.db)); }
-  catch (err) { return serviceFailure(err, 'Needs Discovery'); }
+  catch (err) { console.warn('[Discovery] Model unavailable; using rule-based analysis.'); return json(discoverWithRules(payload.db)); }
 }
