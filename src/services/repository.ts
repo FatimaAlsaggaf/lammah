@@ -53,6 +53,7 @@ export class LocalStorageRepository implements ILammahRepository {
         const seeded = structuredClone(INITIAL_DEMO_DATABASE);
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
         window.localStorage.setItem('lammah_sample_notes_revision_2','1');
+        window.localStorage.setItem('lammah_sara_demo_revision_20261218','1');
         return seeded;
       }
       const parsed = JSON.parse(raw) as LammahDatabase;
@@ -66,6 +67,19 @@ export class LocalStorageRepository implements ILammahRepository {
         const additions=INITIAL_DEMO_DATABASE.stickyNotes.filter(n=>['note-1c','note-1d','note-1e'].includes(n.id)&&!migrated.stickyNotes.some(x=>x.id===n.id));
         migrated.stickyNotes=[...migrated.stickyNotes,...additions];
         window.localStorage.setItem(sampleRevision,'1');
+      }
+      // One-time refresh of the fictional Sara rehearsal account only. Keep points,
+      // attendance, notes, registrations, other members and all user-created opportunities.
+      const demoRevision='lammah_sara_demo_revision_20261218';
+      if(!window.localStorage.getItem(demoRevision)){
+        const sara=migrated.members.find(m=>m.id==='mem-1'&&m.email==='sara.demo@lammah.example');
+        if(sara){
+          if(sara.renewalDate==='2026-12-05'){sara.renewalDate='2027-01-05';if(sara.joinedAt==='2025-12-05')sara.joinedAt='2026-01-05';}
+          migrated.contributionRequests=(migrated.contributionRequests??[]).filter(r=>r.memberId!==sara.id);
+          const workshop=migrated.opportunities.find(o=>o.id==='opp-11'&&o.isDemoData&&o.location==='الخبر — مركز الابتكار'&&o.attendanceMode==='هجين');
+          if(workshop){workshop.location='الرياض — مركز الابتكار';workshop.attendanceMode='حضوري';}
+        }
+        window.localStorage.setItem(demoRevision,'1');
       }
       window.localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
       return migrated;

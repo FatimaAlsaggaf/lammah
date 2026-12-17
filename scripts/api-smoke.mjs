@@ -28,6 +28,20 @@ assert.equal(bad.status, 400);
 const noKey = await chat(request('api/agent/chat', payload));
 assert.equal(noKey.status, 200);
 assert.match((await noKey.json()).reply, /الفرص|فرص/);
+// Generic Arabic recommendation must use the deterministic read-only path even without a model.
+const demoDb=structuredClone(db);
+const future=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+demoDb.opportunities=demoDb.opportunities.map(o=>o.id==='opp-11'?{...o,date:future}:o);
+for(const message of ['عطيني الفرص المناسبة','أعطني الفرص المناسبة لي','رشح لي فرص حضورية']){
+  const result=await chat(request('api/agent/chat',{...payload,db:demoDb,message}));
+  assert.equal(result.status,200);
+  const data=await result.json();
+  assert.ok(data.recommendedOpportunityIds?.includes('opp-11'));
+  assert.ok(!data.recommendedOpportunityIds?.includes('opp-1'));
+  assert.ok(!data.recommendedOpportunityIds?.includes('opp-3'));
+  assert.deepEqual(data.updatedDb.registrations,demoDb.registrations);
+  assert.ok(!data.pendingAction);
+}
 const complex = await chat(request('api/agent/chat', {...payload,message:'حلل الاحتياجات المشتركة واقترح مبادرة جديدة'}));
 assert.equal(complex.status,503);
 

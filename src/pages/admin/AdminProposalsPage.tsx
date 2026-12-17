@@ -97,6 +97,8 @@ function AgentProposalsPage() {
     [db]
   );
 
+  const needsWithoutProposal=unmetNeeds.filter(gap=>!gap.existingProposalId);
+  const needsWithProposal=unmetNeeds.length-needsWithoutProposal.length;
   const visibleProposals = useMemo(() => {
     if (statusFilter === 'all') return db.initiativeProposals;
     return db.initiativeProposals.filter((p) => p.status === statusFilter);
@@ -263,9 +265,9 @@ function AgentProposalsPage() {
           </div>
           <div className="grid grid-cols-3 gap-2 px-4 py-5 sm:gap-4 sm:px-6">
             {[
-              { label: 'عضو تمت مراجعته', value: discoverySummary.members },
-              { label: 'احتياج دون فرصة', value: discoverySummary.gaps },
-              { label: 'مقترح جديد', value: discoverySummary.added },
+              { label: 'الأعضاء المشمولون بالتحليل', value: discoverySummary.members },
+              { label: 'احتياجات مشتركة غير مغطاة', value: discoverySummary.gaps },
+              { label: 'مقترحات أضيفت الآن', value: discoverySummary.added },
             ].map(item => (
               <div key={item.label} className="rounded-[var(--cxa-radius-md)] bg-[var(--cxa-paper)] p-3 text-center">
                 <p className="text-2xl font-extrabold tabular-nums text-[var(--cxa-indigo)]">{item.value}</p>
@@ -276,10 +278,12 @@ function AgentProposalsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cxa-line)] px-5 py-4 sm:px-6">
             <p className="max-w-xl text-sm leading-relaxed text-[var(--cxa-ink-text)]">
               {discoverySummary.added > 0
-                ? 'مقترحات جديدة جاهزة للمراجعة.'
-                : discoverySummary.pending > 0
-                  ? 'لا جديد. توجد مقترحات بانتظار قرارك.'
-                  : 'لا توجد مقترحات بانتظار المراجعة.'}
+                ? 'تحوّلت احتياجات مشتركة إلى مقترحات جديدة. راجع التفاصيل أدناه.'
+                : needsWithoutProposal.length > 0
+                  ? 'بعض الاحتياجات لم تُحوّل إلى مقترحات بعد. يمكن إعادة التحليل.'
+                  : needsWithProposal > 0
+                    ? 'الاحتياجات المرصودة مرتبطة بمقترحات سابقة؛ لم يُنشأ أي تكرار.'
+                    : 'لا توجد احتياجات مشتركة غير مغطاة في البيانات الحالية.'}
             </p>
             {discoverySummary.pending > 0 && (
               <button type="button"
@@ -293,18 +297,18 @@ function AgentProposalsPage() {
       )}
 
       {/* Compact Unmet Gaps Strip */}
-      {unmetNeeds.length > 0 && (
+      {needsWithoutProposal.length > 0 && (
         <section className="lammah-card rounded-[var(--cxa-radius-md)] p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-              احتياجات تنتظر مبادرة ({unmetNeeds.length})
+              احتياجات لم يُقترح لها حل ({needsWithoutProposal.length})
             </h3>
             <span className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
-              0 فعاليات منشورة تغطي هذه المجالات
+              اهتمام عضوين أو أكثر · لا توجد فرصة منشورة مطابقة
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {unmetNeeds.map((gap) => (
+            {needsWithoutProposal.map((gap) => (
               <div
                 key={gap.topic}
                 className="flex items-center justify-between gap-3 rounded-[var(--cxa-radius-md)] border border-[var(--cxa-indigo)]/15 bg-[var(--cxa-mist)]/35 p-4"
@@ -318,7 +322,7 @@ function AgentProposalsPage() {
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-[var(--cxa-error-text)] dark:text-[var(--cxa-amber-text)] whitespace-nowrap shrink-0">
-                  {gap.existingProposalId ? 'له مقترح للمراجعة' : 'لم يُقترح بعد'}
+                  لم يُقترح بعد
                 </span>
               </div>
             ))}
@@ -326,6 +330,7 @@ function AgentProposalsPage() {
         </section>
       )}
 
+      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-base font-bold text-[var(--cxa-indigo)]">مقترحات المبادرات</h3><span className="text-xs text-[var(--cxa-slate)]">راجع المقترحات الحالية واتخذ قرارًا قبل النشر</span></div>
       {/* Status Segmented Filter */}
       <div
         role="group"

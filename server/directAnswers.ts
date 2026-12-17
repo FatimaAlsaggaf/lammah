@@ -40,7 +40,19 @@ export function directAnswer(db:LammahDatabase,memberId:string,message:string):A
  if(/^(كيف (احمل|انزل) بطاقه العضويه|كيف احمل بطاقتي|كيف اتواصل مع الجمعيه|ما بريد الجمعيه|بريد الجمعيه|كيف ارقي عضويتي)$/.test(q)){
  const a=searchAssociationKnowledge(message,1)[0];if(a)return answer(a.answer+support,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
  }
- if(/^(ما الفرص التي تناسب اهدافي|وش الفرص اللي تناسبني|رشح لي فرص|اقترح لي فرص|فرص تناسبني)$/.test(q)){
- const rec=recommendOpportunitiesForMember(db,m.id,3);return answer(rec.length?'من الفرص المناسبة لأهدافك:\n'+rec.map(r=>'• '+r.opportunity.title+' — '+r.reasons.join('، ')).join('\n'):'لم أجد فرصة مطابقة حاليًا. يمكنك تحديث اهتماماتك لاكتشاف خيارات أخرى.','recommendOpportunities','مطابقة الأهداف والفرص',rec.map(r=>r.opportunity.id));}
+ // Explicit recommendation intent: read-only and never prepares registration.
+ const recommendationIntent=/^(?:ما الفرص التي تناسب اهدافي|وش الفرص اللي تناسبني|رشح لي فرص|اقترح لي فرص|فرص تناسبني)$/.test(q) ||
+   /^(?:(?:ممكن |لو سمحت )?(?:عطيني|اعطني|اعطيني|ارني|ورني|اعرض|اعرض لي|رشح لي|اقترح لي|ابي|ابغى|اريد|احتاج|وش|ايش|ما|ما هي) )?(?:الفرص|فرص|الفعاليات|فعاليات|الورش|ورش)(?: (?:المناسبه|مناسبه|اللي تناسبني|تناسبني|التي تناسبني|التي تناسب اهدافي|المناسبه لي|حسب اهدافي|حسب اهتماماتي|الجديده|المتاحه|الحضوريه|حضوريه|حضوري|حضوريه في الرياض|حضوريه مناسبه لي|المناسبه لاهدافي|المناسبه لاهتماماتي))*$/.test(q);
+ if(recommendationIntent){
+   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const today=['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');
+   const inPerson=/حضوري/.test(q);
+   const rec=recommendOpportunitiesForMember(db,m.id,db.opportunities.length).filter(r=>{
+     const o=r.opportunity;
+     const seats=db.registrations.filter(x=>x.opportunityId===o.id&&x.status==='registered').length;
+     return !r.isRegistered&&!r.isAttendanceVerified&&o.date>=today&&(!inPerson||o.attendanceMode==='حضوري')&&(!o.capacity||seats<o.capacity);
+   }).slice(0,3);
+   return answer(rec.length?'أكيد يا '+first+'! هذه فرص جديدة تناسب أهدافك واهتماماتك، ولم يسبق لك التسجيل فيها:\n'+rec.map(r=>'• '+r.opportunity.title+' ('+r.opportunity.date+' · '+r.opportunity.attendanceMode+') — '+r.reasons.join('، ')).join('\n')+'\nاختر أي فرصة للاطلاع على تفاصيلها والتسجيل بموافقتك.':'لا توجد فرص جديدة متاحة للتسجيل تناسب هذا الطلب حاليًا. يمكنك استعراض الفرص أو تحديث اهتماماتك.','recommendOpportunities','مطابقة الأهداف والفرص',rec.map(r=>r.opportunity.id));
+ }
  return null;
 }
