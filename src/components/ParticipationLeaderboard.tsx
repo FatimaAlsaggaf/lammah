@@ -28,11 +28,11 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
   const visible = member ? isLeaderboardVisible(member) : false;
   const ownRank = ranking.find((entry) => entry.memberId === activeMemberId);
   const podium = [ranking[1], ranking[0], ranking[2]].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-  const heights = { 1: 142, 2: 101, 3: 76 } as const;
+  const heights = { 1: 118, 2: 82, 3: 64 } as const;
 
   return (
     <section aria-labelledby="participation-leaderboard-heading" className="lammah-insight-card lammah-leaderboard overflow-hidden rounded-[24px]">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--cxa-line)] bg-[#F6F1E8] px-5 py-5 sm:px-7">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--cxa-line)] bg-[var(--cxa-mist)]/55 px-5 py-4 sm:px-6">
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2 text-[var(--cxa-indigo)]">
             <Trophy size={18} aria-hidden="true" />
@@ -65,7 +65,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
         </div>
       ) : (
         <>
-          <div className="lammah-podium-stage mx-auto flex max-w-[580px] items-end justify-center gap-3 px-4 pb-4 pt-9 sm:gap-6 sm:px-8 sm:pt-10" aria-label="المراكز الثلاثة الأولى">
+          <div className="lammah-podium-stage mx-auto flex max-w-[580px] items-end justify-center gap-2 px-3 pb-0 pt-7 sm:gap-4 sm:px-8 sm:pt-8" aria-label="المراكز الثلاثة الأولى">
             {podium.map((entry) => {
               const originalIndex = ranking.indexOf(entry);
               const slot = originalIndex === 0 ? 1 : originalIndex === 1 ? 0 : 2;
@@ -79,7 +79,7 @@ export function ParticipationLeaderboard({ db, activeMemberId, onVisibilityChang
                     initial={reducedMotion ? false : { opacity: 0, y: 16, scale: .91 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ type: 'spring', stiffness: 230, damping: 21, delay: delay + 0.36 }}
-                    className={winner?"relative mb-2 lammah-winner-avatar":"relative mb-2"}
+                    className="relative mb-2"
                   >
                     <MemberAvatar memberId={entry.memberId} size={winner ? 'lg' : 'md'} className="!rounded-full !ring-[3px] !ring-white" />
                     {winner && <Crown aria-hidden="true" className="absolute -left-2 -top-2 h-6 w-6 -rotate-12 rounded-full bg-white p-1 text-[#A66E45] shadow-sm" />}

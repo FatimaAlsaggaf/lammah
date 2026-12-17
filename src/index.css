@@ -446,3 +446,35 @@ input:is([type=date],[type=datetime-local],[type=time])::-webkit-calendar-picker
 .lammah-confirm-date{min-height:44px;flex:1 1 100%;border-radius:12px;background:var(--cxa-indigo);color:#fff;font-weight:700;font-size:14px}
 @media(max-width:430px){.lammah-date-overlay{align-items:flex-end;padding:8px 8px max(8px,env(safe-area-inset-bottom))}.lammah-date-dialog{width:100%;max-width:350px;max-height:calc(100dvh - 16px)}.lammah-calendar-day{height:32px}.lammah-date-header,.lammah-date-footer{padding:10px 12px}.lammah-date-body{padding:8px 12px 12px}}
 @media(prefers-reduced-motion:reduce){.lammah-date-dialog,.lammah-winner-avatar{animation:none}}
+
+/* Flat, softly colored surfaces and distinct, restrained navigation gestures. */
+.lammah-insight-card{box-shadow:0 5px 20px -16px #302F7240}
+.lammah-insight-card:hover{transform:none;box-shadow:0 5px 20px -16px #302F7240}
+.lammah-member-stat,.lammah-renewal-card,.lammah-renewal-overview,.lammah-gold-button,.lammah-analysis-button{box-shadow:0 3px 12px -9px #302F7240}
+.lammah-kpi-icon,.lammah-renewal-icon,.lammah-analysis-icon{box-shadow:none}
+.lammah-leaderboard .lammah-podium-stage{perspective:none;background:radial-gradient(ellipse 60% 40% at 50% 96%,#E9E6F5,transparent 75%)}
+.lammah-leaderboard .lammah-podium-step{box-shadow:inset 0 1px 0 #ffffffaa,0 3px 12px -10px #302F7240;border:1px solid #ffffff70;border-bottom:0}
+.lammah-leaderboard .lammah-podium-step::before{content:none}
+.lammah-leaderboard .lammah-podium-first{background:linear-gradient(172deg,#E9DABF,#F4EADB);color:var(--cxa-ink)}
+.lammah-leaderboard .lammah-podium-second{background:linear-gradient(172deg,#D8D5EF,#EEEDF7);color:var(--cxa-indigo)}
+.lammah-leaderboard .lammah-podium-third{background:linear-gradient(172deg,#E8CDBB,#F6E9DE);color:#76513A}
+.lammah-sidebar-link .lammah-sidebar-icon svg,.lammah-mobile-tab svg{transform-origin:center}
+.lammah-compass-needle{transform-box:fill-box;transform-origin:center}
+.lammah-sidebar-link[data-nav-item=dashboard] .lammah-compass,.lammah-sidebar-link[data-nav-item=dashboard]:hover .lammah-compass{transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .lammah-sidebar-link[data-nav-item=dashboard]:is(:hover,:focus-visible) .lammah-compass-needle,.lammah-sidebar-link[data-nav-item=dashboard][aria-current=page] .lammah-compass-needle,.lammah-mobile-tab[data-nav-item=dashboard][aria-current=page] .lammah-compass-needle{animation:cxa-needle .85s cubic-bezier(.22,.7,.25,1)}
+ .lammah-sidebar-link[data-nav-item=overview]:is(:hover,:focus-visible,[aria-current=page]) svg,.lammah-mobile-tab[data-nav-item=overview][aria-current=page] svg{animation:cxa-tiles .55s ease}
+ .lammah-sidebar-link[data-nav-item=opportunities]:is(:hover,:focus-visible,[aria-current=page]) svg,.lammah-mobile-tab[data-nav-item=opportunities][aria-current=page] svg{animation:cxa-calendar .55s ease}
+ .lammah-sidebar-link:is([data-nav-item=points],[data-nav-item=gamification]):is(:hover,:focus-visible,[aria-current=page]) svg,.lammah-mobile-tab:is([data-nav-item=points],[data-nav-item=gamification])[aria-current=page] svg{animation:cxa-award .65s ease}
+ .lammah-sidebar-link:is([data-nav-item=notes],[data-nav-item=feedback]):is(:hover,:focus-visible,[aria-current=page]) svg,.lammah-mobile-tab:is([data-nav-item=notes],[data-nav-item=feedback])[aria-current=page] svg{animation:cxa-note .55s ease}
+ .lammah-sidebar-link[data-nav-item=proposals]:is(:hover,:focus-visible,[aria-current=page]) svg,.lammah-mobile-tab[data-nav-item=proposals][aria-current=page] svg{animation:cxa-idea .7s ease}
+ .lammah-sidebar-link[data-nav-item=settings]:is(:hover,:focus-visible,[aria-current=page]) svg{animation:cxa-gear .6s ease}
+ .lammah-sidebar-link[data-nav-item=renewal]:is(:hover,:focus-visible,[aria-current=page]) svg,.lammah-sidebar-link[data-nav-item=profile]:is(:hover,:focus-visible,[aria-current=page]) svg{animation:cxa-calendar .55s ease}
+}
+@keyframes cxa-needle{0%,100%{transform:rotate(0)}35%{transform:rotate(44deg)}72%{transform:rotate(-17deg)}}
+@keyframes cxa-tiles{50%{transform:scale(.9)}}
+@keyframes cxa-calendar{45%{transform:translateY(-2px) rotate(-6deg)}}
+@keyframes cxa-award{40%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(5deg)}}
+@keyframes cxa-note{45%{transform:translateX(-2px) rotate(6deg)}}
+@keyframes cxa-idea{50%{transform:scale(1.12);filter:drop-shadow(0 0 3px #C8A66B)}}
+@keyframes cxa-gear{50%{transform:rotate(28deg)}}

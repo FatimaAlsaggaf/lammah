@@ -84,3 +84,11 @@ test('assistant identity and membership date variants are useful direct response
   assert.ok(r,q);assert.doesNotMatch(r.reply,/تجريبي|لا يمثل حالة عضوية رسمية/);
  }
 });
+
+test('illustrative event quality initialization is idempotent and preserves responses',async()=>{
+ const {initializeSampleEventQuality}=await import('../src/services/eventWorkflows');
+ const data=new Map<string,string>();const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v),removeItem:(k:string)=>data.delete(k)}});
+ try{const db=structuredClone(INITIAL_DEMO_DATABASE);resetEventWorkflows();initializeSampleEventQuality(db);const w=readWorkflows();assert.equal(w.memberFeedback.length,3);assert.equal(w.guests.length,3);assert.equal(w.memberFeedback.reduce((a,b)=>a+b.rating,0)+w.guests.reduce((a,b)=>a+(b.rating??0),0),26);saveMemberEventFeedback(db,'mem-1','opp-1',2,'Updated');initializeSampleEventQuality(db);assert.equal(readWorkflows().memberFeedback.find(f=>f.memberId==='mem-1')?.rating,2);assert.equal(readWorkflows().guests.length,3);}
+ finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else Reflect.deleteProperty(globalThis,'localStorage');}
+});

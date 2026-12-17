@@ -1,4 +1,4 @@
-import { resetEventWorkflows } from '../services/eventWorkflows';
+import { resetEventWorkflows, initializeSampleEventQuality } from '../services/eventWorkflows';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type {
   AgentChatMessage,
@@ -131,7 +131,7 @@ const INITIAL_ASSISTANT_MESSAGE: AgentChatMessage = {
 };
 
 export function LammahProvider({ children }: { children: React.ReactNode }) {
-  const [db, setDb] = useState<LammahDatabase>(() => lammahRepository.load());
+  const [db, setDb] = useState<LammahDatabase>(() => {const loaded=lammahRepository.load();try{initializeSampleEventQuality(loaded)}catch{}return loaded;});
   const [role, setRoleState] = useState<UserRole>(() => {
     if (typeof window === 'undefined') return 'member';
     if (new URLSearchParams(window.location.search).get('journey') === '1') return 'member';
@@ -404,7 +404,7 @@ export function LammahProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resetAllDemoData = useCallback(() => {
-    const fresh = lammahRepository.reset(); resetEventWorkflows();
+    const fresh = lammahRepository.reset(); resetEventWorkflows(); initializeSampleEventQuality(fresh);
     setDb(fresh);
     setChatMessages([INITIAL_ASSISTANT_MESSAGE]);
     showToast('تمت إعادة تعيين جميع بيانات النموذج التجريبي إلى حالتها الأولية.', 'info');

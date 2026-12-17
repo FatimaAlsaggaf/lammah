@@ -28,6 +28,9 @@ import { BrandLogo } from './BrandLogo';
 import { MemberAvatar } from './MemberAvatar';
 import { AssociationLogo } from './AssociationLogo';
 
+function CompassNavIcon({className=''}:{className?:string}){
+ return <svg className={className+' lammah-compass'} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path className="lammah-compass-needle" d="m16 8-2.4 5.6L8 16l2.4-5.6Z" fill="currentColor" fillOpacity=".22"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/></svg>
+}
 interface NavItem<T extends string> {
   id: T;
   label: string;
@@ -85,9 +88,9 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
   ).length;
 
   const memberNav: NavItem<MemberRoute>[] = [
-    { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: LayoutDashboard },
+    { id: 'dashboard', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: CompassNavIcon },
     { id: 'agent', label: 'وكيل لمّاح الذكي', shortLabel: 'لمّاح', icon: AgentNavIcon },
-    { id: 'opportunities', label: 'الفرص والفعاليات', shortLabel: 'الفرص', icon: Compass },
+    { id: 'opportunities', label: 'الفرص والفعاليات', shortLabel: 'الفرص', icon: CalendarDays },
     { id: 'points', label: 'نقاط المشاركة', shortLabel: 'النقاط', icon: Award },
     { id: 'notes', label: 'لوحة الملاحظات', shortLabel: 'ملاحظات', icon: StickyNote },
     { id: 'renewal', label: 'تقييم التجديد', shortLabel: 'التجديد', icon: ClipboardCheck },
