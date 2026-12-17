@@ -127,10 +127,10 @@ The agent now has a **source-linked public knowledge lookup** for membership pla
 - [Association FAQs provided to participants](https://drive.google.com/file/d/1BD-2oisr7hu0C3MUiqCgqQbac7fPDj8S/view) — processes for joining, upgrading, activation, support and the membership card.
 - [CXA official site](https://cxa.sa/) — public information; internal events and member profile data remain fictional in the current prototype.
 
-Official public reference information lives in \`src/services/associationKnowledge.ts\`; the agent can call \`lookupAssociationKnowledge\`. It uses a small deterministic curated retrieval layer. **This is not a trained vector-search RAG system or a real integration to CXA membership systems.**
+Official public reference information lives in `src/services/associationKnowledge.ts`; the agent can call `lookupAssociationKnowledge`. It uses a small deterministic curated retrieval layer. **This is not a trained vector-search RAG system or a real integration to CXA membership systems.**
 
 ## Moving to a shared database
 
-See \`docs/SUPABASE_SETUP.md\` and \`docs/supabase-schema-proposal.sql\`. A standalone Supabase project is required before implementing centralized identities and records. The existing Supabase free organization has reached its two-project limit, so this project intentionally does not touch the existing Wasla databases.
+See `docs/SUPABASE_SETUP.md` and `docs/supabase-schema-proposal.sql`. A dedicated database environment is required to enable centralized persistence and authenticated identities.
 
 Real member records must never be sent into the current client-controlled demo API; replace it with validated Auth, server-derived permissions and RLS first.
