@@ -156,7 +156,7 @@ export function AdminProposalsPage() {
         proposal.status === 'new' || proposal.status === 'under_review').length;
       commitDb(res.updatedDb);
       setDiscoverySummary({ members: res.updatedDb.members.length, gaps, added, pending });
-      showToast(added ? 'اكتمل التحليل وأضيفت مقترحات للمراجعة.' : 'اكتمل التحليل دون تكرار المقترحات.');
+      showToast((res.reply.startsWith('التحليل بالقواعد') ? 'تحليل بالقواعد: ' : '') + (added ? 'اكتمل التحليل وأضيفت مقترحات للمراجعة.' : 'اكتمل التحليل دون تكرار المقترحات.'));
     } catch (err) {
       setDiscoveryError(
         err instanceof Error ? err.message : 'تعذر تشغيل التحليل الذكي حاليًا.'
@@ -206,7 +206,7 @@ export function AdminProposalsPage() {
               <Sparkles className="w-4 h-4" />
             )}
             <span>
-              {discovering ? 'جاري التحليل عبر Gemini...' : 'تحليل احتياجات الأعضاء'}
+              {discovering ? 'جاري تحليل الاحتياجات...' : 'تحليل احتياجات الأعضاء'}
             </span>
           </motion.button>
         </div>
