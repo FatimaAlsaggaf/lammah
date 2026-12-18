@@ -57,6 +57,7 @@ export function AdminFeedbackPage() {
   const { db, commitDb, showToast } = useLammah();
   const [noteFilter, setNoteFilter] = useState<'all' | StickyNoteType>('all');
   const [summarizing, setSummarizing] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
   const [summaryError, setSummaryError] = useState<string | null>(null);
 
   const visibleNotes =
@@ -70,6 +71,7 @@ export function AdminFeedbackPage() {
     try {
       const res = await requestFeedbackSummary(db);
       commitDb(res.updatedDb);
+      setShowSummary(true);
       showToast('تم إعداد ملخص الملاحظات.');
     } catch (err) {
       setSummaryError(
@@ -80,7 +82,7 @@ export function AdminFeedbackPage() {
     }
   };
 
-  const summary = db.lastFeedbackSummary;
+  const summary = showSummary ? db.lastFeedbackSummary : undefined;
   const metrics=computeAdminMetrics(db);
   const renewal=metrics.renewalSummary;
 
@@ -129,7 +131,7 @@ export function AdminFeedbackPage() {
       )}
 
       {/* Gemini Executive Summary Panel */}
-      {summary && (
+      {summary && !summarizing && (
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
