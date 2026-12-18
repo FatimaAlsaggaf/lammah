@@ -18,7 +18,9 @@ AI_BASE_URL=http://localhost:11434/v1
 AI_MODEL=llama3.1:8b
 ```
 
-For remote inference use an approved HTTPS endpoint and server-only AI_API_KEY if required. No fallback between external providers is automatic. Test the exact deployed model for Arabic quality, reliable tool selection, argument schemas, sequential tool calls and structured JSON. The compatible adapter is exercised with mocked responses; no live Llama model or GPU host is provisioned.
+An additional candidate for local inference is `qwen3:4b` or `qwen3:8b` through a compatible Ollama endpoint, using the same configuration with `AI_MODEL` changed. Smaller quantized models can reduce memory requirements; select the model after measuring Arabic quality, tool-call reliability, latency and total hardware cost. Local inference avoids external per-token API charges but still requires compute. These are evaluation candidates, not measured benchmark results.
+
+For remote inference use an approved HTTPS endpoint and server-only AI_API_KEY if required. No fallback between external providers is automatic. Test the exact deployed model for Arabic quality, reliable tool selection, argument schemas, sequential tool calls and structured JSON. Automated adapter tests cover the protocol with simulated responses. Deployment acceptance includes live evaluation of the selected model.
 
 ## Resource controls and capacity
 
