@@ -2,7 +2,7 @@ import { displayDate } from '../../services/displayDate';
 import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Award, CalendarDays, Send, Sparkles, Target, UserRound } from 'lucide-react';
+import { ArrowLeft, Award, Bell, CalendarDays, Send, Sparkles, Target, UserRound } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { daysUntilRenewal, isRenewalEvaluationDue, recommendOpportunitiesForMember } from '../../services/analytics';
 import { OpportunityVisual } from '../../components/OpportunityVisual';
@@ -13,6 +13,13 @@ export function MemberDashboardPage() {
   const [quickAsk, setQuickAsk] = useState('');
   const goals = db.memberGoals.filter((goal) => goal.memberId === activeMember.id);
   const recommendations = recommendOpportunitiesForMember(db, activeMember.id, 3);
+  const publishedInterestUpdates = db.opportunities.filter(opp =>
+    opp.status === 'published' && opp.date >= new Date().toISOString().slice(0, 10) &&
+    db.initiativeProposals.some(proposal =>
+      (proposal.id === opp.sourceProposalId || proposal.publishedOpportunityId === opp.id) &&
+      proposal.interestedMemberIds.includes(activeMember.id)
+    ) && !db.registrations.some(reg => reg.memberId === activeMember.id && reg.opportunityId === opp.id && reg.status === 'registered')
+  );
   const renewalDue = isRenewalEvaluationDue(activeMember, db.settings.renewalPromptDaysBefore);
   const renewalSubmitted = db.renewalFeedbacks.some((entry) => entry.memberId === activeMember.id);
   const daysLeft = daysUntilRenewal(activeMember.renewalDate);
@@ -74,6 +81,17 @@ export function MemberDashboardPage() {
 
 
 
+      {publishedInterestUpdates.length > 0 && (
+        <section aria-label="مستجدات اهتماماتك" className="rounded-2xl border border-[var(--cxa-line)] bg-[var(--cxa-mist)] px-4 py-3">
+          <p className="flex items-center gap-2 text-sm font-bold text-[var(--cxa-indigo)]"><Bell className="h-4 w-4" /> مستجدات اهتماماتك</p>
+          {publishedInterestUpdates.map(opp => (
+            <div key={opp.id} className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm leading-relaxed text-[var(--cxa-indigo)]">تم نشر مبادرة تناسب اهتماماتك: {opp.title}</p>
+              <button type="button" onClick={() => openOpportunityById(opp.id)} className="min-h-10 text-xs font-bold text-[var(--cxa-indigo)]">عرض التفاصيل <ArrowLeft className="inline h-4 w-4" /></button>
+            </div>
+          ))}
+        </section>
+      )}
       <section aria-labelledby="recommended-opportunities" className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
