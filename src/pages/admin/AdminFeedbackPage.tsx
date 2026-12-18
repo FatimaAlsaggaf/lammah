@@ -37,7 +37,7 @@ const NOTE_STYLES: Record<
     label: 'أعجبني',
     bg: 'bg-[var(--cxa-surface)] dark:bg-[var(--cxa-ink)] border-[var(--cxa-indigo)]/25 dark:border-[var(--cxa-indigo)]/35',
     text: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]',
-    icon: Heart,
+    icon: ({ className }) => <Heart className={`${className ?? ''} text-red-500 fill-red-500/15`} />,
   },
   suggest: {
     label: 'أقترح',
