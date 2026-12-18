@@ -90,7 +90,7 @@ export function OpportunitiesPage() {
     });
   }, [allRecommendations, searchQuery, selectedCategory, selectedMode]);
 
-  const topSpotlight = isUnfiltered ? filtered[0] : undefined;
+  const topSpotlight = isUnfiltered && filtered[0]?.matchScore >= 20 ? filtered[0] : undefined;
   const gridItems = topSpotlight ? filtered.slice(1) : filtered;
 
   const getActiveRegistrationForOpp = (opportunityId: string) =>
@@ -345,10 +345,10 @@ export function OpportunitiesPage() {
                       <div className="mt-4 pt-3 border-t border-[var(--cxa-ink-text)]/8 dark:border-[var(--cxa-gold)]/10">
                         <p className="text-xs font-semibold text-[var(--cxa-amber-text)] flex items-center gap-1">
                           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                          <span>سبب ترشيح الوكيل:</span>
+                          <span>{rec.matchScore >= 20 ? 'سبب الترشيح:' : 'ماذا تستفيد؟'}</span>
                         </p>
                         <p className="text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] mt-1 leading-relaxed">
-                          {rec.reasons.join('، ')}.
+                          {rec.matchScore >= 20 ? rec.reasons.join('، ') : opp.shortDescription}.
                         </p>
                       </div>
                     </div>
