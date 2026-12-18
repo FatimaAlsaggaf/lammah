@@ -22,7 +22,7 @@ const PAPER: Record<StickyNoteType, {
     label: 'أعجبني',
     color: 'lammah-note-liked',
     labelColor: 'text-[#6655A3]',
-    icon: Heart,
+    icon: ({ className }) => <Heart className={`${className ?? ''} text-red-500 fill-red-500/15`} />,
   },
   suggest: {
     label: 'أقترح',
