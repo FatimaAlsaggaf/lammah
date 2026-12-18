@@ -279,6 +279,15 @@ export function updatePointsRuleValue(
   };
 }
 
+/** Edit display details and future award value without changing the rule identity or earned points. */
+export function updatePointsRuleDetails(db:LammahDatabase,ruleKey:PointsRuleKey,label:string,description:string,points:number):LammahDatabase{
+ const title=label.trim(),detail=description.trim();
+ if(!db.pointsRules.some(r=>r.key===ruleKey))throw new Error('لم يتم العثور على القاعدة.');
+ if(!title||title.length>80||detail.length>160||!Number.isInteger(points)||points<0||points>500)throw new Error('أدخل اسمًا وقيمة صحيحة من 0 إلى 500.');
+ if(db.pointsRules.some(r=>r.key!==ruleKey&&r.label.trim()===title))throw new Error('توجد قاعدة بهذا الاسم.');
+ return {...db,pointsRules:db.pointsRules.map(r=>r.key===ruleKey?{...r,label:title,description:detail,points}:r)};
+}
+
 export function addMemberStickyNote(
   db: LammahDatabase,
   memberId: string,

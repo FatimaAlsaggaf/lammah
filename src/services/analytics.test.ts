@@ -296,3 +296,25 @@ test('renewal outreach creates editable encoded drafts without sending or loggin
  assert.equal(buildRenewalContactLinks('','123',draft.subject,draft.message).whatsapp,null);
  assert.equal(db.renewalFollowups?.length??0,0);
 });
+
+test('editing points rules preserves their identity and previously earned points',async()=>{
+ const {createCustomPointsRule,awardCustomParticipationPoints,updatePointsRuleDetails}=await import('./repository');
+ let db=structuredClone(INITIAL_DEMO_DATABASE);
+ db=createCustomPointsRule(db,'مشاركة معرفة','جلسة معرفية',7);
+ const rule=db.pointsRules[db.pointsRules.length-1];
+ db=awardCustomParticipationPoints(db,'mem-1',rule.key,'جلسة 1');
+ const oldTransactions=structuredClone(db.pointsTransactions);
+ const next=updatePointsRuleDetails(db,rule.key,'مشاركة خبرة','جلسة تطبيقية',12);
+ assert.deepEqual(next.pointsTransactions,oldTransactions);
+ assert.deepEqual(next.pointsRules.find(r=>r.key===rule.key),{...rule,label:'مشاركة خبرة',description:'جلسة تطبيقية',points:12});
+ assert.throws(()=>awardCustomParticipationPoints(next,'mem-1',rule.key,'جلسة 1'));
+ const awarded=awardCustomParticipationPoints(next,'mem-1',rule.key,'جلسة 2');
+ assert.equal(awarded.pointsTransactions[0].points,12);
+ assert.throws(()=>updatePointsRuleDetails(next,rule.key,'','',7));
+ assert.throws(()=>updatePointsRuleDetails(next,rule.key,'مشاركة خبرة','',501));
+ assert.throws(()=>updatePointsRuleDetails(next,rule.key,next.pointsRules[0].label,'',7));
+ const builtIn=next.pointsRules[0];
+ const builtInUpdated=updatePointsRuleDetails(next,builtIn.key,'عنوان محدث','وصف محدث',8);
+ assert.equal(builtInUpdated.pointsRules[0].key,builtIn.key);
+ assert.deepEqual(builtInUpdated.pointsTransactions,oldTransactions);
+});

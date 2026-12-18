@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Award, CheckCircle2, ShieldCheck, Sliders, Plus } from 'lucide-react';
+import { Award, CheckCircle2, ShieldCheck, Sliders, Plus, Pencil, X, Check } from 'lucide-react';
 import { useLammah } from '../../context/LammahContext';
 import { calculateMemberPoints } from '../../services/analytics';
 import { ParticipationLeaderboard } from '../../components/ParticipationLeaderboard';
 import type { PointsRuleKey } from '../../types/domain';
-import { createCustomPointsRule, awardCustomParticipationPoints } from '../../services/repository';
+import { createCustomPointsRule, awardCustomParticipationPoints, updatePointsRuleDetails } from '../../services/repository';
 import { PortalSelect } from '../../components/PortalControls';
 import { AnimatedCounter } from '../../components/motion/LammahMotion';
 
@@ -17,13 +17,15 @@ export function AdminGamificationPage() {
  const saveNew=(e:React.FormEvent)=>{e.preventDefault();try{commitDb(createCustomPointsRule(db,label,description,newPoints));setAdding(false);setLabel('');setDescription('');showToast('تمت إضافة قاعدة المشاركة.')}catch(err){showToast(err instanceof Error?err.message:'تعذرت الإضافة.','error')}};
  const grant=(e:React.FormEvent)=>{e.preventDefault();try{commitDb(awardCustomParticipationPoints(db,grantMember,grantRule as PointsRuleKey,reference));setReference('');showToast('تم اعتماد النقاط وإضافتها للعضو.')}catch(err){showToast(err instanceof Error?err.message:'تعذر منح النقاط.','error')}};
 
-  const [editingRuleValues, setEditingRuleValues] = useState<Record<string, number>>(() => {
-    const map: Record<string, number> = {};
-    for (const r of db.pointsRules) {
-      map[r.key] = r.points;
-    }
-    return map;
-  });
+  const [editingRule,setEditingRule]=useState<{key:PointsRuleKey;label:string;description:string;points:string}|null>(null);
+  const saveRuleEdit=(e:React.FormEvent)=>{
+    e.preventDefault();if(!editingRule)return;
+    try{
+      if(!editingRule.points.trim())throw new Error('أدخل قيمة النقاط.');
+      commitDb(updatePointsRuleDetails(db,editingRule.key,editingRule.label,editingRule.description,Number(editingRule.points)));
+      setEditingRule(null);showToast('تم تحديث القاعدة.');
+    }catch(err){showToast(err instanceof Error?err.message:'تعذر تعديل القاعدة.','error')}
+  };
 
   const [eventFilter,setEventFilter]=useState('all');
   const [attendanceFilter,setAttendanceFilter]=useState('all');
@@ -34,11 +36,6 @@ export function AdminGamificationPage() {
 
   const isRegistrationVerified = (registrationId: string) =>
     db.attendanceRecords.some((a) => a.registrationId === registrationId && a.verified);
-
-  const handleSaveRule = (ruleKey: PointsRuleKey, enabled: boolean) => {
-    const val = editingRuleValues[ruleKey] ?? db.pointsRules.find(r=>r.key===ruleKey)?.points ?? 0;
-    updatePointsRule(ruleKey, val, enabled);
-  };
 
   return (
     <div className="space-y-8">
@@ -165,57 +162,46 @@ export function AdminGamificationPage() {
           </div>
         </div>
 
-        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--cxa-mist)] px-4 text-sm font-bold text-[var(--cxa-indigo)]" onClick={()=>setAdding(v=>!v)}><Plus className="h-4 w-4"/> إضافة قاعدة نقاط</button>
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--cxa-mist)] px-4 text-sm font-bold text-[var(--cxa-indigo)]" onClick={()=>{setEditingRule(null);setAdding(v=>!v)}}><Plus className="h-4 w-4"/> إضافة قاعدة نقاط</button>
         {adding&&<form onSubmit={saveNew} className="rounded-xl border border-[var(--cxa-line)] p-3 sm:p-4 space-y-3"><label className="block text-xs font-semibold">اسم النشاط<input className="lammah-custom-field" required maxLength={80} value={label} onChange={e=>setLabel(e.target.value)} placeholder="مثل: مشاركة المعرفة"/></label><label className="block text-xs font-semibold">وصف القاعدة<input className="lammah-custom-field" maxLength={160} value={description} onChange={e=>setDescription(e.target.value)}/></label><label className="block text-xs font-semibold">النقاط<input className="lammah-custom-field" type="number" min={1} max={500} required value={newPoints} onChange={e=>setNewPoints(Number(e.target.value))}/></label><button className="min-h-10 rounded-xl bg-[var(--cxa-indigo)] px-4 text-xs font-bold text-white" type="submit">حفظ القاعدة</button></form>}
         {customRules.length>0&&<form onSubmit={grant} className="rounded-xl bg-[var(--cxa-mist)]/35 p-3 sm:p-4 space-y-3"><h4 className="text-sm font-bold">منح نقاط مشاركة إضافية</h4><label className="block text-xs">العضو<PortalSelect value={grantMember} onChange={e=>setGrantMember(e.target.value)}><option value="">اختر العضو</option>{db.members.map(m=><option key={m.id} value={m.id}>{m.fullName}</option>)}</PortalSelect></label><label className="block text-xs">القاعدة<PortalSelect value={grantRule} onChange={e=>setGrantRule(e.target.value)}><option value="">اختر القاعدة</option>{customRules.map(r=><option key={r.key} value={r.key}>{r.label} ({r.points})</option>)}</PortalSelect></label><label className="block text-xs">مرجع المشاركة الفعلي<input className="lammah-custom-field" required maxLength={120} value={reference} onChange={e=>setReference(e.target.value)} placeholder="اسم النشاط أو رقم المرجع"/></label><button type="submit" disabled={!grantMember||!grantRule||!reference.trim()} className="min-h-11 rounded-xl bg-[var(--cxa-indigo)] px-4 text-xs font-bold text-white disabled:opacity-40">اعتماد ومنح النقاط</button></form>}
         <div className="divide-y divide-[var(--cxa-ink-text)]/8 dark:divide-[var(--cxa-gold)]/10">
           {db.pointsRules.map((rule) => (
-            <div
-              key={rule.key}
-              className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-            >
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">{rule.label}</p>
-                <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)] mt-0.5">
-                  {rule.description}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3 shrink-0">
-                <label className="flex items-center gap-1.5 text-xs text-[var(--cxa-ink-text)] dark:text-[var(--cxa-lavender)] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={rule.enabled}
-                    onChange={(e) => handleSaveRule(rule.key, e.target.checked)}
-                    className="rounded border-[var(--cxa-ink-text)]/20 dark:border-[var(--cxa-gold)]/20 text-[var(--cxa-indigo)] focus:ring-[var(--cxa-indigo)]"
-                  />
-                  <span>مفعّل</span>
-                </label>
-
-                <input
-                  type="number"
-                  min={0}
-                  max={500}
-                  aria-label={`قيمة نقاط ${rule.label}`}
-                  value={editingRuleValues[rule.key] ?? rule.points}
-                  onChange={(e) =>
-                    setEditingRuleValues((prev) => ({
-                      ...prev,
-                      [rule.key]: Number(e.target.value),
-                    }))
-                  }
-                  className="w-20 rounded-lg border border-[var(--cxa-ink-text)]/15 dark:border-[var(--cxa-gold)]/18 bg-white dark:bg-[var(--cxa-ink)] px-2.5 py-1.5 text-sm font-mono tabular-nums text-center text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]"
-                />
-
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => handleSaveRule(rule.key, rule.enabled)}
-                  className="px-3 py-1.5 rounded-lg bg-[var(--cxa-ink)] dark:bg-[var(--cxa-indigo)] text-[var(--cxa-white)] text-xs font-semibold hover:bg-[var(--cxa-ink)] dark:hover:bg-[var(--cxa-indigo)] whitespace-nowrap transition-colors"
-                >
-                  حفظ القاعدة
-                </motion.button>
-              </div>
+            <div key={rule.key} className="py-4 first:pt-0 last:pb-0">
+              {editingRule?.key===rule.key ? (
+                <form onSubmit={saveRuleEdit} className="rounded-xl bg-[var(--cxa-mist)]/30 p-3 sm:p-4 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_96px] gap-3">
+                    <label className="block text-xs font-semibold">اسم القاعدة
+                      <input autoFocus className="lammah-custom-field" required maxLength={80} value={editingRule.label} onChange={e=>setEditingRule({...editingRule,label:e.target.value})}/>
+                    </label>
+                    <label className="block text-xs font-semibold">النقاط
+                      <input className="lammah-custom-field" required type="number" min={0} max={500} step={1} value={editingRule.points} onChange={e=>setEditingRule({...editingRule,points:e.target.value})}/>
+                    </label>
+                  </div>
+                  <label className="block text-xs font-semibold">وصف القاعدة
+                    <input className="lammah-custom-field" maxLength={160} value={editingRule.description} onChange={e=>setEditingRule({...editingRule,description:e.target.value})}/>
+                  </label>
+                  <div className="flex justify-end gap-2">
+                    <button type="button" onClick={()=>setEditingRule(null)} className="inline-flex min-h-9 items-center gap-1 rounded-lg px-3 text-xs font-semibold"><X className="w-4 h-4"/>إلغاء</button>
+                    <button type="submit" className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[var(--cxa-indigo)] px-3 text-xs font-bold text-white"><Check className="w-4 h-4"/>حفظ</button>
+                  </div>
+                </form>
+              ) : (
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold text-[var(--cxa-ink-text)]">{rule.label}</p>
+                    <p className="text-xs text-[var(--cxa-slate)] mt-1 break-words">{rule.description}</p>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="rounded-lg bg-[var(--cxa-mist)] px-3 py-1.5 text-sm font-bold tabular-nums text-[var(--cxa-indigo)]">{rule.points} نقطة</span>
+                    <label className="flex items-center gap-1.5 text-xs cursor-pointer">
+                      <input type="checkbox" checked={rule.enabled} onChange={e=>updatePointsRule(rule.key,rule.points,e.target.checked)} className="rounded border-[var(--cxa-line)] text-[var(--cxa-indigo)] focus:ring-[var(--cxa-indigo)]"/>
+                      <span>مفعّل</span>
+                    </label>
+                    <button type="button" title="تعديل القاعدة" aria-label={'تعديل قاعدة '+rule.label} onClick={()=>{setAdding(false);setEditingRule({key:rule.key,label:rule.label,description:rule.description,points:String(rule.points)})}} className="grid h-9 w-9 place-items-center rounded-lg text-[var(--cxa-indigo)] hover:bg-[var(--cxa-mist)] focus-visible:ring-2 focus-visible:ring-[var(--cxa-indigo)]"><Pencil className="w-4 h-4"/></button>
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>
