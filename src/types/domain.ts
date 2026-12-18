@@ -193,9 +193,9 @@ export interface FeedbackSummaryResult {
 }
 
 export type ContributionKind = 'ورشة عمل'|'لقاء حواري'|'إرشاد مهني'|'تطوع مهني'|'محتوى معرفي'|'خدمة أخرى';
-export type ContributionStatus = 'submitted'|'under_review'|'changes_requested'|'accepted'|'rejected';
+export type ContributionStatus = 'submitted'|'under_review'|'changes_requested'|'accepted'|'rejected'|'published';
 export interface ContributionDraft {kind:ContributionKind;title:string;details:string;experience:string;arrangement:string}
-export interface ContributionRequest extends ContributionDraft {id:string;memberId:string;status:ContributionStatus;createdAt:string;reviewNote?:string;updatedAt:string}
+export interface ContributionRequest extends ContributionDraft {id:string;memberId:string;status:ContributionStatus;createdAt:string;reviewNote?:string;updatedAt:string;publishedOpportunityId?:string}
 export interface RenewalFollowup {
   memberId: string;
   renewalDate: string;
