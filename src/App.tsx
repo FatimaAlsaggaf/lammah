@@ -25,6 +25,7 @@ import { MemberProfilePage } from './pages/member/MemberProfilePage';
 
 // Admin Dashboard Pages
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
+import { AdminFollowupPage } from './pages/admin/AdminFollowupPage';
 import { AdminOpportunitiesPage } from './pages/admin/AdminOpportunitiesPage';
 import { AdminProposalsPage } from './pages/admin/AdminProposalsPage';
 import { AdminGamificationPage } from './pages/admin/AdminGamificationPage';
@@ -60,6 +61,8 @@ function LammahRouter() {
     switch (adminRoute) {
       case 'overview':
         return <AdminOverviewPage />;
+      case 'followup':
+        return <AdminFollowupPage />;
       case 'opportunities':
         return <AdminOpportunitiesPage />;
       case 'proposals':

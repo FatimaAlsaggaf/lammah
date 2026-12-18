@@ -7,6 +7,18 @@ function dayInRiyadh(now:Date):number {
 export interface FollowupCandidate {
  member:Member; days:number; reasons:string[]; registrations:number; attendance:number; points:number; hasSurvey:boolean; lastActivity:string|null; record?:RenewalFollowup;
 }
+export type FollowupStatus='waiting'|'retry'|'contacted';
+export function renewalFollowupStatus(row:FollowupCandidate):FollowupStatus{return row.record?.status??'waiting'}
+export function countRenewalFollowups(rows:FollowupCandidate[]){
+ const waiting=rows.filter(r=>renewalFollowupStatus(r)==='waiting').length;
+ const retry=rows.filter(r=>renewalFollowupStatus(r)==='retry').length;
+ const contacted=rows.filter(r=>renewalFollowupStatus(r)==='contacted').length;
+ return {waiting,retry,contacted,pending:waiting+retry,total:rows.length};
+}
+export function filterRenewalFollowups(rows:FollowupCandidate[],status:'all'|FollowupStatus,query:string){
+ const q=query.trim().toLocaleLowerCase('ar');
+ return rows.filter(r=>(status==='all'||renewalFollowupStatus(r)===status)&&(!q||[r.member.fullName,r.member.email,r.member.phone??''].some(v=>v.toLocaleLowerCase('ar').includes(q))));
+}
 /** Transparent operational review rules, not a prediction or inference of dissatisfaction. */
 export function getRenewalFollowupCandidates(db:LammahDatabase,now=new Date()):FollowupCandidate[]{
  const today=dayInRiyadh(now), nowMs=now.getTime();

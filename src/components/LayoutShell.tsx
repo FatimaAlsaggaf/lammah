@@ -1,8 +1,10 @@
 import { PageGuide } from './PageGuide';
-import React, { useEffect, useRef, useState } from 'react';
+import { getRenewalFollowupCandidates, countRenewalFollowups } from '../services/renewalFollowup';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Award,
+  BellRing,
   Bot,
   CalendarDays,
   Check,
@@ -97,6 +99,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
     { id: 'profile', label: 'الملف والأهداف', shortLabel: 'ملفي', icon: User },
   ];
 
+  const followupPending=useMemo(()=>role==='admin'?countRenewalFollowups(getRenewalFollowupCandidates(db)).pending:0,[db,role]);
   const adminNav: NavItem<AdminRoute>[] = [
     { id: 'overview', label: 'نظرة عامة', shortLabel: 'الرئيسية', icon: LayoutDashboard },
     {
@@ -109,6 +112,7 @@ export function LayoutShell({ children, onReturnToLanding }: { children: React.R
     { id: 'opportunities', label: 'الفعاليات والفرص', shortLabel: 'الفعاليات', icon: CalendarDays },
     { id: 'gamification', label: 'الحضور والنقاط', shortLabel: 'النقاط', icon: Award },
     { id: 'feedback', label: 'الملاحظات والتجديد', shortLabel: 'الملاحظات', icon: MessageSquareText },
+    { id: 'followup', label: 'متابعة الأعضاء', shortLabel: 'المتابعة', icon: BellRing, badge: followupPending || undefined },
     { id: 'settings', label: 'الإعدادات', shortLabel: 'الإعدادات', icon: Settings },
   ];
 

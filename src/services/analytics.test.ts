@@ -318,3 +318,22 @@ test('editing points rules preserves their identity and previously earned points
  assert.equal(builtInUpdated.pointsRules[0].key,builtIn.key);
  assert.deepEqual(builtInUpdated.pointsTransactions,oldTransactions);
 });
+
+test('follow-up queue counts and filters distinguish first outreach, retry and contacted',async()=>{
+ const {getRenewalFollowupCandidates,saveRenewalFollowup,countRenewalFollowups,filterRenewalFollowups}=await import('./renewalFollowup');
+ const now=new Date('2026-12-18T09:00:00Z');let db=structuredClone(INITIAL_DEMO_DATABASE);
+ const initial=getRenewalFollowupCandidates(db,now);
+ const h=initial.find(r=>r.member.id==='mem-9');assert.ok(h);
+ assert.ok(filterRenewalFollowups(initial,'waiting',h.member.fullName).some(r=>r.member.id==='mem-9'));
+ assert.equal(filterRenewalFollowups(initial,'all','ZZZ-not-an-existing-member').length,0);
+ const first=countRenewalFollowups(initial);
+ assert.equal(first.pending,first.waiting+first.retry);
+ db=saveRenewalFollowup(db,h.member.id,h.member.renewalDate,'retry','إعادة التواصل',now);
+ const retry=getRenewalFollowupCandidates(db,now);assert.equal(countRenewalFollowups(retry).retry,first.retry+1);
+ assert.ok(filterRenewalFollowups(retry,'retry',h.member.fullName).some(r=>r.member.id==='mem-9'));
+ db=saveRenewalFollowup(db,h.member.id,h.member.renewalDate,'contacted','تم التواصل',now);
+ const done=getRenewalFollowupCandidates(db,now);
+ assert.equal(countRenewalFollowups(done).pending,first.pending-1);
+ assert.ok(filterRenewalFollowups(done,'contacted',h.member.fullName).some(r=>r.member.id==='mem-9'));
+ assert.equal(db.renewalFollowups?.filter(r=>r.memberId==='mem-9').length,1);
+});

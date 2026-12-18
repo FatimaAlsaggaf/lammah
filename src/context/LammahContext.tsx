@@ -44,6 +44,7 @@ export type MemberRoute =
 
 export type AdminRoute =
   | 'overview'
+  | 'followup'
   | 'opportunities'
   | 'proposals'
   | 'gamification'
