@@ -3,6 +3,26 @@ export type GuestChannel='email'|'phone'|'none';
 import type { LammahDatabase, MemberGoal, Opportunity } from '../types/domain';
 export interface MemberEventFeedback {memberId:string;eventId:string;rating:number;feedback:string;updatedAt:string;sample?:boolean}
 export interface GuestRegistration { id:string; eventId:string; name:string; createdAt:string; attended:boolean; attendanceSource?:'self'|'admin'; rating?:number; feedback?:string; channel:GuestChannel; contact?:string; consent:boolean; interested:boolean; contacted?:boolean; sample?:boolean }
+/** A contact link opens the chosen channel; it does not send a message or record contact. */
+export function getGuestContactAction(guest:Pick<GuestRegistration,'name'|'channel'|'contact'|'consent'|'interested'>):{href:string;channel:'email'|'phone'}|null {
+ if(!guest.consent||!guest.interested||!guest.contact)return null;
+ const contact=guest.contact.trim();
+ if(guest.channel==='email'){
+  if(!/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9.-]*[A-Z0-9])?\.[A-Z]{2,}$/i.test(contact))return null;
+  const subject='مزايا العضوية في جمعية تجربة العميل السعودية';
+  const name=guest.name.trim().replace(/[\r\n]+/g,' ')||'ضيفنا العزيز';
+  const body='السلام عليكم '+name+'،\nشكرًا لمشاركتك في فعاليات جمعية تجربة العميل السعودية واهتمامك بالعضوية. يسعدنا تعريفك بمزايا العضوية والفرص المتاحة، والإجابة عن استفساراتك.\nمع التحية،\nفريق جمعية تجربة العميل السعودية';
+  return {channel:'email',href:'mailto:'+encodeURIComponent(contact)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
+ }
+ if(guest.channel==='phone'){
+  const cleaned=contact.replace(/[\s()-]/g,'');
+  const number=/^05\d{8}$/.test(cleaned)?'+966'+cleaned.slice(1):cleaned;
+  // The demo form's placeholder range must not initiate calls to potentially real people.
+  if(/^\+96650000000[0-9]$/.test(number)||!/^\+[1-9]\d{7,14}$/.test(number))return null;
+  return {channel:'phone',href:'tel:'+number};
+ }
+ return null;
+}
 export interface SocialDraft { id:string; eventId:string; content:string; scheduledAt:string; status:'draft'|'scheduled'|'cancelled'|'approved'; source:'template'|'ai'; updatedAt:string }
 const KEY='lammah_event_workflows_v1';
 interface Workflows { memberFeedback:MemberEventFeedback[]; guests:GuestRegistration[]; posts:SocialDraft[]; guestEventIds:string[] }

@@ -337,3 +337,16 @@ test('follow-up queue counts and filters distinguish first outreach, retry and c
  assert.ok(filterRenewalFollowups(done,'contacted',h.member.fullName).some(r=>r.member.id==='mem-9'));
  assert.equal(db.renewalFollowups?.filter(r=>r.memberId==='mem-9').length,1);
 });
+
+test('participation counts each registered or verified member once',async()=>{
+ const {computeAdminMetrics}=await import('./analytics');
+ const db=structuredClone(INITIAL_DEMO_DATABASE);
+ const m=computeAdminMetrics(db);
+ assert.equal(m.participatingMembersCount,6);
+ assert.equal(m.totalMembers,10);
+ assert.equal(m.participationRatePercent,60);
+ assert.equal(m.verifiedAttendancesCount,3);
+ db.registrations.push({...db.registrations[0],id:'additional-participation-record'});
+ assert.equal(computeAdminMetrics(db).participatingMembersCount,6);
+ assert.equal(computeAdminMetrics(db).participationRatePercent,60);
+});

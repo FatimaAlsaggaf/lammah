@@ -94,3 +94,19 @@ test('illustrative event quality initialization is idempotent and preserves resp
 });
 
 test('contribution request is explicit, reviewable and separate from published events',async()=>{const {contributionIntent,submitContribution,reviewContribution,reviseContribution}=await import('../src/services/contributions');let db=structuredClone(INITIAL_DEMO_DATABASE);assert.ok(db.contributionRequests?.some(r=>r.id==='contribution-demo-sara-1'&&r.status==='submitted'));db.contributionRequests=[];assert.ok(contributionIntent('أبغى أساهم بخبرتي'));assert.equal(contributionIntent('أبغى أحضر ورشة'),null);const d={kind:'ورشة عمل' as const,title:'تصميم رحلة العميل',details:'تطبيق عملي',experience:'خبرة مهنية',arrangement:''};db=submitContribution(db,db.activeMemberId,d,'contribution-test');assert.equal(db.contributionRequests?.length,1);assert.equal(db.contributionRequests?.[0].status,'submitted');assert.equal(submitContribution(db,db.activeMemberId,d,'contribution-test').contributionRequests?.length,1);assert.throws(()=>reviewContribution(db,'contribution-test','changes_requested',''));db=reviewContribution(db,'contribution-test','changes_requested','وضح المدة');db=reviseContribution(db,db.activeMemberId,'contribution-test',{...d,arrangement:'ساعة'});db=reviewContribution(db,'contribution-test','accepted','نتواصل للتنسيق');assert.equal(db.contributionRequests?.[0].status,'accepted');assert.equal(db.opportunities.length,INITIAL_DEMO_DATABASE.opportunities.length);});
+
+test('guest contact opens the consented channel without recording outreach',async()=>{
+ const {getGuestContactAction}=await import('../src/services/eventWorkflows');
+ const guest={name:'زائر',channel:'email' as const,contact:'visitor@lammah.example',consent:true,interested:true};
+ const email=getGuestContactAction(guest);
+ assert.equal(email?.channel,'email');
+ assert.ok(email?.href.startsWith('mailto:'));
+ assert.match(decodeURIComponent(email!.href),/visitor@lammah\.example/);
+ assert.match(decodeURIComponent(email!.href),/شكرًا لمشاركتك/);
+ assert.equal(getGuestContactAction({...guest,consent:false}),null);
+ assert.equal(getGuestContactAction({...guest,interested:false}),null);
+ assert.equal(getGuestContactAction({...guest,contact:'bad\nemail'}),null);
+ assert.equal(getGuestContactAction({...guest,channel:'phone',contact:'0500000000'}),null);
+ assert.equal(getGuestContactAction({...guest,channel:'phone',contact:'+12025550123'})?.href,'tel:+12025550123');
+ assert.equal(getGuestContactAction({...guest,channel:'none'}),null);
+});

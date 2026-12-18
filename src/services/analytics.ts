@@ -395,6 +395,7 @@ export interface AdminDashboardMetrics {
   newMembersCount: number;
   activeRegistrationsCount: number;
   verifiedAttendancesCount: number;
+  participatingMembersCount: number;
   participationRatePercent: number;
   publishedOpportunitiesCount: number;
   totalPointsAwarded: number;
@@ -466,6 +467,7 @@ export function computeAdminMetrics(db: LammahDatabase): AdminDashboardMetrics {
     newMembersCount: db.members.filter((m) => m.isNewThisMonth).length,
     activeRegistrationsCount: activeRegistrations.length,
     verifiedAttendancesCount: verifiedAttendances.length,
+    participatingMembersCount: uniqueParticipatingMembers.size,
     participationRatePercent:
       db.members.length > 0
         ? Math.round((uniqueParticipatingMembers.size / db.members.length) * 100)
