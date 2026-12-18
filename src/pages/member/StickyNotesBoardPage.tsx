@@ -29,7 +29,7 @@ const NOTE_META: Record<
       'lammah-note-liked',
     tapeClass: 'bg-[var(--cxa-indigo)]/45 dark:bg-[var(--cxa-indigo)]/55',
     accentText: 'text-[var(--cxa-indigo)] dark:text-[var(--cxa-lavender)]',
-    icon: Heart,
+    icon: ({ className }) => <Heart className={`${className ?? ''} text-red-500 fill-red-500/15`} />,
     placeholder: 'شاركنا تجربة أو ورشة أو خدمة أعجبتك في الجمعية...',
   },
   suggest: {
