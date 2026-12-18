@@ -291,24 +291,18 @@ export function AdminFeedbackPage() {
             <ClipboardCheck className="w-5 h-5 text-[var(--cxa-indigo)] dark:text-[var(--cxa-indigo)]" />
             <div>
               <h3 className="text-base font-bold text-[var(--cxa-ink-text)] dark:text-[var(--cxa-white)]">
-                نتائج تقييمات العضوية ونوايا التجديد
+                تقييم تجربة العضوية ونية التجديد
               </h3>
-              <p className="text-xs text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
-                تُعرض هنا نوايا التجديد المسجلة من الأعضاء بوضوح منفصل عن إتمام التجديد الفعلي.
-              </p>
             </div>
           </div>
-          <span className="text-xs font-mono tabular-nums text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
-            {db.renewalFeedbacks.length} استجابة
-          </span>
         </div>
 
         <div className="p-4 sm:px-6 space-y-2 border-b border-[var(--cxa-line)]"><div className="grid grid-cols-2 lg:grid-cols-4 gap-2">{[
           {label:'استجابات التقييم',value:renewal.totalResponses},
           {label:'متوسط الرضا / 5',value:renewal.totalResponses?renewal.averageSatisfaction:'—'},
-          {label:'يميلون للتجديد',value:renewal.totalResponses?Math.round(renewal.definitelyOrLikelyRenew/renewal.totalResponses*100)+'%':'—'},
+          {label:'يميلون للتجديد من المستجيبين',value:renewal.totalResponses?Math.round(renewal.definitelyOrLikelyRenew/renewal.totalResponses*100)+'%':'—'},
           {label:'مترددون أو لا ينوون التجديد',value:renewal.unsureOrNotRenewing},
-        ].map(item=><div key={item.label} className="rounded-xl bg-[var(--cxa-mist)]/45 p-3 text-center"><b className="block text-xl font-bold tabular-nums text-[var(--cxa-indigo)]">{item.value}</b><span className="text-xs">{item.label}</span></div>)}</div><p className="text-xs text-[var(--cxa-slate)]">النسبة من المستجيبين فقط. نية التجديد ليست تجديدًا فعليًا.</p></div>
+        ].map(item=><div key={item.label} className="rounded-xl bg-[var(--cxa-mist)]/45 p-3 text-center"><b className="block text-xl font-bold tabular-nums text-[var(--cxa-indigo)]">{item.value}</b><span className="text-xs">{item.label}</span></div>)}</div></div>
         {db.renewalFeedbacks.length === 0 ? (
           <p className="p-8 text-center text-sm text-[var(--cxa-slate)] dark:text-[var(--cxa-slate)]">
             لم تُسجل تقييمات تجديد حتى الآن.
