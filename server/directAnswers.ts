@@ -1,7 +1,7 @@
 import { OFFICIAL_MEMBERSHIP_PLANS,OFFICIAL_MEMBERSHIP_SOURCE,normalizeAssociationText,searchAssociationKnowledge,ASSOCIATION_KNOWLEDGE } from '../src/services/associationKnowledge.js';
 import { executeLammahTool } from '../src/services/agentTools.js';
 import { displayDate } from '../src/services/displayDate.js';
-import { calculateMemberPoints,recommendOpportunitiesForMember,daysUntilRenewal } from '../src/services/analytics.js';
+import { calculateMemberPoints,getMemberBadgeTier,BADGE_TIERS,recommendOpportunitiesForMember,daysUntilRenewal } from '../src/services/analytics.js';
 import type { LammahDatabase } from '../src/types/domain';
 import type { AgentChatResponse } from './agent';
 /** Exact, narrowly scoped read-only paths avoid model tokens and hallucinated account actions. */
@@ -27,7 +27,7 @@ export function directAnswer(db:LammahDatabase,memberId:string,message:string):A
  if(/^(كيف ارقي عضويتي|كيف ارقي من منتسب الي سفير)$/.test(q))return answer('لترقية عضويتك، تواصل مع الجمعية لتأكيد فرق الرسوم وطريقة إرسال الإيصال. تُعتمد الترقية بعد مراجعتها.'+support,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
  if(/^(كيف (?:احمل|انزل) بطاقه العضويه|كيف احمل بطاقتي)$/.test(q))return answer('بطاقة العضوية متاحة من حسابك في موقع الجمعية. اختر تحميل البطاقة كصورة، وجرّب الكمبيوتر إذا واجهت صعوبة من الجوال.'+official,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
  if(/استرداد|استرجاع|استعاده الرسوم|refund/.test(q)&&/عضوي|رسوم|اشتراك|سداد|دفع/.test(q))return answer('لا تتوفر لدي سياسة مؤكدة للاسترداد. فريق الجمعية يقدر يساعدك في معرفة الإجراء المناسب لحالتك.'+support,'lookupAssociationKnowledge','معرفة الجمعية الرسمية');
- if(/^(كم (عدد )?نقاطي|رصيد نقاطي|نقاطي|كم نقطه عندي|كم رصيدي)$/.test(q))return answer('رصيد مشاركتك: '+calculateMemberPoints(db.pointsTransactions,m.id)+' نقطة.','readPoints','قراءة سجل النقاط');
+ if(/^(كم (عدد )?نقاطي|رصيد نقاطي|نقاطي|كم نقطه عندي|كم رصيدي)$/.test(q)){const points=calculateMemberPoints(db.pointsTransactions,m.id);const tier=getMemberBadgeTier(points);const achieved=BADGE_TIERS.some(t=>points>=t.minPoints);return answer('رصيد مشاركتك الحالي **'+points+' نقطة**. '+(achieved?'وسامك الحالي: '+tier.title+'.':'لم تحصل على وسام بعد.')+(tier.nextTierPoints?' تحتاج '+tier.pointsRemaining+' نقطة للوصول للمستوى التالي.\n\nتحب أساعدك في اكتشاف فرص المشاركة المناسبة لك؟':' تهانينا على وصولك لأعلى مستوى!'),'readPoints','قراءة سجل النقاط');}
  if(/^(?:(?:متي|متى|وش|ما) (?:ينتهي|تنتهي|ينتهي تاريخ|انتهاء|موعد|تجديد|تاريخ انتهاء|تاريخ تجديد|تاريخ) (?:بطاقه )?(?:اشتراكي|عضويتي|انتسابي|عضويه|العضويه|البطاقه)|تاريخ تجديد عضويتي|موعد تجديد عضويتي|متي تجديد عضويتي)$/.test(q)){
  const left=daysUntilRenewal(m.renewalDate);
  const timing=left>0?'متبقي على الموعد '+left+' يومًا.':left===0?'موعد التجديد اليوم.':'موعد التجديد المسجل قد مضى.';
